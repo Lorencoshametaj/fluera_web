@@ -1,11 +1,11 @@
 ---
 lang: "en"
 slug: "content-policy"
-title: "Fluera Marketplace — Content Policy & Community Guidelines"
+title: "Stilera Marketplace — Content Policy & Community Guidelines"
 versione: "content-policy-v1-2026-07"
 fonte: "Fluera/assets/legal/content_policy_en.md"
 ---
-<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è Fluera/assets/legal/content_policy_en.md, il testo che l'app mostra. -->
+<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
 
 > **⚠️ NOT REVIEWED BY A LAWYER.** This policy has been presented to users in
 > the app since 14 August 2026 and published on fluera.dev since 27 September
@@ -18,7 +18,7 @@ fonte: "Fluera/assets/legal/content_policy_en.md"
 > **before** the app is publicly installable.
 
 **Version:** `content-policy-v1-2026-07`
-**Applies to:** the Fluera study-template marketplace ("Seeds"), for creators and
+**Applies to:** the Stilera study-template marketplace ("Seeds"), for creators and
 readers alike.
 **Audience:** used by people aged **16 and over**.
 **Contact:** lorenco@fluera.dev
@@ -27,7 +27,7 @@ readers alike.
 
 ## 1. What this is
 
-Fluera lets you publish handwritten and hand-drawn **study material** — notes,
+Stilera lets you publish handwritten and hand-drawn **study material** — notes,
 worksheets, diagrams, solved problems, mind maps, revision sheets — so other
 learners can study from them. This policy explains what you may and may not
 publish. It applies to everything you upload: the ink and strokes, the title,
@@ -127,7 +127,7 @@ to, or to protect the safety of our users.
 
 ## 6. How to report content
 
-**Anyone can report a Seed** — you don't need a Fluera account, and you don't
+**Anyone can report a Seed** — you don't need a Stilera account, and you don't
 have to be the person affected. Use the report control on the content itself or
 on its public share page, or email **lorenco@fluera.dev**. Reports go to the same
 moderation queue that reviewers work from.

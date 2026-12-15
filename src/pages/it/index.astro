@@ -1,12 +1,11 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import PremiumHome from "@/components/PremiumHome.astro";
+import TwoActHome from "@/components/TwoActHome.astro";
 import { SITE } from "@/lib/site";
-import home from "@/data/home/it";
 import pricing from "@/data/pricing/it";
-import copy from "@/data/homeCopy/it";
+import copy from "@/data/twoActHome/it";
 
-const description = "Un canvas per imparare, non un'app di note. Fluera trasforma i tuoi appunti a mano in una mappa viva della laurea e ti ri-studia prima che la memoria ceda.";
+const description = copy.meta.description;
 const jsonLd = [{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -25,19 +24,23 @@ const jsonLd = [{
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Fluera",
-    url: "https://fluera.dev/",
+    name: "Stilera",
+    url: `${SITE.url}/`,
   },
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Fluera",
-    url: "https://fluera.dev/",
-    logo: "https://fluera.dev/press/logo-full.png",
+    name: "Stilera",
+    url: `${SITE.url}/`,
+    logo: `${SITE.url}/press/logo-full.png`,
   },
 ];
 ---
 
-<BaseLayout title="Fluera — il quaderno digitale che studia te" description={description} jsonLd={jsonLd} locale="it">
-  <PremiumHome locale="it" home={home} pricing={pricing} copy={copy} />
+<BaseLayout title={copy.meta.title} description={description} jsonLd={jsonLd} locale="it" bodyClass="th-body" alternates={{ en: "/", it: "/it/" }}>
+  {/* The same landmark the page always had: the home brings its own header
+      and footer, inside it. */}
+  <main id="main-content" tabindex="-1">
+    <TwoActHome locale="it" pricing={pricing} copy={copy} />
+  </main>
 </BaseLayout>

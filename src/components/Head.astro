@@ -1,5 +1,5 @@
 ---
-import { SITE, languageSwitchHref } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { LOCALES, DEFAULT_LOCALE, type Locale } from "@/lib/i18n";
 
 export interface Props {
@@ -11,14 +11,11 @@ export interface Props {
   locale?: Locale;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /**
-   * Explicit hreflang alternates per locale (relative or absolute URLs). Used by
-   * dynamic [slug].astro templates that know their localized counterparts via
-   * content collection lookup. When absent, falls back to `languageSwitchHref()`
-   * which routes to each locale's matching static page or homepage.
+   * This page's real translations (relative or absolute URLs): the home is
+   * / and /it/, a legal page /legal/<doc>/ and /legal/<doc>/en/. Without
+   * it the page has no hreflang (the 404).
    */
   alternates?: Partial<Record<Locale, string>>;
-  /** Run the pre-paint locale-banner decision (off for chromeless pages). */
-  localeBannerBoot?: boolean;
 }
 
 const {
@@ -30,75 +27,37 @@ const {
   locale = "en",
   jsonLd,
   alternates,
-  localeBannerBoot = true,
 } = Astro.props;
-
-// The locale banner must be decided BEFORE first paint: shown after load it
-// pushes the whole page down (~0.09 CLS for every cross-language visitor).
-// This blocking script stamps the preferred locale on <html data-lb="…">;
-// CSS does the rest at first paint. Matching goes through ALL site locales:
-// the visitor's best-matching language wins, and when that IS the page's
-// locale no banner shows (the old variant-list matching skipped the current
-// locale, so an Italian browser on the Italian page got offered English).
-const bannerBootLocales = LOCALES;
 
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE.url).toString();
 const ogImageUrl = new URL(ogImage, SITE.url).toString();
 // Append the brand only when the page title doesn't already carry it —
-// otherwise feature pages rendered as "Atlas — Fluera — Fluera" in the SERP.
+// otherwise a title that already names it would read "… — Stilera — Stilera".
 const fullTitle = title.includes(SITE.name) ? title : `${title} — ${SITE.name}`;
 
 const jsonLdArray = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 
 // og:locale maps to a BCP 47 territory tag — needed by Facebook/LinkedIn parsers.
-const OG_LOCALE: Record<Locale, string> = {
-  en: "en_US", it: "it_IT", es: "es_ES", "pt-br": "pt_BR",
-  fr: "fr_FR", de: "de_DE", ja: "ja_JP", ko: "ko_KR",
-  hi: "hi_IN", ar: "ar_SA", pl: "pl_PL", nl: "nl_NL",
-  sv: "sv_SE", da: "da_DK", no: "nb_NO", fi: "fi_FI",
-};
+const OG_LOCALE: Record<Locale, string> = { en: "en_US", it: "it_IT" };
 
-// hreflang code = BCP 47 (Google requires region casing: pt-BR not pt-br).
-const HREFLANG_CODE: Record<Locale, string> = {
-  en: "en", it: "it", es: "es", "pt-br": "pt-BR",
-  fr: "fr", de: "de", ja: "ja", ko: "ko",
-  hi: "hi", ar: "ar", pl: "pl", nl: "nl",
-  sv: "sv", da: "da", no: "no", fi: "fi",
-};
-
-// Build hreflang alternates + x-default (= EN root).
-// Two regimes, and they must not mix:
-//  - No explicit map: the page exists in every locale (static mirrored pages),
-//    so languageSwitchHref() prefix-swaps the current path for all 16.
-//  - Explicit map: the page KNOWS which translations exist (content lookup).
-//    Locales absent from the map have no translation — emitting a prefix-swapped
-//    URL for them advertises a 404 to search engines, so they are omitted.
-// Alternate URLs must name the page's final form (…/path/), not the 301 that
-// leads there — the canonical and the sitemap already carry the slash.
+// hreflang alternates + x-default (= the English version), only for the
+// translations the page declares: a guessed URL would advertise a redirect
+// or a 404 to search engines. Alternate URLs name the page's final form
+// (…/path/), not the 301 that leads there.
 const withSlash = (p: string) => (p.endsWith("/") || /\.[a-z0-9]+$/i.test(p) ? p : `${p}/`);
-const hreflangLinks = LOCALES.flatMap((loc) => {
-  const path = alternates
-    ? alternates[loc]
-    : languageSwitchHref(Astro.url.pathname, loc);
-  if (!path) return [];
-  return [{
-    code: HREFLANG_CODE[loc],
-    href: new URL(withSlash(path), SITE.url).toString(),
-  }];
-});
-const xDefaultHref = new URL(
-  withSlash(
-    alternates
-      ? (alternates[DEFAULT_LOCALE] ?? "/")
-      : languageSwitchHref(Astro.url.pathname, DEFAULT_LOCALE),
-  ),
-  SITE.url,
-).toString();
+const hreflangLinks = alternates
+  ? LOCALES.flatMap((loc) => {
+      const path = alternates[loc];
+      return path ? [{ code: loc, href: new URL(withSlash(path), SITE.url).toString() }] : [];
+    })
+  : [];
+const xDefaultPath = alternates?.[DEFAULT_LOCALE];
+const xDefaultHref = xDefaultPath ? new URL(withSlash(xDefaultPath), SITE.url).toString() : null;
 
 // Plausible analytics — opt-in via env var. The "outbound-links + tagged-events"
 // script gives us automatic outbound link tracking PLUS support for custom events
 // triggered by `class="plausible-event-name=Foo+Bar"` on any element. ~1KB extra.
-// Setup: add `PUBLIC_PLAUSIBLE_DOMAIN=fluera.dev` to .env once Plausible account
+// Setup: add `PUBLIC_PLAUSIBLE_DOMAIN=stilera.app` to .env once Plausible account
 // is provisioned. Without env var, no script is emitted (zero impact, GDPR-safe).
 const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC
@@ -163,7 +122,7 @@ const metaDescription = (() => {
 {hreflangLinks.map((h) => (
   <link rel="alternate" hreflang={h.code} href={h.href} />
 ))}
-<link rel="alternate" hreflang="x-default" href={xDefaultHref} />
+{xDefaultHref && <link rel="alternate" hreflang="x-default" href={xDefaultHref} />}
 
 {noIndex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
 
@@ -194,27 +153,6 @@ const metaDescription = (() => {
     them removes the swap flash without blocking render (font-display: swap). */}
 <link rel="preload" href="/fonts/Sora-Bold.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/PlayfairDisplay-SemiBoldItalic.woff2" as="font" type="font/woff2" crossorigin />
-
-{localeBannerBoot && (
-  <script is:inline define:vars={{ current: locale, avail: bannerBootLocales }}>
-    (() => {
-      try {
-        const raw = localStorage.getItem("fluera.localeBanner.dismissed");
-        if (raw && (Date.now() - new Date(raw).getTime()) / 864e5 < 30) return;
-      } catch (e) { /* private browsing: show the banner */ }
-      const langs = (navigator.languages || [navigator.language || "en"])
-        .map((l) => (l || "").toLowerCase());
-      for (const nl of langs) {
-        const hit = avail.includes(nl) ? nl : (avail.includes(nl.split("-")[0]) ? nl.split("-")[0] : null);
-        if (hit) {
-          // First match decides: if it IS this page's locale, no banner.
-          if (hit !== current) document.documentElement.dataset.lb = hit;
-          return;
-        }
-      }
-    })();
-  </script>
-)}
 
 {plausibleOrigin && (
   <>

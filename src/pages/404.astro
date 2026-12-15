@@ -1,28 +1,35 @@
 ---
+/**
+ * GitHub Pages serves this page for every address the site does not have.
+ * Two jobs: rescue the old share links (below) and lead everyone else to the
+ * home — the site is the home and nothing else since 14/12/2026, and the old
+ * pages' addresses already redirect there on their own (retired-paths.json).
+ */
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import PageHero from "@/components/PageHero.astro";
+import PaperFrame from "@/components/PaperFrame.astro";
 ---
 
 <BaseLayout
   title="Page not found"
-  description="This page doesn't exist. If you followed a Fluera share link, we'll route you to the right place."
+  description="This page isn't here. Everything about Stilera is on the home."
   noIndex
+  bodyClass="pf-body"
 >
-  <PageHero
-    kicker="404"
-    title="This page doesn't exist."
-    description="If you followed a share link, hold on — we're routing you to the right place. Otherwise, the links below will get you home."
-  >
-    <div class="flex flex-wrap gap-4">
-      <a href="/" class="btn-primary">Back to Fluera →</a>
-      <a href="/beta" class="btn-secondary">Request beta access</a>
-    </div>
-  </PageHero>
+  <PaperFrame locale="en">
+    <section class="pf-lost">
+      <p class="pf-kicker">404</p>
+      <h1 class="pf-title">This page isn't here.</h1>
+      <p>The address may be old: the site is now a single page. Everything is on the home.</p>
+      <a class="pf-cta" href="/">Go to the home</a>
+      <p class="pf-other" lang="it">In italiano: questa pagina non c'è. <a href="/it/">Vai alla home italiana</a>.</p>
+    </section>
+  </PaperFrame>
 
-  <!-- 🔗 Legacy dynamic-link rescue. fluera.dev is static GitHub Pages: the
+  <!-- 🔗 Legacy dynamic-link rescue. The site is static GitHub Pages: the
        serverless routes the app once baked into share artefacts — /collab/{roomId}
        (live-session invites, which older builds emitted against this host and
-       which iOS still claims here through the AASA), /i/{code}
+       which iOS still claims here through the AASA; fluera.dev/<path> now
+       redirects to stilera.app/<path>, so they land here too), /i/{code}
        (referral end-card/QR, old Vercel api/i.ts that never deployed) and
        /s/{hash} (template share) — can only 404 here. GitHub Pages serves THIS
        page for every unknown path, so a tiny client redirect rescues every

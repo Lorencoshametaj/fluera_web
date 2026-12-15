@@ -2,7 +2,9 @@
 # Actions legge i workflow solo da .github/workflows/ alla RADICE del repo, e qui
 # siamo sotto fluera-landing/. Questo file diventa attivo solo dopo essere stato
 # rispecchiato su Lorencoshametaj/fluera_web, dove finisce alla radice ed e' il
-# workflow che pubblica davvero fluera.dev su GitHub Pages.
+# workflow che pubblica davvero il sito (stilera.app dal lavoro 220) su GitHub Pages.
+# Con il deploy via Actions il file CNAME NON conta: il dominio sta in
+# Settings → Pages → Custom domain di fluera_web.
 # Chi lo rispecchia: .github/workflows/deploy-landing.yml nella radice del monorepo.
 
 name: Deploy to GitHub Pages
@@ -12,6 +14,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Audit 2026-12-09 (FILIERA-06): actions pinned by commit SHA, and `npm ci`
+# without --force (it would install past a lockfile/peer conflict instead of
+# failing; lighthouse.yml installs the same lockfile without it).
 permissions:
   contents: read
   pages: write
@@ -25,19 +30,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
           cache: npm
-      - run: npm ci --force
+      - run: npm ci
       - run: npm run build
         env:
           PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
           PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
           PUBLIC_PLAUSIBLE_DOMAIN: ${{ secrets.PUBLIC_PLAUSIBLE_DOMAIN }}
           PUBLIC_PLAUSIBLE_SRC: ${{ secrets.PUBLIC_PLAUSIBLE_SRC }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: dist
 
@@ -48,5 +53,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
         id: deployment

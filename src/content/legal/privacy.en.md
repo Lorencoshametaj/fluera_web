@@ -3,18 +3,18 @@ lang: "en"
 slug: "privacy"
 title: "Privacy Policy"
 versione: "1.10.0"
-aggiornato: "November 15, 2026"
-sommario: "This policy explains how Fluera processes personal data of its users under Articles 13 and 14 of Regulation (EU) 2016/679 (**GDPR**) and the Italian Legislative Decree 196/2003 as amended by Legislative Decree 101/2018."
+aggiornato: "December 14, 2026"
+sommario: "This policy explains how Stilera processes personal data of its users under Articles 13 and 14 of Regulation (EU) 2016/679 (**GDPR**) and the Italian Legislative Decree 196/2003 as amended by Legislative Decree 101/2018."
 fonte: "Fluera/assets/legal/privacy_en.md"
 ---
-<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è Fluera/assets/legal/privacy_en.md, il testo che l'app mostra. -->
+<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
 
 
 ## 1. Data controller
 
 The data controller is:
 
-- **Data controller:** Lorenco Shametaj (natural person; "Fluera" is the product/brand — a company is being incorporated and will assume this role)
+- **Data controller:** Lorenco Shametaj (natural person; "Stilera" is the product/brand — a company is being incorporated and will assume this role)
 - **Address:** `Via Boccaccio 44, 35128 Padova (PD), Italia`
 - **VAT / Tax ID:** not yet assigned (to be added upon incorporation)
 - **Privacy email:** lorenco@fluera.dev
@@ -24,7 +24,7 @@ A Data Protection Officer (DPO) has not been appointed since the conditions unde
 
 ## 2. Personal data processed
 
-Fluera processes the following categories of personal data, strictly as needed for the declared purposes and subject to granular consent where required.
+Stilera processes the following categories of personal data, strictly as needed for the declared purposes and subject to granular consent where required.
 
 ### 2.1 Account data
 - Email address if you create an account (Supabase Auth)
@@ -35,9 +35,9 @@ Fluera processes the following categories of personal data, strictly as needed f
 - Canvases, strokes, notes, PDF annotations, inserted images
 - Audio recordings of study sessions (only if Time Travel is enabled)
 - Content is stored in a local database scoped to your account. The on-device database is **encrypted at rest with ChaCha20-Poly1305** (Art. 32 GDPR) using a 256-bit key generated on your device and held in your operating system's keystore — iOS/macOS Keychain, Android Keystore, libsecret on Linux, DPAPI on Windows. We never see the key. So that a new phone does not cost you your canvases, the key has a copy in the **encrypted system backup**, next to the copy of the database the system already makes: on Android in Google Play services Block Store, saved to your Google account only when that backup is end-to-end encrypted with your phone's screen lock (Android 9 or later with a PIN, pattern or password), otherwise on the phone only; on iOS in the encrypted iCloud or Finder backup, with the rest of the Keychain (not in iCloud Keychain). Content leaves your device in three cases, each on your own action: when you enable **Cloud Sync**; when you **publish** a study card to the catalogue; when you keep a card in your **private catalogue** to share it by link. The last two work even with Cloud Sync off, and cover only the portion of notes you select — never the whole canvas. See §2.11
-- **Photos, PDFs, audio and history:** inserted photos and images, imported PDFs, audio recordings and the canvas history (Time Travel) are not in that database: they are separate files in the app's folders. Fluera does not encrypt them with the database key; the operating system protects them, by keeping the app's folder closed to other apps and, when it is on, with the device's own encryption.
+- **Photos, PDFs, audio and history:** inserted photos and images, imported PDFs, audio recordings and the canvas history (Time Travel) are not in that database: they are separate files in the app's folders. Stilera does not encrypt them with the database key; the operating system protects them, by keeping the app's folder closed to other apps and, when it is on, with the device's own encryption.
 - **What that means if you change device or reinstall:** if you restore a system backup (a new phone, a phone restore or, on Android with Google backup on, reinstalling the app), the database and its key come back together and your canvases reopen on their own, as they were at the system's last backup. They do not come back if the system backup is off; on Android without Google Play services, or in the Google backup without a screen lock; if you clear the app's data, or uninstall and reinstall without a restore (on iOS the database does not survive uninstalling); on Android if the app's data exceeds the 25 MB Google backup limit, because the system then backs up none of it. In those cases the local database stays unreadable — to you and to us alike — and **Cloud Sync is the recovery path**, which is opt-in: if you have not enabled it, your canvases exist only on that device.
-- **Beta note:** databases created before encryption reached the app (August 2026) are unencrypted and cannot be opened with a key. The first time a version with encryption starts, such a database is **deleted** and a new encrypted one is created. Canvases already synced to the cloud come back; canvases that only ever existed locally do not.
+- **Beta note:** databases created before encryption reached the app (August 2026) were not encrypted: the first time a recent version starts, they are **encrypted in place**, without losing a single canvas; the plaintext file is deleted only after the encrypted copy has been read back.
 
 ### 2.3 Usage data (telemetry)
 Only if you have consented to the **Product analytics** category:
@@ -57,18 +57,19 @@ Only if you have consented to the **AI features** category:
 
 ### 2.5 Cloud Sync data
 Only if you have consented to the **Cloud Sync** category:
-- Canvas copies stored on Supabase (EU region `eu-north-1`), encrypted in transit (TLS) and at rest at the infrastructure level. Cloud Sync is **not** end-to-end encrypted: as the data controller, Fluera can technically access synced content to provide, secure and support the service (we never sell it or use it for advertising)
-- **Browser folds are the exception.** If you turn on "Browser folds" in Settings → Data, the pages folded into a canvas (addresses, quotes, page copies, the back of the page, threads, ink tied to the minute, handwritten marks on pages) reach your other devices **end-to-end encrypted**: sealed on the device with AES-256-GCM and a key born on the device that the server never receives. The key reaches a new device of yours through a pairing that shows the same 6-digit code on both, or through the recovery code you see once when you turn it on; the server keeps only a copy sealed with that code. The server sees which canvas each fold belongs to, its type and when it changes, never its content. Fludomi's history, favorites, site preferences and open tabs travel with the same key, unless you stop them in "What travels" (§2.14). If you lose all your devices and the recovery code, those folds cannot be recovered (your canvases can). "Turn off on all devices" deletes them from the server
+- Canvas copies stored on Supabase (EU region `eu-north-1`), encrypted in transit (TLS) and at rest at the infrastructure level. Cloud Sync is **not** end-to-end encrypted: as the data controller, Stilera can technically access synced content to provide, secure and support the service (we never sell it or use it for advertising)
+- **Browser folds are the exception.** If you turn on "Stilonda on your other devices" in Settings → Stilonda, the pages folded into a canvas (addresses, quotes, page copies, the back of the page, threads, ink tied to the minute, handwritten marks on pages) reach your other devices **end-to-end encrypted**: sealed on the device with AES-256-GCM and a key born on the device that the server never receives. The key reaches a new device of yours through a pairing that shows the same 6-digit code on both, or through the recovery code you see once when you turn it on; the server keeps only a copy sealed with that code. The server sees which canvas each fold belongs to, its type and when it changes, never its content. Stilonda's history, favorites, site preferences and open tabs travel with the same key, unless you stop them in "What travels" (§2.14). If you lose all your devices and the recovery code, those folds cannot be recovered (your canvases can). "Turn off on all devices" deletes them from the server
 - Sync metadata (hash, timestamp, size)
 
 **Sync across your devices** *(Cloud plan; on the Free plan up to 500 MB, without recorded lessons)*. In *Settings → Data and sync* there is the switch "Sync across your devices". It is off until you turn it on. It applies to your whole account: on for one device means on for every device you sign in on. To turn it on you need an account (not a guest session) and the Cloud plan. When you turn it on, the server records the date and the version of this policy you had in front of you.
 
-- **What goes to the cloud, only while the switch is on:** whole canvases (strokes, sections, formulas, tables, charts, links, PDFs with the marks you made in the reader, photos); recorded lessons (the audio, in pieces, with the strokes tied to the audio); the study of each canvas (review cards with the history of your answers, concepts, exams with their ink, the Socratic tutor, the chat, recall, the concept map, courses); the gallery's folders (name, colour, parent folder, pinned), each canvas's folder, the pinned canvases, the labels and the Trash (which canvases are in it, and since when); the text Fluera recognised in your handwriting, with your corrections; your choices in the settings (appearance, language, paper and export format, gallery order, review, exams and reminders, colours, eraser, recently used formulas, browser settings, tool groups of the pencil case). Settings tied to a single device (hand, palm, pen, window) stay on the device.
+- **What goes to the cloud, only while the switch is on:** whole canvases (strokes, sections, formulas, tables, charts, links, PDFs with the marks you made in the reader, photos); recorded lessons (the audio, in pieces, with the strokes tied to the audio); the study of each canvas (review cards with the history of your answers, concepts, exams with their ink, the Socratic tutor, the chat, recall, the concept map, courses); the gallery's folders (name, colour, parent folder, pinned), each canvas's folder, the pinned canvases, the labels and the Trash (which canvases are in it, and since when); the text Stilera recognised in your handwriting, with your corrections; your choices in the settings (appearance, language, paper and export format, gallery order, review, exams and reminders, colours, eraser, recently used formulas, browser settings, tool groups of the pencil case). Settings tied to a single device (hand, palm, pen, window) stay on the device.
 - **What stays on the device even with the switch on:** the canvas history (Time Travel) and the undo and redo stack.
 - **Note-group titles across your devices.** When you name a group of notes, that name is text you wrote. With the switch on it goes to the cloud together with a reference to the strokes it belongs to and the time you changed it, so the most recent name wins even if you edit it on two devices.
 - **Who sees this data:** you. On a canvas you share with other people, its members see the canvas and the note-group titles; your study (cards, answers, exams, chat) is visible to you alone.
-- **The device name.** To tell you where a canvas is open ("Open on Redmi 15 5G") and to bring the folds key to another device, the app sends the server the name the device has in its system settings (on a computer, its name), together with a random code created at installation. If that name contains your name ("Mario's phone"), that is sent too. Only you see it, on the devices of your account. It stays on the server only as long as it is needed: a canvas's turn lasts a few minutes and is renewed while the canvas is open; a pairing request expires after 15 minutes. An expired row may remain until that canvas is next opened or until the next pairing, and it goes with the account. One case lasts longer: if an older version of Fluera on one of your devices wrote in a canvas that a newer version had saved in the meantime, that device's work goes to the cloud as a separate canvas, named after the canvas followed by "from" and the device name ("Physics — from Redmi 15 5G, to bring together"), so that you can tell where it came from. There the device name is part of the title and stays as long as that canvas does, like any other title (§6). We do not send the serial number or any other device code.
-- **Where and how:** on Supabase, in the EU region `eu-north-1` (Stockholm), like the rest of Cloud Sync: encrypted in transit (TLS) and at rest at the infrastructure level, **not** end-to-end encrypted. As the data controller, Fluera can technically access it to provide, secure and support the service; we never sell it or use it for advertising.
+- **The name you choose for the others.** On a canvas shared with other people, those who share it with you see the name you chose in "How others see you": on your pen while you write and beside what you added, even when you are not connected. You choose it and you can skip it (then you appear as "Someone else"); you change it in *Settings → Account*. It is never taken from your email: the field starts from the name Google or Apple give you, if any, and you decide. We keep it on the server while you keep it (24 characters at most), and it goes with the account.
+- **The device name.** To show "Connected to Redmi 15 5G" while the same canvas is open on two of your devices, and to bring the folds key to another device, the app uses the name the device has in its system settings (on a computer, its name). If that name contains your name ("Mario's phone"), that goes too. Only you see it, on the devices of your account. For the canvas, the name passes only through the live channel between your own devices when one of them opens the canvas, together with a random code made anew at each opening: the server passes it on and does not keep it. For the folds key, the server keeps it while a pairing request is open: the request expires after 15 minutes, an expired one may remain until the next pairing, and it goes with the account. One case lasts longer: if an older version of Stilera on one of your devices wrote in a canvas that a newer version had saved in the meantime, that device's work goes to the cloud as a separate canvas, named after the canvas followed by "from" and the device name ("Physics — from Redmi 15 5G, to bring together"), so that you can tell where it came from. There the device name is part of the title and stays as long as that canvas does, like any other title (§6). We do not send the serial number or any other device code.
+- **Where and how:** on Supabase, in the EU region `eu-north-1` (Stockholm), like the rest of Cloud Sync: encrypted in transit (TLS) and at rest at the infrastructure level, **not** end-to-end encrypted. As the data controller, Stilera can technically access it to provide, secure and support the service; we never sell it or use it for advertising.
 - **Turning it off:** you can turn the switch off from any device, and it stops on all of them. It also turns off if you withdraw the **Cloud Sync** consent in *Settings → Privacy and telemetry*. If the Cloud plan ends, syncing pauses. In all three cases **nothing is deleted**: what is already in the cloud stays there until you delete it, except for the §6 rule for a Cloud plan closed for more than 6 months, and everything stays on your devices.
 - **Without the switch** this data stays on the device, as before: canvases, lessons, study, cognitive memory (§2.9), recognised text and settings. Of this data, only what you send leaves: a canvas you share with other people, catalogue cards (§2.11), requests to the AI features (§2.4).
 
@@ -83,13 +84,14 @@ Only if you have consented to the **Crash reporting** category:
 - Subscription status (free / essential / plus / pro), activation, renewal, expiration dates
 - RevenueCat / Apple / Google identifiers for receipt matching
 - If the Cloud plan closes: when, the reason (expiry, refund, plan change, revocation) and until when we keep your files (§6)
+- If you delete your account with a subscription that includes AI: the store transaction numbers of your subscription and how much AI you had used in that period, without your account identifier or your email (§6)
 - No payment data (card numbers, IBAN) is ever stored by our systems: transactions are handled by Apple, Google, and RevenueCat
 
 ### 2.8 Third-party software components (on-device)
 
-Fluera includes some embedded third-party SDKs that process data **exclusively on your device**, without sending anything back to their producers. For transparency:
+Stilera includes some embedded third-party SDKs that process data **exclusively on your device**, without sending anything back to their producers. For transparency:
 
-- **Google ML Kit** (on-device Digital Ink & Text Recognition) — on-device handwriting and text/image recognition. Recognition runs locally on your device; ink and images are not sent to Google for these on-device APIs (recognition models are downloaded from Google). Google receives no canvas content from Fluera via ML Kit.
+- **Google ML Kit** (on-device Digital Ink & Text Recognition) — on-device handwriting and text/image recognition. Recognition runs locally on your device; ink and images are not sent to Google for these on-device APIs (recognition models are downloaded from Google). Google receives no canvas content from Stilera via ML Kit.
 - **sqlite3mc** — the local database engine, which provides the ChaCha20-Poly1305 encryption described in §2.2. The key is supplied by the app from your device's keystore; sqlite3mc itself sends nothing anywhere. All processing is on-device.
 - **Sentry SDK** (Functional Software Inc.) — only the embedded library; see §4 for the data controller and §3 for the legal basis of crash report transfer (consent, opt-in).
 
@@ -97,16 +99,16 @@ These components are **not data processors** under Art. 28 GDPR because they do 
 
 ### 2.9 Cognitive memory (on-device indexing)
 
-On by default (opt-out). Fluera builds **on your device** a cognitive index of your notes that powers the study features — automatic cluster titles, the concept map ("Ghost Map"), spaced repetition (FSRS), and the learning-state checkpoints ("Sé"). The index is always built and computed on the device.
+On by default (opt-out). Stilera builds **on your device** a cognitive index of your notes that powers the study features — automatic cluster titles, the concept map ("Ghost Map"), spaced repetition (FSRS), and the learning-state checkpoints ("Sé"). The index is always built and computed on the device.
 
-- **Where it stays:** on your device. It leaves only if you turn on "Sync across your devices" (§2.5, Cloud plan): then your review cards with the history of your answers, your concepts, the concept map and the note-group titles go through Fluera's cloud to reach your other devices. Without the switch the index stays on the device, as before. It is distinct from *AI features* (§2.4), which remain a separate consent.
+- **Where it stays:** on your device. It leaves only if you turn on "Sync across your devices" (§2.5, Cloud plan): then your review cards with the history of your answers, your concepts, the concept map and the note-group titles go through Stilera's cloud to reach your other devices. Without the switch the index stays on the device, as before. It is distinct from *AI features* (§2.4), which remain a separate consent.
 - **Derived data:** cluster and concept identifiers, on-device-generated titles, the concept-graph structure, the concept event log, repetition scheduling. On the device they are stored under the same protection described in §2.2; the copy in the cloud, if you turn sync on, as described in §2.5.
 - **Control (opt-out):** you can disable it at any time from *Settings → Privacy → Cognitive memory*. On disable, indexing stops and **the cognitive data already created on this device is erased immediately**; your notes stay intact. If you use Sync across your devices, the copies in the cloud are deleted too (review cards with their answers, concepts, the concept map and note-group titles), and none goes up again from any of your devices until you re-enable it; on your other devices the copies stay until you disable it there too. Re-enabling rebuilds the index.
 
 ### 2.10 Handwriting recognition dataset (opt-in, off by default)
 
-Fluera is building its own handwriting recogniser trained on real handwriting
-from Fluera users. **Every collection mode is off by default**, each is a
+Stilera is building its own handwriting recogniser trained on real handwriting
+from Stilera users. **Every collection mode is off by default**, each is a
 separate decision, and each is revocable at any time from *Settings → Privacy →
 Improve recognition*.
 
@@ -142,7 +144,7 @@ Improve recognition*.
 
 ### 2.11 Catalogue: published cards and private cards
 
-Fluera lets you turn a portion of your notes into a **study card** and share it.
+Stilera lets you turn a portion of your notes into a **study card** and share it.
 It is always your explicit action: without it, nothing you write leaves the
 device by this route. There are two destinations, and the difference between
 them is the whole point.
@@ -282,11 +284,11 @@ you turn it off in *Settings → Privacy and telemetry → Marketplace signal*.
 
 ### 2.12 Study digest for your connected AI assistant (opt-in, off by default)
 
-If you enable "Connected AI assistant", Fluera publishes a compact **study
+If you enable "Connected AI assistant", Stilera publishes a compact **study
 digest** to our server so that an AI assistant YOU connect can read your study
 state through the Model Context Protocol.
 
-- **What it contains, and nothing else:** only course names, exam dates and outcomes, readiness as counts, the titles of concepts currently due for review with their date, stage, durability in days according to the model and how many times they have already lapsed, the titles of concepts you have never studied, the CONCEPT on which you have a correction still to recheck together with its recheck date, and — where available — weak topics as coarse bands, how many topics have passed the check that precedes a closed-book test and how many have not, and for those that have not the title and the REASON that is missing: too few demanding questions, a single session, sessions too close together, no successful recall after a pause, too many recent errors, a memory gone cold, competence still below threshold, or an answer that felt right and was not, still to be reviewed. That reason is a technical label chosen by Fluera from eight possible ones — never a sentence of yours.
+- **What it contains, and nothing else:** only course names, exam dates and outcomes, readiness as counts, the titles of concepts currently due for review with their date, stage, durability in days according to the model and how many times they have already lapsed, the titles of concepts you have never studied, the CONCEPT on which you have a correction still to recheck together with its recheck date, and — where available — weak topics as coarse bands, how many topics have passed the check that precedes a closed-book test and how many have not, and for those that have not the title and the REASON that is missing: too few demanding questions, a single session, sessions too close together, no successful recall after a pause, too many recent errors, a memory gone cold, competence still below threshold, or an answer that felt right and was not, still to be reviewed. That reason is a technical label chosen by Stilera from eight possible ones — never a sentence of yours.
 - **What it never contains:** your notes, handwriting, OCR text, images, and the content of your error journal — the sentence you wrote, the correction and the critique — are not included: all that leaves the journal is the concept it belongs to and the recheck date. A "counts only" switch (Settings → Cognitive features) removes concept titles as well.
 - **Where it is stored:** on Supabase in the EU region `eu-north-1`, one row per course, overwritten in place. It is included in your data export (§7).
 - **How long:** only as long as you keep the feature on. Revoking this consent deletes the stored digest; deleting a course or a canvas deletes its row; deleting your account deletes everything.
@@ -295,19 +297,19 @@ state through the Model Context Protocol.
 
 The assistant you connect is chosen and authorised by you; its provider
 processes what it reads under its own terms (see §4, "Assistants you
-connect"). Fluera does not send your digest to any AI provider on its own
+connect"). Stilera does not send your digest to any AI provider on its own
 initiative.
 
 ### 2.13 Visitors to the website and the web catalogue
 
 This section is about anyone who visits **fluera.dev** or **share.fluera.dev**
-in a browser, even without a Fluera account.
+in a browser, even without a Stilera account.
 
 - **Technical logs of the hosting providers.** fluera.dev is served by GitHub
   (GitHub Pages), share.fluera.dev by Deno (Deno Deploy). Like any web server,
   they record for each request the IP address, the time, the page requested
   and the browser's identifier, to run and protect the service. The providers
-  keep them under their own rules (§4); Fluera does not use them to identify
+  keep them under their own rules (§4); Stilera does not use them to identify
   or profile you.
 - **No cookies of our own, no analytics.** The pages set no cookies of our own
   and load no analytics or tracking tools. fluera.dev remembers in your
@@ -333,61 +335,66 @@ in a browser, even without a Fluera account.
 - **Retention:** logs stay with the providers for the period set by their
   rules; reports as moderation decisions (§6).
 
-### 2.14 Fludomi, the built-in browser
+### 2.14 Stilonda, the built-in browser
 
-Fludomi opens web pages **directly from your device**: our servers do not see the pages you visit
+Stilonda opens web pages **directly from your device**: our servers do not see the pages you visit
 or what you search for.
 
 - **The sites you visit** receive what any site receives from a browser: your IP address, the
   browser type (in a reduced form, with no device model), your language, and the cookies that site
   has set. They are independent controllers of the data they collect, under their own policies.
 - **When you write on the page with the pen**, the site does not receive your strokes: it receives
-  only the touches Fludomi passes on to it (a click, a control you drag, a frame of another site
+  only the touches Stilonda passes on to it (a click, a control you drag, a frame of another site
   embedded in the page). Nor does it receive where the hovering pen moves. On iPad two limits
   remain: the site can still know which element of the page the hovering Pencil is over (the
   «:hover» style), and a frame the page fills by itself, without loading it from an address, can
   still receive the Pencil, the start of strokes included.
 - **The search engine** you choose in Settings (default: Google) receives what you search for,
   your IP address and the cookies it has set, like any site. If you have signed in to a Google
-  account in Fludomi, Google can link your searches to that account; private tabs always start
-  signed out. You can pick another engine, for example DuckDuckGo, in Fludomi's settings
-  («Search engine»). «Search in Fludomi» also sends it the text you selected in a note or PDF.
+  account in Stilonda, Google can link your searches to that account; private tabs always start
+  signed out. You can pick another engine, for example DuckDuckGo, in Stilonda's settings
+  («Search engine»). «Search in Stilonda» also sends it the text you selected in a note or PDF.
 - **Suggestions while you type**: if the engine you chose offers them (Wikipedia), while
   you type in the address bar the words typed so far reach it, with your IP
   address, so that it can suggest how to complete the search. They are sent without the browser's
   cookies or sign-in, never from private tabs and never when you type an address. They are on by
-  default and can be turned off in Fludomi's settings («Search suggestions»).
+  default and can be turned off in Stilonda's settings («Search suggestions»).
 - **«Translate page»**, only when you choose it: the page's address goes to Google Translate,
-  which opens it, translates it into Fluera's language and shows it to you as a page of its own;
+  which opens it, translates it into Stilera's language and shows it to you as a page of its own;
   like any site, Google also receives your IP address and the cookies it has set. It is not
   available from private tabs.
 - **Google Lens**, only when you use it, receives the image you choose (a PDF crop, an image from
   a note or a page) and your IP address. Lens runs in a separate space: only Google's consent is
   kept there, never the sign-in to your Google account used for browsing.
-- **When a site sends you to Google's sign-in page** and you signed in to Fluera with Google,
-  Fludomi opens that page with your Google account's email address already typed, so you do not
+- **When a site sends you to Google's sign-in page** and you signed in to Stilera with Google,
+  Stilonda opens that page with your Google account's email address already typed, so you do not
   have to type it. Only Google receives it, on its own page, and only if you are not already
-  signed in to a Google account in Fludomi; never in private tabs. On Windows and Linux this does
+  signed in to a Google account in Stilonda; never in private tabs. On Windows and Linux this does
   not happen.
 - **Protection from dangerous sites** checks addresses before opening them. On Android this is
   Google Safe Browsing: the service receives only hashed fragments of addresses. On iPhone, iPad
   and Mac it is Apple's fraudulent-website warning. It is on by default and can be turned off in
-  Fludomi's settings («Safe Browsing»).
-- **On Windows and Linux there is no protection from dangerous sites**: Fludomi does not check
+  Stilonda's settings («Safe Browsing»).
+- **On Windows and Linux there is no protection from dangerous sites**: Stilonda does not check
   addresses with a dangerous-sites service. On Windows the system's one (Microsoft SmartScreen)
   would receive the full address of every page, and we keep it off; on Linux there is none.
 - **The lookalike-site warning**, on every device: if a page's address imitates a well-known
   site's (for example «paypa1.com», or letters from another alphabet that look like those of
-  «paypal.com»), Fludomi stops the page and shows a warning in its place. The check runs on the
+  «paypal.com»), Stilonda stops the page and shows a warning in its place. The check runs on the
   device, with lists that are inside the app, and sends nothing to anyone.
 - **Handwriting** in the address bar is recognised on the device. The language model is
   downloaded once from Google's servers.
+- **"Make notes of this lecture"**, only when you tap it: Stilonda listens to the sound of the lecture video while it plays in the page — only that video, never private tabs — and turns it into lecture notes on your device. The sound is not downloaded from the site and does not leave your device: it is deleted as soon as the lecture notes are written. The canvas keeps the page's address, in the encrypted database (with sync it travels encrypted like the folds, §2.5), so that every minute of the lecture notes reopens the video at that point.
 
 **What stays on the device.** These stay in your account's encrypted database (§2.2):
 - your history, deleted automatically after the period you choose (1 day, 1 week, 1 month or
   3 months, the default) without a visit; it can also be turned off;
 - favourites and open tabs;
 - the icons of the sites you visit, deleted with the history;
+- a picture of the last page open in each panel, which Stilonda shows on opening until the page
+  is ready: never of a private tab, it does not go to your other devices, and it is deleted with
+  the history or the open tabs in «Clear browsing data», with «Forget this site» and together
+  with its canvas;
 - highlights and handwritten marks on pages (circles, arrows, «?», struck-out words), folds,
   sources and the text copy of the pages you fold;
 - per-site preferences.
@@ -398,25 +405,33 @@ account:
 - they are deleted by «Clear browsing data»;
 - they are deleted when you sign out or delete your account;
 - they are deleted for a single site with «Forget this site»;
-- if you turn on «Clear everything on close», they are deleted every time you close Fludomi or
-  Fluera, together with the history and the open tabs.
+- if you turn on «Clear everything on close», they are deleted every time you close Stilonda or
+  Stilera, together with the history and the open tabs.
 
 If you delete your account, its local database is deleted from the device too.
 
+**Site passwords (computers only).** When you sign in to a site in Stilonda on Windows, Mac or Linux, Stilonda asks whether to save your username and password. If you choose "Save", they stay in your computer's keychain (Windows Credential Manager, the Mac Keychain, the system keyring on Linux), kept apart for each Stilera account: never in Stilera's database, never in the cloud, never on your other devices, never with us. You see and delete them in Settings → Stilonda → "Saved passwords"; to show one, your computer asks you to unlock it where it can. In private tabs Stilonda neither asks nor offers anything. On phones, passwords are handled by the system (Android or iOS autofill), not by Stilonda.
+
 **Private tabs.** They save no history, tabs or folds, and on Android the keyboard does not
 learn what you type in them. Their cookies are deleted when they close, or at the next launch if the app was
-killed. They close by themselves after 15 minutes with Fluera in the background. The system keeps no picture of the tab in the recent-apps list.
+killed. They close by themselves after 15 minutes with Stilera in the background. The system keeps no picture of the tab in the recent-apps list.
 
-**If you choose Fludomi as your default browser**, the links you open from other apps open in Fludomi like any page: they enter the history like the others, and our servers do not see them. Google sign-in pages that another app opens for you go straight to another installed browser.
+**If you choose Stilonda as your default browser**, the links you open from other apps open in Stilonda like any page: they enter the history like the others, and our servers do not see them. Google sign-in pages that another app opens for you go straight to another installed browser.
 
 **Protections on by default:**
 - we block the most common tracking services, with a list we write ourselves;
-- no third-party cookies;
+- Stilonda blocks third-party cookies; on a site you choose in the "This site" sheet, embedded content can use your sign-in;
 - cookie banners are refused, never accepted, when you have not answered yet;
 - every site receives the Global Privacy Control signal (do not sell or share my data);
 - we remove tracking parameters from addresses (for example `utm_`, `fbclid`, `gclid`);
 - we open links over https whenever the site offers it; a site without https opens only after
   a warning, and on Android in the phone's browser.
+
+**Protected content:**
+- if you allow it for a site, the site receives a device code valid only for that site, for protected content; it is deleted with "Forget this site".
+
+**Dictation:**
+- If a site uses dictation and you allow it, your voice goes to the phone's speech recognition (Google on Android), as when you dictate with the keyboard.
 
 If you turn sync on, your folds, history, favorites, the text size and the camera and microphone
 blocks chosen for each site, and the tabs open on each device (with its name and their sites' icons) travel between your
@@ -449,7 +464,7 @@ We do not send your answers, your messages or anything else from your notes. Wit
 - **Reports of content written by the AI** (§2.15): legitimate interest (Art. 6.1.f GDPR) in fixing the AI-generated content you report to us, at your explicit request; the limit of 20 a day serves to prevent abuse
 - **Subscription management**: contract performance (Art. 6.1.b GDPR)
 - **Marketplace signal** (§2.11): legitimate interest (Art. 6.1.f GDPR) in measuring fairly which catalogue cards are actually installed and studied, to recognise creators, with your account identifier and no content. You can object (Art. 21 GDPR) at any time by turning the signal off in *Settings → Privacy and telemetry*: the objection applies to your account on all your devices, the server records it with the time and the version of this policy, and it also deletes your account's installs
-- **Security and abuse prevention** (AI quota enforcement): legitimate interest (Art. 6.1.f GDPR)
+- **Security and abuse prevention** (AI quota enforcement, and the note we keep when you delete your account with a subscription that includes AI, §6): legitimate interest (Art. 6.1.f GDPR)
 - **On-device cognitive memory** (local indexing for titles, Ghost Map, repetition): legitimate interest (Art. 6.1.f GDPR) in providing the study features, processed on the device, with a right to object (Art. 21 GDPR) exercisable at any time via the opt-out in *Settings → Privacy*. The copy that travels between your devices follows the basis of the next item
 - **Sync across your devices** (§2.5): contract performance (Art. 6.1.b GDPR). It is the Cloud plan service you buy, and it starts only when you turn the switch on. The server records when you turned it on and which version of the policy you had in front of you; you can turn it off whenever you like
 
@@ -465,7 +480,7 @@ Our processors, bound by contract under Art. 28 GDPR, are:
 
 **Providers acting as independent controllers.** fluera.dev is hosted on GitHub Pages: GitHub Inc. records the technical data of visits (IP address, time, page requested) to secure its own service, as an independent controller and under its own privacy statement — https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement. The same applies to the typefaces that share.fluera.dev loads from fluera.dev (§2.13).
 
-**Apple and Google, for sign-in and in-app purchases.** If you use Sign in with Apple or Sign in with Google, or subscribe through the App Store or Google Play, Apple and Google are not processors of Fluera's data: they act as independent controllers for their own platform-level data, and their platform terms and privacy policies govern that relationship — https://www.apple.com/legal/privacy/ and https://policies.google.com/privacy. From them we receive only what is described in §2.1 and §2.7.
+**Apple and Google, for sign-in and in-app purchases.** If you use Sign in with Apple or Sign in with Google, or subscribe through the App Store or Google Play, Apple and Google are not processors of Stilera's data: they act as independent controllers for their own platform-level data, and their platform terms and privacy policies govern that relationship — https://www.apple.com/legal/privacy/ and https://policies.google.com/privacy. From them we receive only what is described in §2.1 and §2.7.
 
 **Internal alerts.** For service alerts — costs and reports concerning child safety — we use Discord. The messages contain no personal data: no account identifiers, no content, not who reported or who was reported; only the type of alert, the subscription tier, the amounts and the internal number of the alert or report.
 
@@ -473,7 +488,7 @@ Our processors, bound by contract under Art. 28 GDPR, are:
 
 **Assistants you connect.** If you enable the study digest (§2.12), the AI assistant you connect reads it through your personal connector token. Its provider (for example Anthropic or OpenAI) is a recipient you choose and authorise, not a processor acting on our behalf; what it does with the data it reads is governed by its own terms, and the disclosure happens only through your action of connecting it.
 
-**Recipients you choose in the browser.** When you use Fludomi, some data reaches recipients that
+**Recipients you choose in the browser.** When you use Stilonda, some data reaches recipients that
 do not process data on our behalf: they receive it because of your action and are independent
 controllers, under their own policies (§2.14). They are:
 - the sites you visit;
@@ -482,7 +497,7 @@ controllers, under their own policies (§2.14). They are:
 - Google for Lens, when you use it;
 - Google Translate, when you translate a page;
 - Google, when a site sends you to its sign-in page: the email address of the Google account you
-  signed in to Fluera with;
+  signed in to Stilera with;
 - the system's protection from dangerous sites: Google Safe Browsing on Android, Apple on iPhone,
   iPad and Mac (none on Windows and Linux).
 
@@ -503,21 +518,22 @@ Supabase allows region selection: we use the region `eu-north-1` (Stockholm) wit
 ## 6. Retention periods
 
 - **Account and user content:** for the duration of the contractual relationship and until deletion request
-- **Sync across your devices data (§2.5):** stays in the cloud until you delete it. Turning the switch off or withdrawing the Cloud Sync consent deletes nothing, except the copies of Fludomi's data (history, favorites, site preferences, tabs), which leave the server when the switch goes off, or when you stop their type in "What travels". If the Cloud plan closes (expiry, refund, plan change or revocation), the server records when and why, and for 6 months from then everything stays and you can download it on any of your devices. After the 6 months we may remove from the cloud the lesson audio, PDFs and photos beyond the 500 MB of the Free plan, oldest first; the ink of your canvases stays, and we remove nothing from a canvas shared with another account or from the cards of your private catalogue. If the Cloud plan comes back before then, the closure is cancelled. A canvas put in the **Trash** is in the Trash on every one of your devices and stays in the cloud as it was; the 30 days of the Trash count from the time it went in, the same on all of them; if you write in it again from another device, it comes out. A discarded exam answer and a photo removed from a canvas leave the cloud as soon as the device is online. Of a deleted folder only its identifier and the time stay in the cloud, so that it does not come back; the canvases it held stay. "Delete forever" on a canvas (in the Trash) removes it from the cloud together with what belongs to it: strokes, photos, PDFs, lessons, review cards with their answers, concepts, titles, study, recognised text and the ink of its exams. "Delete all my data from the cloud" (*Settings → Privacy and telemetry*) removes every canvas with the same things, the lessons, the exam ink, the settings that travel and the folders, and turns the switch off on all your devices; only the record of the switch stays (when you turned it on, with the version of this policy, and when you turned it off), as proof of consent. "Delete account" (*Settings → Profile and account*) deletes that too. The copies on your devices stay until you delete them there
+- **Sync across your devices data (§2.5):** stays in the cloud until you delete it. Turning the switch off or withdrawing the Cloud Sync consent deletes nothing, except the copies of Stilonda's data (history, favorites, site preferences, tabs), which leave the server when the switch goes off, or when you stop their type in "What travels". If the Cloud plan closes (expiry, refund, plan change or revocation), the server records when and why, and for 6 months from then everything stays and you can download it on any of your devices. After the 6 months we may remove from the cloud the lesson audio, PDFs and photos beyond the 500 MB of the Free plan, oldest first; the ink of your canvases stays, and we remove nothing from a canvas shared with another account or from the cards of your private catalogue. If the Cloud plan comes back before then, the closure is cancelled. A canvas put in the **Trash** is in the Trash on every one of your devices and stays in the cloud as it was; the 30 days of the Trash count from the time it went in, the same on all of them; if you write in it again from another device, it comes out. A discarded exam answer leaves the cloud as soon as the device is online. A photo or a PDF removed from a canvas, by you or by someone who shares it with you, stays in the cloud as long as the canvas, one of its backup copies or a change not yet merged uses it: so whoever still has it on screen does not lose it. Once nothing uses it any more, the server removes it after 7 days, with its daily round. Only a canvas's owner removes a file of that canvas; someone who shares it with you removes only the recordings of their own lessons. The backup copies of each canvas (the last five versions, at least 10 minutes apart) stay on our servers for at most 30 days from when a newer version replaces them. When the owner of a shared canvas deletes a collaborator's contributions, they disappear from the canvas and from the members' devices at the next sync, and from the backup copies within 30 days. Of a deleted folder only its identifier and the time stay in the cloud, so that it does not come back; the canvases it held stay. "Delete forever" on a canvas (in the Trash) removes it from the cloud together with what belongs to it: strokes, photos, PDFs, lessons, review cards with their answers, concepts, titles, study, recognised text and the ink of its exams. "Delete all my data from the cloud" (*Settings → Privacy and telemetry*) removes every canvas with the same things, the lessons, the exam ink, the settings that travel and the folders, and turns the switch off on all your devices; only the record of the switch stays (when you turned it on, with the version of this policy, and when you turned it off), as proof of consent. "Delete account" (*Settings → Profile and account*) deletes that too. The copies on your devices stay until you delete them there
 - **Telemetry events:** 180 days
 - **Reports of content written by the AI (§2.15):** 12 months, then a scheduled job on our servers deletes them; earlier, if you delete your account
 - **Crash-report events:** 30 days in Sentry. Encrypted backup copies are deleted within 90 days of their creation
 - **AI usage logs (`ai_usage_events`):** 24 months
 - **Measures of how much you remember of catalogue cards (§2.3):** until you withdraw the Analytics consent, turn the Marketplace signal off, use "Delete all my data from the cloud" or delete the account
 - **Marketplace signal (§2.11):** on the server, your account's installs until you turn the signal off, use "Delete all my data from the cloud" or delete the account (the row written for a rating with the signal off, which does not count, stays until you use one of the two deletions); the record of the switch (when you turned it off or back on, with the version of this policy) until you delete the account, because it is the proof of your choice; the rows of the old device code, 30 days from the install. On the device, each card leaves the list when you come back to study it or after 30 days, and the server's last answer about the switch is kept for when you are offline
-- **Subscription data:** 10 years for tax purposes (Italian Civil Code Art. 2220). At RevenueCat (§4) subscriber and purchase data are not deleted when a subscription expires — they are removed when we delete the customer, and from their downstream systems within 30 days. Note that deleting the customer does not cancel the subscription with Apple or Google: only you can do that, from your store account, and until you do, restoring your purchases can recreate the record
+- **Subscription data:** 10 years for tax purposes (Italian Civil Code Art. 2220). At RevenueCat (§4) subscriber and purchase data are not deleted when a subscription expires — they are removed when we delete the customer, and from their downstream systems within 30 days. When you delete your account, we delete you as a customer at RevenueCat too; if RevenueCat does not answer, only the identifiers it knows you by stay in a list on our servers until it confirms, and we try again. Note that deleting the customer does not cancel the subscription with Apple or Google: only you can do that, from your store account, and until you do, restoring your purchases can recreate the record
+- **If you delete your account with a subscription that includes AI:** so that deleting the account, opening a new one and restoring your purchases does not give the same subscription a fresh month of AI, we keep a short note with no account identifier and no email: the store transaction numbers of your subscription, how much AI you had used that month (or in your free trial, with the day it started, if you were in it) and when the exam reserve was turned on in the last 12 months. If the same subscription is restored on a new account, that account carries on from there and the note is deleted at once. Otherwise a scheduled job on our servers deletes it when that month ends, or when your free trial ends if that comes later: a month at most. Legal basis: legitimate interest in preventing abuse (Art. 6.1.f GDPR)
 - **Catalogue cards (§2.11):** until you remove them or moderation removes them. When you remove one of your **private** cards, its links and authorisations are revoked at once and a scheduled job on our servers then deletes its files; the card's record stays, without its title or content, because the records of its links, authorisations and any reports hang on it. When you remove a **public** card, it stops being shown at once and its files are deleted from the public catalogue; its entry (title, description and the other details you wrote, the content digest and your account identifier) stays on our servers until you delete your account. A copy of its files goes into a restricted storage area that no user can reach, so that a report or an appeal can still be handled; that copy is deleted 1 year after you removed the card, or after the last moderation decision on it if that came later. A card removed by moderation keeps its entry until you delete your account, and a copy of its files in the same restricted area for 1 year from the moderator's last decision, after which the copy is deleted. A copy stays beyond the year only while something still needs it: an open report concerning the protection of minors, an open appeal, or a legal obligation (a removal notice not yet closed, or a legal hold). **The exception for minors:** if one of your private cards has an open report concerning the protection of minors, removing it stops its links and authorisations at once, but its files and its title stay where they are until a human moderator has decided, because they are the evidence the moderator has to examine (Art. 17.3.e GDPR); after the decision the files leave as above, and the title stays until you delete your account. Expired or revoked **links** and revoked **authorisations** stay recorded (without the link's text, of which we keep only a fingerprint) so it remains possible to show who had access and when. On account deletion, cards you **authored** are deleted together with their files, including the copies in the restricted area; copies already installed by other people stay on their devices and are reachable neither by you nor by us
 - **Moderation decisions and reports:** kept for as long as needed to handle a complaint or appeal, and in any case to meet DSA obligations
 - **Consent audit trail:** until revocation + 3 years (Art. 7.1 GDPR)
 - **Handwriting recognition dataset (§2.10):** up to 5 years after account deletion, or until you withdraw it in *Settings → Privacy → Improve recognition* — whichever comes first, always pseudonymised. Withdrawal only reaches contributions made from a device whose app data is still present; after an uninstall the 5-year window is what bounds them (see §2.10, Art. 11 GDPR)
-- **Fludomi history (on the device and, with sync, encrypted in the cloud, §2.14):** for the period you choose without a new visit — 1 day, 1 week, 1 month or 3 months (the default); a page you remove leaves an encrypted marker in the cloud for 30 days; sites' cookies and data until you clear them, sign out or delete your account
+- **Stilonda history (on the device and, with sync, encrypted in the cloud, §2.14):** for the period you choose without a new visit — 1 day, 1 week, 1 month or 3 months (the default); a page you remove leaves an encrypted marker in the cloud for 30 days; sites' cookies and data until you clear them, sign out or delete your account
 - **Cognitive memory index (on-device):** kept locally while the feature is enabled; erased immediately on disable (opt-out) or on a data-deletion request. Its copy in the cloud, if you turned on sync across your devices, is erased on disable too (§2.9)
-- **Anonymous sessions:** when you use Fluera without a permanent account, data is associated with a temporary device identifier. If you do not convert the session into a permanent account within **24 hours of inactivity** after opening a new session on another device, the anonymous account and all associated data are automatically deleted by a scheduled job on our servers.
+- **Anonymous sessions:** when you use Stilera without a permanent account, data is associated with a temporary device identifier. If you do not convert the session into a permanent account within **24 hours of inactivity** after opening a new session on another device, the anonymous account and all associated data are automatically deleted by a scheduled job on our servers.
 
 ## 7. User rights
 
@@ -551,11 +567,11 @@ If you believe processing violates the GDPR, you can lodge a complaint:
 
 ### 9.1 Data breach notification
 
-In the event of a personal-data breach, Fluera will notify the competent supervisory authority (the Italian *Garante per la protezione dei dati personali*, or your local authority) without undue delay and, where feasible, within **72 hours** of becoming aware of it, as required by Art. 33 GDPR. Where the breach is likely to result in a high risk to your rights and freedoms, we will also inform the affected users without undue delay, in clear language, as required by Art. 34 GDPR. We maintain an internal record of breaches per Art. 33(5).
+In the event of a personal-data breach, Stilera will notify the competent supervisory authority (the Italian *Garante per la protezione dei dati personali*, or your local authority) without undue delay and, where feasible, within **72 hours** of becoming aware of it, as required by Art. 33 GDPR. Where the breach is likely to result in a high risk to your rights and freedoms, we will also inform the affected users without undue delay, in clear language, as required by Art. 34 GDPR. We maintain an internal record of breaches per Art. 33(5).
 
 ## 10. Minors
 
-**Fluera is not intended for users under 16 years old. By using the Service you represent that you are at least 16 years old.**
+**Stilera is not intended for users under 16 years old. By using the Service you represent that you are at least 16 years old.**
 
 For ages 16-18, processing is permitted under Italian Legislative Decree 196/2003 Art. 2-quinquies, potentially subject to parental consent where required by the applicable national law. For users under 16, account creation is not permitted.
 
@@ -576,11 +592,11 @@ California residents benefit from rights under the *California Consumer Privacy 
 - **Right to Know**: obtain confirmation of processing and a copy of the data collected over the past 12 months.
 - **Right to Delete**: request deletion of your personal information.
 - **Right to Correct**: request correction of inaccurate data.
-- **Right to Limit Use of Sensitive Personal Information**: Fluera **does not collect SPI** (no precise geolocation, no biometrics, no health data) — right not practically applicable.
+- **Right to Limit Use of Sensitive Personal Information**: Stilera **does not collect SPI** (no precise geolocation, no biometrics, no health data) — right not practically applicable.
 - **Right to Non-Discrimination**: exercising your rights does not degrade your service.
 - **Right to Opt-Out of Sale/Share**: see below.
 
-**Do Not Sell or Share Notice**: Fluera **does not sell, share, or trade** your personal information for cross-context behavioral advertising or any other commercial purpose. We honor *Global Privacy Control* (GPC) signals where technically applicable.
+**Do Not Sell or Share Notice**: Stilera **does not sell, share, or trade** your personal information for cross-context behavioral advertising or any other commercial purpose. We honor *Global Privacy Control* (GPC) signals where technically applicable.
 
 **Categories of information collected** (Cal. Civ. Code §1798.130): identifiers (pseudonymous user_id; the random device code the marketplace signal used before, §2.11), commercial information (subscription tier), internet activity (product telemetry if consented), inferred information (usage preferences). No sensitive data under CCPA.
 
@@ -614,11 +630,11 @@ Japanese residents are protected by the *Act on the Protection of Personal Infor
 
 South Korean residents are protected by the *Personal Information Protection Act* (PIPA).
 
-**Personal Information Processing Notice**: Fluera processes your personal data for the purposes described in section 3, retaining it for the periods indicated in section 6. Three processors based in the United States receive data (§5): Sentry, only after your explicit consent to `Crash reports` in the consent screen; RevenueCat, from app launch on iOS, macOS and Android, without a separate consent, because it manages your subscription (§2.7; performance of the contract, §3): it receives your account's pseudonymous identifier, or an anonymous identifier if you have not signed in, your subscription data and the technical data of the connection (such as the IP address), never your content; Deno, when you use share.fluera.dev (§2.13). AI features are processed by Vertex AI in the EU and are not transferred to the US.
+**Personal Information Processing Notice**: Stilera processes your personal data for the purposes described in section 3, retaining it for the periods indicated in section 6. Three processors based in the United States receive data (§5): Sentry, only after your explicit consent to `Crash reports` in the consent screen; RevenueCat, from app launch on iOS, macOS and Android, without a separate consent, because it manages your subscription (§2.7; performance of the contract, §3): it receives your account's pseudonymous identifier, or an anonymous identifier if you have not signed in, your subscription data and the technical data of the connection (such as the IP address), never your content; Deno, when you use share.fluera.dev (§2.13). AI features are processed by Vertex AI in the EU and are not transferred to the US.
 
 **Rights**: access, correction, deletion, suspension of processing. To exercise them: `lorenco@fluera.dev`. For complaints, the competent authority is the **Personal Information Protection Commission (PIPC)** — <https://www.pipc.go.kr>.
 
-**Chief Privacy Officer (CPO)**: Lorenco Shametaj (founder, Fluera). Operational contact: `lorenco@fluera.dev`. Designated pursuant to Art. 31 PIPA, which requires the appointment of a CPO for every personal information controller, regardless of the volume of users processed. For complaints not resolved via the CPO channel, Korean users can directly contact the Personal Information Protection Commission (PIPC) at the link above.
+**Chief Privacy Officer (CPO)**: Lorenco Shametaj (founder, Stilera). Operational contact: `lorenco@fluera.dev`. Designated pursuant to Art. 31 PIPA, which requires the appointment of a CPO for every personal information controller, regardless of the volume of users processed. For complaints not resolved via the CPO channel, Korean users can directly contact the Personal Information Protection Commission (PIPC) at the link above.
 
 ### 12.5 India (DPDP Act 2023)
 
@@ -630,7 +646,7 @@ Indian residents are protected by the *Digital Personal Data Protection Act 2023
 - Grievance redressal within 30 days (Sec. 14)
 - Nomination of a Consent Manager (Sec. 6)
 
-**Minors**: the DPDP Act requires **parental consent for users under 18**, a stricter threshold than GDPR (14 in Italy). Fluera applies the minimum age declared in ToS §4.3 (≥16) and, for Indian residents, requires users aged 16-18 to obtain parental consent before use. Non-compliance reports are handled via `support@fluera.dev` with deletion within 30 days per global policy.
+**Minors**: the DPDP Act requires **parental consent for users under 18**, a stricter threshold than GDPR (14 in Italy). Stilera applies the minimum age declared in ToS §4.3 (≥16) and, for Indian residents, requires users aged 16-18 to obtain parental consent before use. Non-compliance reports are handled via `support@fluera.dev` with deletion within 30 days per global policy.
 
 Data Protection Officer / Grievance Officer contact: `lorenco@fluera.dev`.
 
@@ -653,9 +669,9 @@ Canadian residents are protected by the *Personal Information Protection and Ele
 - Portability (Quebec Law 25, Art. 27)
 - Deletion / "right to be forgotten" (Quebec Law 25, Art. 28.1)
 
-**Cross-border transfer**: Quebec Law 25 Art. 17 requires a privacy impact assessment before transferring personal information outside Quebec. Fluera data transits to EEA servers (Supabase Stockholm; AI inference on Vertex AI in the EU) and processors based in the United States (Sentry, RevenueCat, Deno) — coverage provided by the SCCs in the processors' DPAs and, for Sentry, by your explicit consent to `Crash reports` in the consent screen.
+**Cross-border transfer**: Quebec Law 25 Art. 17 requires a privacy impact assessment before transferring personal information outside Quebec. Stilera data transits to EEA servers (Supabase Stockholm; AI inference on Vertex AI in the EU) and processors based in the United States (Sentry, RevenueCat, Deno) — coverage provided by the SCCs in the processors' DPAs and, for Sentry, by your explicit consent to `Crash reports` in the consent screen.
 
-**Designated Privacy Officer**: Lorenco Shametaj (founder, Fluera). Operational contact: `lorenco@fluera.dev`. Designated pursuant to Art. 8 Quebec Law 25.
+**Designated Privacy Officer**: Lorenco Shametaj (founder, Stilera). Operational contact: `lorenco@fluera.dev`. Designated pursuant to Art. 8 Quebec Law 25.
 
 **Supervisory authorities**:
 - Federal: Office of the Privacy Commissioner of Canada (OPC) — <https://www.priv.gc.ca>
@@ -669,11 +685,11 @@ Australian residents are protected by the *Privacy Act 1988* (including the 2024
 - Notification at the time of collection (APP 5) — provided via the consent screen + Privacy Policy
 - Access to stored data (APP 12) and correction (APP 13)
 - Opt-out from use/disclosure for purposes other than the primary one (APP 6)
-- Cross-border disclosure accountability (APP 8): Fluera remains responsible for processing by processors based in the United States (Sentry, RevenueCat, Deno — §5), including where the transfer does not depend on a consent in the consent screen (RevenueCat: §2.7; Deno: §2.13)
+- Cross-border disclosure accountability (APP 8): Stilera remains responsible for processing by processors based in the United States (Sentry, RevenueCat, Deno — §5), including where the transfer does not depend on a consent in the consent screen (RevenueCat: §2.7; Deno: §2.13)
 
-**Sensitive Personal Information**: Fluera does not collect sensitive information as defined under APP (no health, no biometric, no political/religious data).
+**Sensitive Personal Information**: Stilera does not collect sensitive information as defined under APP (no health, no biometric, no political/religious data).
 
-**Notifiable Data Breach scheme** (Part IIIC): in case of an "eligible data breach" that may cause "serious harm", Fluera notifies the Office of the Australian Information Commissioner (OAIC) and affected users "as soon as practicable", in line with the same GDPR 72-hour breach notification policy.
+**Notifiable Data Breach scheme** (Part IIIC): in case of an "eligible data breach" that may cause "serious harm", Stilera notifies the Office of the Australian Information Commissioner (OAIC) and affected users "as soon as practicable", in line with the same GDPR 72-hour breach notification policy.
 
 **Supervisory authority**: Office of the Australian Information Commissioner (OAIC) — <https://www.oaic.gov.au>. Formal complaints: <https://www.oaic.gov.au/privacy/privacy-complaints>.
 

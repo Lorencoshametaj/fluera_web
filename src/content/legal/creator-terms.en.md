@@ -1,11 +1,11 @@
 ---
 lang: "en"
 slug: "creator-terms"
-title: "Fluera Marketplace — Creator Terms of Service"
+title: "Stilera Marketplace — Creator Terms of Service"
 versione: "mkt-2026-10"
 fonte: "Fluera/assets/legal/creator_terms_en.md"
 ---
-<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è Fluera/assets/legal/creator_terms_en.md, il testo che l'app mostra. -->
+<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
 
 > **⚠️ NOT REVIEWED BY A LAWYER.** This document is published and presented to
 > users from 14 August 2026, but it has **not** been reviewed by a lawyer: it is a
@@ -28,20 +28,20 @@ it matches `kMarketplaceTosVersion` in
 `fluera_engine/lib/src/marketplace/study_seed_publish.dart`. Changing these terms
 means changing that constant and obtaining acceptance again.*
 *The previous version, `mkt-2026-08`, applied from 14 August 2026; this one raises
-the minimum age to use Fluera to 16.*
+the minimum age to use Stilera to 16.*
 *⚠️ Until 2026-08-14 this document declared `marketplace-terms-v1-2026-07` while
 the code recorded something else entirely: the string here must be the same as in
 the code, or "what did this person agree to" has no answer.)*
 
 **Effective date:** 15 October 2026
-**Publisher / data controller:** Lorenco Shametaj (natural person; "Fluera" is the brand/product —
+**Publisher / data controller:** Lorenco Shametaj (natural person; "Stilera" is the brand/product —
 a company is being incorporated, to which the role will transfer),
 Via Boccaccio 44, 35128 Padova (PD), Italy. VAT: not yet assigned.
 **Contact:** lorenco@fluera.dev (legal, content reports, privacy/erasure).
 
 These Creator Terms govern the **publishing** of user-generated study material to
-the Fluera Marketplace. They supplement — and, for marketplace activity, take
-precedence over — the general Fluera Terms of Service and the **Content
+the Stilera Marketplace. They supplement — and, for marketplace activity, take
+precedence over — the general Stilera Terms of Service and the **Content
 Policy** and **Privacy addendum & takedown
 process**, which are incorporated here by reference.
 
@@ -49,15 +49,16 @@ process**, which are incorporated here by reference.
 
 ## 1. Scope & acceptance
 
-1.1 The **Fluera Marketplace** ("Marketplace") is a service, operated by Fluera
-Srl ("Fluera", "we", "us"), that lets users publish study templates —
-handwritten or drawn worksheets, notes and diagrams created in the Fluera app —
+1.1 The **Stilera Marketplace** ("Marketplace") is a service, operated by Lorenco
+Shametaj (natural person; "Stilera" is the brand/product — a company is being
+incorporated) ("Stilera", "we", "us"), that lets users publish study templates —
+handwritten or drawn worksheets, notes and diagrams created in the Stilera app —
 so that other users can discover, preview and import them. A single published
 item is a **"Seed"**. A user who publishes one or more Seeds is a **"Creator"**
 ("you").
 
 1.2 These Creator Terms apply to every act of publishing a Seed and to every
-Seed while it remains published. They apply in addition to the general Fluera
+Seed while it remains published. They apply in addition to the general Stilera
 Terms of Service and Privacy Policy; where a conflict concerns marketplace
 publishing, these Creator Terms control.
 
@@ -74,7 +75,7 @@ before you can publish again.
 
 ---
 
-## 2. Licence you grant to Fluera
+## 2. Licence you grant to Stilera
 
 2.1 **You keep ownership.** You retain all intellectual-property rights you hold
 in the content of each Seed you publish. This Section grants a licence, not a
@@ -92,11 +93,11 @@ non-exclusive, royalty-free, sub-licensable and transferable licence** to:
   (c) publicly display, perform, distribute and transmit the Seed and those
       previews to other users and to non-users via public share pages; and
   (d) use the Seed, its title, description and previews to operate, promote and
-      market the Marketplace and the Fluera app across channels, including app
+      market the Marketplace and the Stilera app across channels, including app
       stores, the web and social media.
 
 2.3 **Purpose limitation.** The licence exists only to run and promote the
-Marketplace. It does not authorise Fluera to sell your Seed as a standalone
+Marketplace. It does not authorise Stilera to sell your Seed as a standalone
 product outside the Marketplace, nor (absent your separate opt-in and applicable
 consent) to use your Seed to train machine-learning models. Automated safety
 classification of your Seed (see Section 5 and the **Privacy
@@ -104,14 +105,14 @@ addendum**) is a distinct, necessary processing
 activity carried out to keep the Marketplace lawful and safe.
 
 2.4 **Sub-licence to importers.** When another user imports your Seed, they
-receive, through Fluera, a personal, non-exclusive licence to use, adapt and
+receive, through Stilera, a personal, non-exclusive licence to use, adapt and
 study from the imported copy for their own learning. Unless you attach a more
 permissive licence to the Seed, importers may not redistribute your Seed as
 their own outside the app.
 
 2.5 **Moral rights & attribution.** Seeds are attributed to a **pseudonymous
 author code**, never to your account email or user ID. You will not assert moral
-rights in a way that prevents Fluera from making the reformatting and display
+rights in a way that prevents Stilera from making the reformatting and display
 uses described above, to the extent permitted by law.
 
 2.6 **End of licence.** When you unpublish a Seed or your published content is
@@ -152,7 +153,7 @@ or assume its defence.
 
 3.3 This indemnity survives termination of your account and of these Creator
 
-3.4 **If you are a consumer.** If you use Fluera outside a business or
+3.4 **If you are a consumer.** If you use Stilera outside a business or
 professional activity — as almost everyone studying does — Sections 3.2 and 3.3
 apply **only** to third-party claims arising from your wilful misconduct or gross
 negligence, and in any case **within** the mandatory limits of the Italian
@@ -198,7 +199,7 @@ may be held, routed to human review, or refused before it is made public.
 5.2 **Discretionary and legal removal.** We may, at our reasonable discretion,
 remove, restrict, hide, age-gate, unlist, or suspend any Seed, and may suspend or
 terminate publishing access, where we believe in good faith that the Seed or
-your conduct breaches these Creator Terms or the Content Policy, exposes Fluera
+your conduct breaches these Creator Terms or the Content Policy, exposes Stilera
 or users to legal risk, or where removal is required by law, court or competent
 authority.
 
@@ -222,7 +223,7 @@ statement of reasons for a removal or restriction, as described in Section 7.
 
 ## 6. Copyright — DMCA notice & counter-notice
 
-6.1 Fluera respects intellectual-property rights and responds to valid
+6.1 Stilera respects intellectual-property rights and responds to valid
 copyright-infringement notices. If you believe a Seed infringes your copyright,
 you may submit a notice to our designated agent as described in the **DMCA & DSA
 notice process**.
@@ -247,7 +248,7 @@ repeat infringers in appropriate circumstances.
 ## 7. EU Digital Services Act — notice-and-action, reasons & redress
 
 7.1 **Notice-and-action (Art. 16 DSA).** Any individual or entity — whether or
-not a Fluera user — may notify us of a Seed they consider illegal content, using
+not a Stilera user — may notify us of a Seed they consider illegal content, using
 the report affordance on the public share page (`/s/{hash}`) or by writing to
 **lorenco@fluera.dev**. We act on valid notices in a timely, diligent,
 non-arbitrary and objective manner. The intake and workflow are specified in the
@@ -299,7 +300,7 @@ copies lawfully retained (Sections 2.6 and 5.4).
 9.2 We may suspend or permanently ban your publishing access, remove your Seeds,
 and/or terminate these Creator Terms with respect to you, where you materially or
 repeatedly breach these Creator Terms or the Content Policy, where required by law
-or authority, or where necessary to protect users or Fluera. Serious violations
+or authority, or where necessary to protect users or Stilera. Serious violations
 (in particular child-safety violations) result in immediate, permanent bans and
 may be reported to authorities.
 
@@ -317,7 +318,7 @@ import a Seed, and Creators are not paid for publishing.
 10.2 We reserve the right to introduce paid features, monetisation, or Creator
 payouts in the future. Any such feature will be governed by separate,
 clearly-presented terms that you must accept before participating. Nothing in
-these Creator Terms obliges Fluera to pay you for any Seed published under the
+these Creator Terms obliges Stilera to pay you for any Seed published under the
 current free model.
 
 ---
@@ -325,10 +326,10 @@ current free model.
 ## 11. Disclaimers, liability, governing law & changes
 
 11.1 **Disclaimers.** The Marketplace and all Seeds are provided **"as is"** and
-"as available". Seeds are user-generated study aids; Fluera does not create,
+"as available". Seeds are user-generated study aids; Stilera does not create,
 endorse, verify or guarantee the accuracy, completeness, quality, legality or
 fitness for any purpose of any Seed, and you use imported Seeds at your own risk.
-To the maximum extent permitted by law, Fluera disclaims all implied warranties.
+To the maximum extent permitted by law, Stilera disclaims all implied warranties.
 
 11.2 **Limitation of liability.** To the maximum extent permitted by applicable
 law, Lorenco Shametaj is not liable for indirect, incidental, special, consequential or
@@ -355,7 +356,7 @@ acceptance of that update.
 11.5 **Severability & entire agreement.** If any provision is held unenforceable,
 the remainder stays in effect. Together with the general Terms of Service, the
 Content Policy and the Privacy addendum, these Creator Terms are the entire
-agreement between you and Fluera regarding marketplace publishing.
+agreement between you and Stilera regarding marketplace publishing.
 
 ---
 

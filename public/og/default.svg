@@ -17,13 +17,13 @@
   <g transform="translate(72, 96)">
     <rect width="48" height="48" rx="12" fill="#2563eb"/>
     <image href="/assets/fluera_logo.png" x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
-    <text x="64" y="33" font-family="system-ui, sans-serif" font-size="22" fill="#fafaf7" font-weight="650" letter-spacing="0.4">Fluera</text>
+    <text x="64" y="33" font-family="system-ui, sans-serif" font-size="22" fill="#fafaf7" font-weight="650" letter-spacing="0.4">Stilera</text>
   </g>
 
   <!-- kicker -->
   <g transform="translate(72, 202)">
     <text font-family="ui-monospace, monospace" font-size="13" fill="#5b8def" letter-spacing="2.8" font-weight="600">
-      THE FLUERA SIGNATURE
+      THE STILERA SIGNATURE
     </text>
   </g>
 
@@ -74,7 +74,7 @@
   <!-- url -->
   <g transform="translate(1128, 580)">
     <text font-family="ui-monospace, monospace" font-size="12" fill="#9a9a9c" letter-spacing="1" text-anchor="end">
-      fluera.dev
+      stilera.app
     </text>
   </g>
 </svg>
