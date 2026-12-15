@@ -25,7 +25,7 @@ const copy: TwoActHomeCopy = {
     homeLabel: "Stilera, inizio della pagina",
     navLabel: "Sezioni",
     nav: { act1: "Prendi appunti", act2: "Studia", pricing: "Prezzi", privacy: "Privacy" },
-    cta: "Scaricala gratis",
+    cta: "Entra nella beta",
   },
   stores: { soon: "Presto su", getItOn: "Disponibile su", downloadOn: "Scarica da" },
   desktop: { button: "Scarica per {os}", meta: "Versione {version} · {mb} MB", also: "Anche per:", other: "Per il computer:" },
@@ -343,7 +343,14 @@ const copy: TwoActHomeCopy = {
       },
     ],
   },
-  download: { hand: "la prossima lezione", title: "prendila qui." },
+  download: {
+    hand: "la prossima lezione",
+    title: "prendila qui.",
+    beta: {
+      line: "La beta è aperta. Entra nel nostro Discord: nel canale del tuo dispositivo trovi il link per installarla.",
+      button: "Entra nella beta su Discord",
+    },
+  },
   footer: {
     name: "Stilera",
     place: "Padova",

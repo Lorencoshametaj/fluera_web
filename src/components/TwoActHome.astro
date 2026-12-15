@@ -398,6 +398,8 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
     <div class="th-wrap th-download-in">
       <p class="th-hand th-hand-34 th-download-hand">{copy.download.hand}</p>
       <h2 class="th-h2 th-h2-76">{copy.download.title}</h2>
+      <p class="th-lead th-download-beta">{copy.download.beta.line}</p>
+      <a class="th-cta th-cta-beta" href={SITE.community.discord} rel="noopener">{copy.download.beta.button}</a>
       <TwoActHomeDesktop copy={copy.desktop} />
       <div class="th-stores th-stores4">
         {stores.map((store) => (
@@ -918,6 +920,8 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   .th-download { border-top: 1px solid var(--hair); }
   .th-download-in { padding-top: 88px; padding-bottom: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
   .th-download-hand { transform: rotate(-2deg); }
+  .th-download-beta { margin: 0; max-width: 560px; }
+  .th-cta-beta { margin-left: 0; margin-bottom: 10px; }
 
   /* ── footer ── */
   .th-footer { border-top: 1px solid var(--hair); background: var(--bg); }

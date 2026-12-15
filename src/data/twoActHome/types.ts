@@ -187,7 +187,13 @@ export interface TwoActHomeCopy {
     title: string;
     points: { title: string; body: string }[];
   };
-  download: { hand: string; title: string };
+  download: {
+    hand: string;
+    title: string;
+    /** The open beta goes through the Discord server (Lorenco, 15/12/2026):
+     *  the channel of each device carries the install link. */
+    beta: { line: string; button: string };
+  };
   footer: {
     /** «Stilera» — the old name is not said anywhere on the site since
      *  14/12/2026 («Fluera» is a mark registered in the EU by others). */
