@@ -149,10 +149,12 @@ const metaDescription = (() => {
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 
-{/* Every page's LCP is a display headline set in these two faces: preloading
-    them removes the swap flash without blocking render (font-display: swap). */}
-<link rel="preload" href="/fonts/Sora-Bold.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/fonts/PlayfairDisplay-SemiBoldItalic.woff2" as="font" type="font/woff2" crossorigin />
+{/* The header's name «Stilera» and the body text are set in Sora (variable):
+    preloading it removes the swap flash without blocking render. Until
+    2026-12-17 the name was «Stil» Sora Bold + «era» Playfair italic and these
+    preloads were Sora-Bold and Playfair; since the one-word name nothing on
+    the site uses Playfair, and a preload nobody uses is a wasted download. */}
+<link rel="preload" href="/fonts/Sora-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
 {plausibleOrigin && (
   <>

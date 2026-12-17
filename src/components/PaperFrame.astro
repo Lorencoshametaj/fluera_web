@@ -40,8 +40,8 @@ const year = new Date().getFullYear();
   <header class="pf-header">
     <div class="pf-wrap pf-header-row">
       <a class="pf-logo" href={home} aria-label={COPY.homeLabel}>
-        <span class="pf-pen" aria-hidden="true"><img src="/img/home/pen.png" alt="" width="52" height="52" /></span>
-        <span class="pf-wordmark" aria-hidden="true"><span class="flu">Stil</span><span class="era">era</span></span>
+        <img class="pf-mark" src="/img/brand/stilera-s.svg" alt="" width="30" height="32" aria-hidden="true" />
+        <span class="pf-wordmark" aria-hidden="true">Stilera</span>
       </a>
       <a class="pf-cta" href={download}>{COPY.cta}</a>
     </div>
@@ -95,11 +95,8 @@ const year = new Date().getFullYear();
   .pf-header { border-bottom: 1px solid var(--hair); }
   .pf-header-row { padding-top: 18px; padding-bottom: 18px; display: flex; align-items: center; gap: 24px; }
   .pf-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .pf-pen { display: inline-block; position: relative; width: 24px; height: 34px; overflow: hidden; flex: none; }
-  .pf-pen img { position: absolute; width: 52px; height: 52px; max-width: none; left: -14px; top: -9px; }
-  .pf-wordmark { font-size: 26px; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; direction: ltr; }
-  .pf-wordmark .flu { font-family: "Sora Stilera", "Stilera Sora Text", sans-serif; font-weight: 700; }
-  .pf-wordmark .era { font-family: "Playfair Stilera", Georgia, serif; font-style: italic; font-weight: 600; }
+  .pf-mark { display: block; width: auto; height: 32px; flex: none; }
+  .pf-wordmark { font-family: "Stilera Sora Text", "Sora Stilera", sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; direction: ltr; }
   .pf-cta { margin-left: auto; text-decoration: none; background: var(--ink); color: var(--bg) !important; padding: 11px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; white-space: nowrap; }
   .pf-main { flex: 1; }
   .pf-main:focus { outline: none; }

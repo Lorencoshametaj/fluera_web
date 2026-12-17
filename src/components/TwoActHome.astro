@@ -98,8 +98,8 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   <header class="th-header">
     <div class="th-wrap th-header-row">
       <a class="th-logo" href={`#${ids.start}`} aria-label={copy.header.homeLabel}>
-        <span class="th-pen" aria-hidden="true"><img src="/img/home/pen.png" alt="" width="52" height="52" /></span>
-        <span class="th-wordmark" aria-hidden="true"><span class="flu">Stil</span><span class="era">era</span></span>
+        <img class="th-mark" src="/img/brand/stilera-s.svg" alt="" width="30" height="32" aria-hidden="true" />
+        <span class="th-wordmark" aria-hidden="true">Stilera</span>
       </a>
       <nav class="th-nav" aria-label={copy.header.navLabel}>
         <a href={`#${ids.act1}`}>{copy.header.nav.act1}</a>
@@ -693,11 +693,8 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   .th-header { border-bottom: 1px solid var(--hair); }
   .th-header-row { padding-top: 18px; padding-bottom: 18px; display: flex; align-items: center; gap: 32px; }
   .th-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .th-pen { display: inline-block; position: relative; width: 24px; height: 34px; overflow: hidden; flex: none; }
-  .th-pen img { position: absolute; width: 52px; height: 52px; max-width: none; left: -14px; top: -9px; }
-  .th-wordmark { font-size: 26px; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; direction: ltr; }
-  .th-wordmark .flu { font-family: "Sora Stilera", "Stilera Sora Text", sans-serif; font-weight: 700; }
-  .th-wordmark .era { font-family: "Playfair Stilera", Georgia, serif; font-style: italic; font-weight: 600; }
+  .th-mark { display: block; width: auto; height: 32px; flex: none; }
+  .th-wordmark { font-family: "Stilera Sora Text", "Sora Stilera", sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; direction: ltr; }
   .th-nav { display: flex; gap: 28px; font-size: 15px; margin-left: 12px; color: var(--muted); }
   .th-nav a { text-decoration: none; }
   .th-nav a:hover { color: var(--ink); }

@@ -184,7 +184,8 @@ console.log("\nThe English and Italian homepages are the two-act home");
     const missingClips = [...new Set(clips)].filter((src) => !fileExists(src.slice(1)));
     check(`/${page.label} home: every clip it names is shipped`, clips.length >= 22 && missingClips.length === 0,
       missingClips.join(", ") || `${clips.length} clips`);
-    const stills = [...markup.matchAll(/<img[^>]*src="(\/img\/home\/[a-z-]+\.(?:webp|png))"/g)].map((m) => m[1]);
+    // 17/12: the header's pen became the S of the «firma» logo (/img/brand/), so the brand mark counts too.
+    const stills = [...markup.matchAll(/<img[^>]*src="(\/img\/(?:home|brand)\/[a-z-]+\.(?:webp|png|svg))"/g)].map((m) => m[1]);
     const missingStills = stills.filter((src) => !fileExists(src.slice(1)));
     check(`/${page.label} home: every still it shows is shipped`, stills.length >= 2 && missingStills.length === 0,
       missingStills.join(", ") || `${stills.length} images`);
