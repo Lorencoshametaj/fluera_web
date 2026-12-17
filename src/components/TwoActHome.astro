@@ -396,6 +396,13 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
 
   <section id={ids.download} class="th-download">
     <div class="th-wrap th-download-in">
+      {/* 17/12/2026, board «Il sito: l'icona in Scarica» (option «grande, a destra»):
+          the app's real icon, named as on the phone's home screen, so the
+          visitor knows what to look for after installing. Decorative. */}
+      <figure class="th-appicon" aria-hidden="true">
+        <img src="/img/brand/stilera-app-icon.svg" alt="" width="200" height="200" />
+        <figcaption>{SITE.name}</figcaption>
+      </figure>
       <p class="th-hand th-hand-34 th-download-hand">{copy.download.hand}</p>
       <h2 class="th-h2 th-h2-76">{copy.download.title}</h2>
       <p class="th-lead th-download-beta">{copy.download.beta.line}</p>
@@ -915,7 +922,24 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
 
   /* ── download ── */
   .th-download { border-top: 1px solid var(--hair); }
-  .th-download-in { padding-top: 88px; padding-bottom: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .th-download-in { position: relative; padding-top: 88px; padding-bottom: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  /* Wide page: big, in the half the text leaves empty. The paper tile is the
+     page's own colour, so a hairline and a soft shadow lift it off the page. */
+  .th-appicon {
+    position: absolute; right: 9%; top: 50%; transform: translateY(-50%); margin: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .th-appicon img {
+    display: block; width: 200px; height: 200px; border-radius: 22.5%;
+    box-shadow: 0 0 0 1px rgba(35, 33, 27, 0.07), 0 2px 4px rgba(35, 33, 27, 0.06), 0 18px 40px -12px rgba(35, 33, 27, 0.28);
+  }
+  .th-appicon figcaption { font-family: "Stilera Sora Text", sans-serif; font-weight: 500; font-size: 14px; color: var(--ink); }
+  /* Narrower than text (640) + icon: the icon opens the section, smaller. */
+  @container th (max-width: 1100px) {
+    .th-appicon { position: static; transform: none; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .th-appicon img { width: 76px; height: 76px; }
+    .th-appicon figcaption { font-size: 12px; width: 76px; text-align: center; }
+  }
   .th-download-hand { transform: rotate(-2deg); }
   .th-download-beta { margin: 0; max-width: 560px; }
   .th-cta-beta { margin-left: 0; margin-bottom: 10px; }
