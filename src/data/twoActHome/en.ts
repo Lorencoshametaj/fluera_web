@@ -324,7 +324,7 @@ const copy: TwoActHomeCopy = {
       free: "The canvas, every way to take notes, PDFs, Stilonda, the review, the boxes and Recall. 4 lecture notes a month. 500 MB in the cloud.",
       cloud: "20 GB for your canvases, the same on phone, tablet and computer.",
       ia: "Unlimited lecture notes. Asks you questions about what you wrote. The oral and written exam, book closed, that tells you what is missing. Solve with me: exercises step by step, without giving you the answer. Reads handwritten formulas and boards. Connect your assistant to your courses. Gives your concepts a title, on its own.",
-      cloud_ia: "Everything together, for the whole academic year.",
+      cloud_ia: "Everything together, for the whole academic year. What Mentor does on one device is on all of them, with 20 GB instead of 500 MB: lecture notes, exams and review, with your lectures’ audio.",
     },
     mentorTrial: "Try 14 days free",
     priceNote: "Prices for Italy, in euros. Your app store shows the price for your country.",

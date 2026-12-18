@@ -79,6 +79,7 @@ const data: PricingData = {
       tagline:
         "Tutto Stilera, su ogni dispositivo, con il tutor. Il piano consigliato.",
       features: [
+        "Quello che Mentore fa su un dispositivo lo ritrovi su tutti, senza il limite dei 500 MB e con la voce delle lezioni",
         "Tutto Ovunque: 20 GB e le lezioni con la voce",
         "Tutto Mentore: domande, esame, titoli e formule",
         "Una quota al mese, sempre visibile in percentuale",

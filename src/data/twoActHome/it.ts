@@ -322,7 +322,7 @@ const copy: TwoActHomeCopy = {
       free: "Il canvas, tutti i metodi per prendere appunti, i PDF, Stilonda, il ripasso, i riquadri e il Richiamo. 4 sbobine al mese. 500 MB nel cloud.",
       cloud: "20 GB per i tuoi canvas, gli stessi su telefono, tablet e computer.",
       ia: "Sbobine illimitate. Ti fa domande su quello che hai scritto. L’esame orale e scritto, a libro chiuso, che ti dice cosa manca. Risolvi con me: gli esercizi passo per passo, senza darti la soluzione. Legge le formule scritte a mano e le lavagne. Collega il tuo assistente ai tuoi corsi. Dà un titolo ai tuoi concetti, da solo.",
-      cloud_ia: "Tutto insieme, per tutto l'anno accademico.",
+      cloud_ia: "Tutto insieme, per tutto l'anno accademico. Quello che Mentore fa su un dispositivo lo ritrovi su tutti, con 20 GB invece di 500 MB: sbobine, esami e ripasso, con la voce delle lezioni.",
     },
     mentorTrial: "Prova 14 giorni gratis",
     priceNote: "Prezzi per l’Italia, in euro. Nello store vedi il prezzo del tuo paese.",
