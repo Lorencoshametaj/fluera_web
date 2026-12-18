@@ -26,7 +26,7 @@ const copy: TwoActHomeCopy = {
   header: {
     homeLabel: "Stilera, top of the page",
     navLabel: "Sections",
-    nav: { act1: "Take notes", act2: "Study", pricing: "Pricing", privacy: "Privacy" },
+    nav: { act1: "Take notes", act2: "Study", features: "What you can do", pricing: "Pricing", privacy: "Privacy" },
     cta: "Join the beta",
   },
   stores: { soon: "Soon on", getItOn: "Get it on", downloadOn: "Download on" },
@@ -96,7 +96,7 @@ const copy: TwoActHomeCopy = {
         nav: "Voice and transcript",
         note: "if you record the lecture",
         title: "Record the lecture. The transcript comes out ready.",
-        body: "You record the lecture and the transcript lands on the canvas ready to go. You write on it with the pen, tidy it up, and review it like everything else.",
+        body: "You record the lecture and the transcript lands on the canvas ready to go. You write on it with the pen, tidy it up, and review it like everything else. Free, you make 4 a month; with Mentor they are unlimited.",
         chore: { before: "transcribing an hour of lecture", after: "it comes out ready" },
         still: "transcript",
         alt: "Stilera on a computer: the transcript of an internal medicine lecture (“Ipertensione secondaria”, in Italian) open in the reader and laid out like a document: the title, the chapter index with the minutes of the recording, and the section of what the lecturer will ask at the exam, with each sentence and the minute it was said.",
@@ -256,6 +256,7 @@ const copy: TwoActHomeCopy = {
   },
   stageCaption: "Demo with the real app",
   stillCaption: "A photo of the real app",
+  allFeatures: "Everything you can do →",
   creditsLabel: "In the demo:",
   becomes: "becomes",
   more: {
@@ -318,15 +319,16 @@ const copy: TwoActHomeCopy = {
   pricing: {
     kicker: "Pricing",
     title: "The canvas is free. Forever.",
-    body: "Taking notes in every way of Act 1 and the review without AI are free. You pay only if you want your canvases on all your devices, with Anywhere, or the AI that reads your notes, with Mentor. Prices include VAT; you cancel from Google Play or the App Store.",
+    body: "Taking notes in every way of Act 1, with 4 new lecture notes a month, and the review without AI are free, and your canvases are already the same on all your devices, up to 500 MB. You pay only if you want more space and your recorded lectures on all your devices, with Anywhere, or unlimited lecture notes and the AI that reads your notes, with Mentor. Prices include VAT; you cancel from Google Play or the App Store.",
     what: {
-      free: "The canvas, every way to take notes, PDFs, Stilonda, the review, the boxes and Recall. 500 MB in the cloud.",
+      free: "The canvas, every way to take notes, PDFs, Stilonda, the review, the boxes and Recall. 4 lecture notes a month. 500 MB in the cloud.",
       cloud: "20 GB for your canvases, the same on phone, tablet and computer.",
-      ia: "The tutor that asks you questions, the exam on your notes, written or out loud, and Solve with me. It also names your concepts and reads formulas and whiteboards.",
+      ia: "Unlimited lecture notes. Asks you questions about what you wrote. The oral and written exam, book closed, that tells you what is missing. Solve with me: exercises step by step, without giving you the answer. Reads handwritten formulas and boards. Connect your assistant to your courses. Gives your concepts a title, on its own.",
       cloud_ia: "Everything together, for the whole academic year.",
     },
     mentorTrial: "Try 14 days free",
     priceNote: "Prices for Italy, in euros. Your app store shows the price for your country.",
+    compare: "Compare plans",
   },
   privacy: {
     title: "Your notes stay yours.",
@@ -341,7 +343,7 @@ const copy: TwoActHomeCopy = {
       },
       {
         title: "Works without AI too",
-        body: "The canvas, the methods of Act 1 and the review work without a subscription.",
+        body: "The canvas, the methods of Act 1 (with 4 lecture notes a month) and the review work without a subscription.",
       },
     ],
   },

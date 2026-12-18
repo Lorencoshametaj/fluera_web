@@ -74,6 +74,8 @@ const plans = pricing.tiers.map((tier) => ({
   trial: tier.id === "ia" ? copy.pricing.mentorTrial : null,
 }));
 
+// The «What you can do» page (queue 300).
+const featuresPath = locale === "en" ? "/features/" : `/${locale}/features/`;
 // The legal texts live once, at unprefixed paths: Italian at /legal/<doc>,
 // English at /legal/<doc>/en.
 const legal = (doc: "privacy" | "terms") => (locale === "it" ? `/legal/${doc}` : `/legal/${doc}/en`);
@@ -103,6 +105,7 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
       <nav class="th-nav" aria-label={copy.header.navLabel}>
         <a href={`#${ids.act1}`}>{copy.header.nav.act1}</a>
         <a href={`#${ids.act2}`}>{copy.header.nav.act2}</a>
+        <a href={featuresPath}>{copy.header.nav.features}</a>
         <a href={`#${ids.pricing}`}>{copy.header.nav.pricing}</a>
         <a href={`#${ids.privacy}`}>{copy.header.nav.privacy}</a>
       </nav>
@@ -296,6 +299,7 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
               ))}
             </div>
           </div>
+          <p class="th-wrap th-all"><a href={featuresPath}>{copy.allFeatures}</a></p>
           {isAct2 && <div class="th-act2-tail"></div>}
         </section>
       </Fragment>
@@ -354,6 +358,7 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
           <figcaption class="th-vcap" data-th-vcap>{firstMore.caption}</figcaption>
         </figure>
       </div>
+      <p class="th-all"><a href={featuresPath}>{copy.allFeatures}</a></p>
     </div>
   </section>
 
@@ -376,6 +381,7 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
         ))}
       </div>
       <p class="th-pricing-note">{copy.pricing.priceNote}</p>
+      <a class="th-compare" href={locale === "en" ? "/pricing/" : `/${locale}/pricing/`}>{copy.pricing.compare}</a>
     </div>
   </section>
 
@@ -422,6 +428,8 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
     <div class="th-wrap th-foot">
       <span class="th-foot-copy">© {year} {copy.footer.name} · {copy.footer.place}</span>
       <nav class="th-foot-nav" aria-label={copy.footer.navLabel}>
+        <a href={featuresPath}>{copy.header.nav.features}</a>
+        <a href={locale === "en" ? "/pricing/" : `/${locale}/pricing/`}>{copy.header.nav.pricing}</a>
         <a href={legal("privacy")}>{copy.footer.privacyPolicy}</a>
         <a href={legal("terms")}>{copy.footer.terms}</a>
         <a href={SITE.community.discord} rel="noopener">Discord</a>
@@ -860,6 +868,13 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
     color-scheme: dark; background: var(--bg); color: var(--ink);
   }
   .th-act2-tail { height: 96px; }
+  /* The link to the «What you can do» page (queue 300), at the end of each act. */
+  .th-all { margin: 0; padding-top: 8px; padding-bottom: 56px; }
+  .th-more-in .th-all { padding-bottom: 0; margin-top: 40px; }
+  .th-all a {
+    font-size: 17px; font-weight: 600; color: var(--pen) !important; text-decoration: underline;
+    text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center;
+  }
 
   /* ── bridge ── */
   .th-bridge { background: linear-gradient(#faf8f2 0%, #f2ede2 60%, #2a251c 100%); }
@@ -911,6 +926,11 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   .th-plan-per { margin: 0; font-size: 13px; color: var(--muted); }
   .th-plan-what { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
   .th-pricing-note { margin: -12px 0 0; font-size: 13px; color: var(--muted); }
+  /* The link to the plan comparison page (queue 248). */
+  .th-compare {
+    align-self: flex-start; margin-top: -8px; font-size: 15px; font-weight: 600; color: var(--pen) !important;
+    text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center;
+  }
 
   /* ── privacy ── */
   .th-privacy { background: #f2ede2; border-top: 1px solid var(--hair); }

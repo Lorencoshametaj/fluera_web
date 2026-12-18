@@ -1,0 +1,192 @@
+---
+/**
+ * «What you can do» (/features/ and /it/features/, queue 300, 18/12/2026):
+ * every feature the app has switched on today, in the order of a student's
+ * day, each with a picture of the real app and the plan it needs.
+ *
+ * The rows (which features, in which section, which plan, which switches of the
+ * app they depend on) come from `src/data/features/catalog.ts`, bound to the
+ * app by `public_truth_gate.dart` (predicate P4): a row for a switched-off
+ * feature, or with the wrong plan, turns the gate red. The words come from
+ * `src/data/features/<locale>.ts`.
+ * Header and footer are the home's (TwoActHome), with links back to it.
+ * Styles: `src/styles/features.css`.
+ */
+import "@/styles/features.css";
+import type { Locale } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
+import type { FeaturesCopy } from "@/data/features/types";
+import { SECTION_ORDER, featuresOf } from "@/data/features/catalog";
+import type { TwoActHomeCopy } from "@/data/twoActHome/types";
+import { SITE } from "@/lib/site";
+
+export interface Props {
+  locale: Locale;
+  copy: FeaturesCopy;
+  home: TwoActHomeCopy;
+}
+
+const { locale, copy, home } = Astro.props;
+const homePath = locale === "en" ? "/" : `/${locale}/`;
+const onHome = (id: string) => `${homePath}#${id}`;
+const ids = home.ids;
+const pricingPath = locale === "en" ? "/pricing/" : `/${locale}/pricing/`;
+const featuresOfLocale = (l: Locale) => (l === "en" ? "/features/" : `/${l}/features/`);
+
+const sections = SECTION_ORDER.map((key, i) => {
+  const rows = featuresOf(key);
+  return {
+    key,
+    n: i + 1,
+    words: copy.sections[key],
+    rows,
+    count: key === "privacy" ? copy.privacyPoints.length : rows.length,
+  };
+});
+
+const legal = (doc: "privacy" | "terms") => (locale === "it" ? `/legal/${doc}` : `/legal/${doc}/en`);
+const LANGUAGES: [Locale, string][] = [
+  ["it", "Italiano"],
+  ["en", "English"],
+];
+const year = new Date().getFullYear();
+---
+
+<div class="ft" data-features-page>
+  <a class="ft-skip" href="#features">{t("nav.skipToContent", locale)}</a>
+
+  <header class="ft-header">
+    <div class="ft-wrap ft-header-row">
+      <a class="ft-logo" href={homePath} aria-label={home.header.homeLabel}>
+        <img class="ft-firma" src="/img/brand/stilera-firma.svg" alt="" width="117" height="36" aria-hidden="true" />
+      </a>
+      <nav class="ft-nav" aria-label={home.header.navLabel}>
+        <a href={onHome(ids.act1)}>{home.header.nav.act1}</a>
+        <a href={onHome(ids.act2)}>{home.header.nav.act2}</a>
+        <a href={featuresOfLocale(locale)} aria-current="page">{home.header.nav.features}</a>
+        <a href={pricingPath}>{home.header.nav.pricing}</a>
+        <a href={onHome(ids.privacy)}>{home.header.nav.privacy}</a>
+      </nav>
+      <a class="ft-cta" href={onHome(ids.download)}>{home.header.cta}</a>
+    </div>
+  </header>
+
+  <section id="features" class="ft-wrap ft-hero" tabindex="-1">
+    <p class="ft-kicker">{copy.kicker}</p>
+    <h1 class="ft-h1">{copy.title}<span class="ft-hand">{copy.hand}</span></h1>
+    <p class="ft-lead">{copy.lead}</p>
+    <ul class="ft-legend">
+      {(["free", "mentor", "anywhere"] as const).map((plan) => (
+        <li><span class={`ft-pill ft-pill-${plan}`}>{copy.plans[plan]}</span><span>{copy.legend[plan]}</span></li>
+      ))}
+      <li><a class="ft-compare" href={pricingPath}>{copy.compare}</a></li>
+    </ul>
+  </section>
+
+  <nav class="ft-wrap ft-index" aria-labelledby="ft-index-title">
+    <div class="ft-index-box">
+      <h2 id="ft-index-title" class="ft-index-title">{copy.indexTitle}</h2>
+      <ol class="ft-index-list">
+        {sections.map((s) => (
+          <li>
+            <a href={`#${s.words.anchor}`}>
+              <span class="ft-index-n" aria-hidden="true">{s.n}</span>
+              <span class="ft-index-name">{s.words.nav}<span class="ft-index-count">{copy.count(s.count)}</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </nav>
+
+  {sections.map((s) => (
+    <section id={s.words.anchor} class="ft-section" aria-labelledby={`${s.words.anchor}-title`} tabindex="-1">
+      <div class="ft-wrap ft-section-in">
+        <div class="ft-section-head">
+          <span class="ft-section-n" aria-hidden="true">{s.n}</span>
+          <div>
+            <h2 id={`${s.words.anchor}-title`} class="ft-h2">{s.words.title}</h2>
+            <p class="ft-section-intro">{s.words.intro}</p>
+          </div>
+          <a class="ft-up" href="#ft-index-title">{copy.up}</a>
+        </div>
+        {s.key === "privacy" ? (
+          <ul class="ft-priv">
+            {copy.privacyPoints.map((p) => (
+              <li>
+                <h3 class="ft-priv-title">{p.title}</h3>
+                <p class="ft-priv-line">{p.line}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul class="ft-grid">
+            {s.rows.map((row) => {
+              const words = copy.features[row.id];
+              return (
+                <li class="ft-card" id={`${s.words.anchor}-${row.id}`}>
+                  <figure class={`ft-shot is-${row.image.shape}`}>
+                    <img src={(locale === "it" && row.image.it) || row.image.src} width={row.image.width} height={row.image.height} alt={words.alt} loading="lazy" decoding="async" />
+                  </figure>
+                  <a class={`ft-pill ft-pill-${row.plan}`} href={pricingPath}>{copy.plans[row.plan]}</a>
+                  <h3 class="ft-card-title">{words.title}</h3>
+                  <p class="ft-card-line">{words.line}</p>
+                  {words.credits && words.credits.length > 0 && (
+                    <p class="ft-credit">
+                      {copy.creditsLabel}{" "}
+                      {words.credits.map((c, k) => (
+                        <Fragment>{k > 0 && " · "}<a href={c.href} rel="noopener" target="_blank">{c.work}</a>{", "}{c.licenseHref ? <a href={c.licenseHref} rel="license noopener" target="_blank">{c.license}</a> : c.license}</Fragment>
+                      ))}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class="ft-end">
+    <div class="ft-wrap ft-end-in">
+      <p class="ft-end-hand">{copy.end.hand}</p>
+      <h2 class="ft-h2">{copy.end.title}</h2>
+      <p class="ft-section-intro">{copy.end.beta}</p>
+      <div class="ft-end-row">
+        <a class="ft-cta" href={SITE.community.discord} rel="noopener">{home.download.beta.button}</a>
+        <a class="ft-ghost" href={pricingPath}>{copy.compare}</a>
+      </div>
+      <a class="ft-back" href={homePath}>{copy.end.back}</a>
+    </div>
+  </section>
+
+  <footer class="ft-footer">
+    <div class="ft-wrap ft-foot">
+      <span class="ft-foot-copy">© {year} {home.footer.name} · {home.footer.place}</span>
+      <nav class="ft-foot-nav" aria-label={home.footer.navLabel}>
+        <a href={featuresOfLocale(locale)} aria-current="page">{home.header.nav.features}</a>
+        <a href={pricingPath}>{home.header.nav.pricing}</a>
+        <a href={legal("privacy")}>{home.footer.privacyPolicy}</a>
+        <a href={legal("terms")}>{home.footer.terms}</a>
+        <a href={SITE.community.discord} rel="noopener">Discord</a>
+        <a href={`mailto:${SITE.company.supportEmail}`}>{SITE.company.supportEmail}</a>
+      </nav>
+      <label class="ft-lang">
+        <span>{home.footer.language}</span>
+        <select data-ft-lang>
+          {LANGUAGES.map(([code, name]) => (
+            <option value={featuresOfLocale(code)} lang={code} selected={code === locale}>{name}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+  </footer>
+</div>
+
+<script>
+  document.querySelector<HTMLSelectElement>("[data-ft-lang]")?.addEventListener("change", (event) => {
+    const target = (event.target as HTMLSelectElement).value;
+    if (target) window.location.href = target;
+  });
+</script>

@@ -3,7 +3,7 @@ lang: "en"
 slug: "terms"
 title: "Terms of Service"
 versione: "1.6"
-aggiornato: "October 25, 2026"
+aggiornato: "December 17, 2026"
 sommario: "These Terms of Service (the \"**Terms**\") govern access to and use of the Stilera application and related services. Using the service implies full acceptance of these Terms."
 fonte: "Fluera/assets/legal/terms_en.md"
 ---
@@ -21,7 +21,7 @@ Stilera is provided by:
 
 ## 2. Acceptance of Terms
 
-Using the Stilera app and the site fluera.dev implies full and unconditional acceptance of these Terms. If you do not accept them, please do not use the service.
+Using the Stilera app and the site stilera.app implies full and unconditional acceptance of these Terms. If you do not accept them, please do not use the service.
 
 These Terms, together with the Privacy Policy, constitute the complete agreement between you and the Provider.
 
@@ -118,7 +118,9 @@ AI features use Google Gemini models, served via Google Vertex AI with processin
 ## 8. Subscriptions and payments
 
 ### 8.1 Plans
-Stilera has a Free plan and paid plans (Essential, Plus, Pro). Details (price, features, limits) are shown in-app on the upgrade screen. Prices may vary by region per app store rules.
+Stilera has a Free plan and three subscriptions: **Stilera Anywhere** (more space for canvases synced across your devices; annual only), **Stilera Mentor** (the AI features in §7; monthly or annual) and **Stilera Anywhere + Mentor** (both together; annual). The Free plan does not include AI features. With Mentor, outside the trial, you can add quota with **Spark** packs: one-time purchases that do not renew and stay until you use them, even after you cancel Mentor. Details (price, features, limits) are shown in-app on the plans screen. Prices may vary by region per app store rules. You subscribe in the app on a phone or tablet; with the same account the plan also works on your computer. On the Free plan, and on Stilera Anywhere without Mentor, you can make 4 new lecture notes every calendar month; with Mentor, trial included, they are unlimited. Recording and transcribing a lecture are not counted, and making lecture notes again for a lecture already counted does not count again (see Privacy Policy §2.7).
+
+**Mentor trial.** Stilera Mentor can be tried free for 14 days, only if the store (App Store or Google Play) offers the trial to your account. At the end of the trial the subscription renews as paid, at the price shown before you confirm, unless you cancel in the store before the trial ends (see 8.2 and 8.3).
 
 ### 8.2 Billing and renewal
 Subscriptions are managed via Apple App Store, Google Play Store, or RevenueCat. Payment is charged upon purchase confirmation; renewal is automatic unless cancelled at least 24 hours before the period ends.

@@ -24,7 +24,7 @@ const copy: TwoActHomeCopy = {
   header: {
     homeLabel: "Stilera, inizio della pagina",
     navLabel: "Sezioni",
-    nav: { act1: "Prendi appunti", act2: "Studia", pricing: "Prezzi", privacy: "Privacy" },
+    nav: { act1: "Prendi appunti", act2: "Studia", features: "Cosa puoi fare", pricing: "Prezzi", privacy: "Privacy" },
     cta: "Entra nella beta",
   },
   stores: { soon: "Presto su", getItOn: "Disponibile su", downloadOn: "Scarica da" },
@@ -94,7 +94,7 @@ const copy: TwoActHomeCopy = {
         nav: "Voce e sbobina",
         note: "chi registra la lezione",
         title: "Registra la lezione. La sbobina esce già fatta.",
-        body: "Registri la lezione e la sbobina arriva sul canvas già pronta. Ci scrivi sopra con la penna, la sistemi, e la ripassi come il resto.",
+        body: "Registri la lezione e la sbobina arriva sul canvas già pronta. Ci scrivi sopra con la penna, la sistemi, e la ripassi come il resto. Gratis ne fai 4 al mese; con Mentore sono illimitate.",
         chore: { before: "sbobinare un'ora di lezione", after: "esce già fatta" },
         still: "transcript",
         alt: "Stilera sul computer: la sbobina di una lezione di medicina interna, «Ipertensione secondaria», aperta nel lettore e impaginata come un documento: il titolo, l'indice dei capitoli coi minuti della registrazione e la sezione «Lo chiede all'esame» con le frasi del docente e il minuto in cui le ha dette.",
@@ -254,6 +254,7 @@ const copy: TwoActHomeCopy = {
   },
   stageCaption: "Demo con l'app vera",
   stillCaption: "Foto dell'app vera",
+  allFeatures: "Tutto quello che puoi fare →",
   creditsLabel: "Nella demo:",
   becomes: "diventa",
   more: {
@@ -316,15 +317,16 @@ const copy: TwoActHomeCopy = {
   pricing: {
     kicker: "Prezzi",
     title: "Il canvas è gratis. Per sempre.",
-    body: "Prendere appunti in tutti i modi dell'atto 1 e il ripasso senza IA sono gratis. Paghi solo se vuoi i tuoi canvas su tutti i dispositivi, con Ovunque, o l'IA che legge i tuoi appunti, con Mentore. Prezzi IVA inclusa, si disdice da Google Play o dall'App Store.",
+    body: "Prendere appunti in tutti i modi dell'atto 1, con 4 sbobine nuove al mese, e il ripasso senza IA sono gratis, e i tuoi canvas sono già gli stessi su tutti i dispositivi, fino a 500 MB. Paghi solo se vuoi più spazio e le lezioni registrate su tutti i dispositivi, con Ovunque, o le sbobine illimitate e l'IA che legge i tuoi appunti, con Mentore. Prezzi IVA inclusa, si disdice da Google Play o dall'App Store.",
     what: {
-      free: "Il canvas, tutti i metodi per prendere appunti, i PDF, Stilonda, il ripasso, i riquadri e il Richiamo. 500 MB nel cloud.",
+      free: "Il canvas, tutti i metodi per prendere appunti, i PDF, Stilonda, il ripasso, i riquadri e il Richiamo. 4 sbobine al mese. 500 MB nel cloud.",
       cloud: "20 GB per i tuoi canvas, gli stessi su telefono, tablet e computer.",
-      ia: "Il tutor che ti fa domande, l’esame sui tuoi appunti, scritto o a voce, e Risolvi con me. In più dà un nome ai concetti e legge formule e lavagne.",
+      ia: "Sbobine illimitate. Ti fa domande su quello che hai scritto. L’esame orale e scritto, a libro chiuso, che ti dice cosa manca. Risolvi con me: gli esercizi passo per passo, senza darti la soluzione. Legge le formule scritte a mano e le lavagne. Collega il tuo assistente ai tuoi corsi. Dà un titolo ai tuoi concetti, da solo.",
       cloud_ia: "Tutto insieme, per tutto l'anno accademico.",
     },
     mentorTrial: "Prova 14 giorni gratis",
     priceNote: "Prezzi per l’Italia, in euro. Nello store vedi il prezzo del tuo paese.",
+    compare: "Confronta i piani",
   },
   privacy: {
     title: "I tuoi appunti restano tuoi.",
@@ -339,7 +341,7 @@ const copy: TwoActHomeCopy = {
       },
       {
         title: "Funziona anche senza IA",
-        body: "Il canvas, i metodi dell'atto 1 e il ripasso funzionano senza abbonamento.",
+        body: "Il canvas, i metodi dell'atto 1 (con 4 sbobine al mese) e il ripasso funzionano senza abbonamento.",
       },
     ],
   },

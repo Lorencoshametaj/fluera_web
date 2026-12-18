@@ -92,7 +92,8 @@ export interface TwoActHomeCopy {
   header: {
     homeLabel: string;
     navLabel: string;
-    nav: { act1: string; act2: string; pricing: string; privacy: string };
+    /** `features` names the «What you can do» page (/features/, queue 300). */
+    nav: { act1: string; act2: string; features: string; pricing: string; privacy: string };
     cta: string;
   };
   stores: {
@@ -158,6 +159,9 @@ export interface TwoActHomeCopy {
   stageCaption: string;
   /** Caption under a still photo in the two acts. */
   stillCaption: string;
+  /** The link to the «What you can do» page (/features/, queue 300) at the
+   *  end of act 1, act 2 and «and then, there's this too». */
+  allFeatures: string;
   /** Words before a step's credits ("In the demo:"). */
   creditsLabel: string;
   /** aria-label of the "→" between the chore and what replaces it. */
@@ -182,6 +186,8 @@ export interface TwoActHomeCopy {
      *  (the base country, decision of 14/12/2026); every other store converts
      *  them itself, and the app shows the store's own price. */
     priceNote: string;
+    /** The link to the plan comparison page (/pricing/, queue 248). */
+    compare: string;
   };
   privacy: {
     title: string;

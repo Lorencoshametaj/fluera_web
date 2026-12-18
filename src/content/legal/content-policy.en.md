@@ -8,7 +8,7 @@ fonte: "Fluera/assets/legal/content_policy_en.md"
 <!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
 
 > **⚠️ NOT REVIEWED BY A LAWYER.** This policy has been presented to users in
-> the app since 14 August 2026 and published on fluera.dev since 27 September
+> the app since 14 August 2026 and published on stilera.app since 27 September
 > 2026, but it has **not** been reviewed by a lawyer: it is a declared risk
 > decision, taken knowingly in order to ship v1, as for the Creator Terms of
 > Service. It does not constitute legal advice.

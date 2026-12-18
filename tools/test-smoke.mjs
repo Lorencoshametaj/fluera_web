@@ -6,8 +6,13 @@
  * the legal texts and the 404 (tools/check-only-new-site.mjs guards that
  * nothing else comes back). This suite checks what those pages must say:
  *   - the home's prices are the app's prices (fluera_pricing.dart)
+ *   - the page that compares the plans (/pricing/, /it/pricing/, queue 248):
+ *     same prices and plan names, linked from the home's pricing section
  *   - the 4 public plans, and nothing v1 doesn't ship
  *   - the two acts, clips, stills, credits, store buttons, computer download
+ *   - «What you can do» (/features/, /it/features/, queue 300): one card per
+ *     row of src/data/features/catalog.ts, each with a real picture and its
+ *     plan, linked from the home, the plans page and the menus
  *
  * Exits 0 on success, 1 on any failure (with a list of failures).
  */
@@ -68,6 +73,9 @@ function twoActPricing(html) {
   return start >= 0 && end > start ? html.slice(start, end) : "";
 }
 
+/** [FlueraPricing constant, value] pairs, read once below (null = unreadable). */
+let appPrices = [];
+
 console.log("Prices are the app's prices");
 {
   // The English home writes prices with a dot («€19.99»).
@@ -103,6 +111,7 @@ console.log("Prices are the app's prices");
     "cloud60IaAnnualEur",
   ];
   const values = names.map((n) => [n, constOf(n)]);
+  appPrices = values;
   const missing = values.filter(([, v]) => v === null).map(([n]) => n);
 
   // Fonte illeggibile ⇒ ROSSO, mai saltato in silenzio: un check che non puo'
@@ -238,6 +247,111 @@ console.log("\nThe English and Italian homepages are the two-act home");
       deskBlock !== "" && deskButtons === 2 * published && deskLinks.length === 4 * published
         && deskLinks.every((u) => /^https:\/\//.test(u)),
       `${published} published, ${deskButtons} buttons, ${deskLinks.length} links`);
+  }
+}
+
+console.log("\nThe page that compares the plans (queue 248)");
+{
+  // Lorenco, 16/12/2026: «e anche una pagina che confronta i piani!». It
+  // reuses /pricing/ and /it/pricing/ (retired on 14/12, see
+  // check-only-new-site.mjs) and must say what the home and the app say.
+  const PAGES = [
+    { route: "pricing/index.html", home: "index.html", href: "/pricing/", label: "en", lang: 'lang="en"', ovunque: "Anywhere", mentore: "Mentor",
+      faqNew: "Do I need Anywhere to have my canvases on all my devices?" },
+    { route: "it/pricing/index.html", home: "it/index.html", href: "/it/pricing/", label: "it", lang: 'lang="it"', ovunque: "Ovunque", mentore: "Mentore",
+      faqNew: "Serve Ovunque per avere i canvas su tutti i dispositivi?" },
+  ];
+  // The FAQ answered as if only Anywhere synced (queue 248): the free plan
+  // syncs too, up to 500 MB. The old questions must not come back.
+  const FAQ_OLD = [/Does Anywhere already work across devices/i, /Ovunque funziona già fra i dispositivi/i, /Team or Education plans/i, /Piani Team o Education/i];
+  for (const page of PAGES) {
+    const ok = fileExists(page.route);
+    check(`/${page.label}/pricing is a page in its language`, ok && read(page.route).includes(page.lang) && read(page.route).includes("<h1"));
+    if (!ok) continue;
+    const html = read(page.route);
+    const markup = html.replace(/<script[\s\S]*?<\/script>/g, "");
+    const table = (markup.match(/<table[\s\S]*?<\/table>/) || [""])[0];
+    check(`/${page.label}/pricing has the 4 public plans in its table`, hasPublicTiers(table, page.ovunque, page.mentore));
+    const cols = (table.match(/<th[^>]*class="cp-plan[ "]/g) || []).length;
+    check(`/${page.label}/pricing table has one column per plan`, cols === 4, String(cols));
+    const rows = [...table.matchAll(/<tr[^>]*>[\s\S]*?<\/tr>/g)].map((m) => m[0]).filter((tr) => tr.includes('class="cp-label"'));
+    const short = rows.filter((tr) => (tr.match(/<td[^>]*class="cp-cell/g) || []).length !== 4);
+    check(`/${page.label}/pricing: every row has a value for each of the 4 plans`, rows.length >= 8 && short.length === 0,
+      `${rows.length} rows, ${short.length} without 4 values`);
+    const shown = markup.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]*>/g, " ");
+    const said = [...markup.matchAll(/\s(?:alt|title|aria-label|content|placeholder)="([^"]*)"/g)].map((m) => m[1]).join(" ");
+    const oldName = `${shown} ${said}`.match(/Fluer\w*/g) || [];
+    check(`/${page.label}/pricing says Stilera and never «Fluera»`, oldName.length === 0, oldName.slice(0, 4).join(", "));
+    check(`/${page.label}/pricing: 500 MB for the free plan`, table.includes("500 MB"));
+    const faqOk = markup.includes(page.faqNew) && FAQ_OLD.every((re) => !re.test(markup));
+    check(`/${page.label}/pricing: the FAQ says the free plan syncs too`, faqOk);
+    const homeHtml = read(page.home);
+    check(`/${page.label} home links the page that compares the plans`, twoActPricing(homeHtml).includes(`class="th-compare" href="${page.href}"`));
+  }
+  // Same numbers as the app: the English page writes them with a dot.
+  const en = fileExists("pricing/index.html") ? read("pricing/index.html") : "";
+  for (const [name, v] of appPrices) {
+    if (v === null) continue; // reported above
+    const want = `€${v.toFixed(2)}`;
+    check(`/en/pricing shows ${want} (FlueraPricing.${name})`, en.includes(want));
+  }
+  check("/en/pricing price check read the app's prices", appPrices.length === 6 && appPrices.every(([, v]) => v !== null));
+}
+
+console.log("\n«What you can do» (queue 300)");
+{
+  // Lorenco, 18/12/2026: «la pagina "Cosa puoi fare" con tutte le funzioni».
+  // Which features and plans is bound to the app by public_truth_gate.dart
+  // (P4); here: the built page shows every row, with a picture and a plan.
+  const CATALOG = resolve(__dirname, "..", "src", "data", "features", "catalog.ts");
+  const catalog = existsSync(CATALOG) ? readFileSync(CATALOG, "utf8") : "";
+  const rowIds = [...catalog.matchAll(/\{\s*id:\s*"([a-z0-9-]+)"/g)].map((m) => m[1]);
+  check("the features catalog has rows", rowIds.length >= 20, `${rowIds.length} rows`);
+  const PAGES = [
+    { route: "features/index.html", home: "index.html", pricing: "pricing/index.html", href: "/features/", priceHref: "/pricing/", label: "en", lang: 'lang="en"', ai: null },
+    { route: "it/features/index.html", home: "it/index.html", pricing: "it/pricing/index.html", href: "/it/features/", priceHref: "/it/pricing/", label: "it", lang: 'lang="it"', ai: /\bAI\b/ },
+  ];
+  for (const page of PAGES) {
+    const ok = fileExists(page.route);
+    check(`/${page.label}/features is a page in its language`, ok && read(page.route).includes(page.lang) && read(page.route).includes("<h1"));
+    if (!ok) continue;
+    const markup = read(page.route).replace(/<script[\s\S]*?<\/script>/g, "");
+    const cards = [...markup.matchAll(/<li class="ft-card"[^>]*id="[^"]*?-([a-z0-9-]+)"[\s\S]*?<\/li>/g)];
+    const lost = rowIds.filter((id) => !cards.some((m) => m[0].match(/id="([^"]+)"/)[1].endsWith(`-${id}`)));
+    check(`/${page.label}/features shows one card per catalog row`, cards.length === rowIds.length && lost.length === 0,
+      `${cards.length} cards, ${rowIds.length} rows, missing ${lost.join(", ")}`);
+    const noPicture = cards.filter((m) => {
+      const img = m[0].match(/<img[^>]*src="([^"]+)"[^>]*alt="([^"]+)"/) || m[0].match(/<img[^>]*alt="([^"]+)"[^>]*src="([^"]+)"/);
+      if (!img) return true;
+      const src = img[0].match(/src="([^"]+)"/)[1];
+      return !fileExists(src.replace(/^\//, ""));
+    });
+    check(`/${page.label}/features: every card has a picture that exists, with words for it`, cards.length > 0 && noPicture.length === 0, `${noPicture.length} without`);
+    const noPlan = cards.filter((m) => !new RegExp(`<a class="ft-pill ft-pill-(free|mentor|anywhere)" href="${page.priceHref}"`).test(m[0]));
+    check(`/${page.label}/features: every card names its plan, linked to the plans page`, cards.length > 0 && noPlan.length === 0, `${noPlan.length} without`);
+    const shown = markup.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]*>/g, " ");
+    const said = [...markup.matchAll(/\s(?:alt|title|aria-label|content|placeholder)="([^"]*)"/g)].map((m) => m[1]).join(" ");
+    const words = `${shown} ${said}`;
+    const oldName = words.match(/Fluer\w*/g) || [];
+    check(`/${page.label}/features says Stilera and never «Fluera»`, oldName.length === 0, oldName.slice(0, 4).join(", "));
+    // Queue 299 (the grade in the scale of the student's country) is not on
+    // main: the oral says «an estimated grade», never out of thirty.
+    const thirty = words.match(/\/\s?30\b|trentesim\w*|out of thirty/gi) || [];
+    check(`/${page.label}/features: no grade out of 30`, thirty.length === 0, thirty.join(", "));
+    if (page.ai) {
+      const ai = words.match(page.ai) || [];
+      check(`/${page.label}/features: «IA», never «AI»`, ai.length === 0, `${ai.length}×`);
+    }
+    const anchors = [...markup.matchAll(/<ol class="ft-index-list">([\s\S]*?)<\/ol>/g)].flatMap((m) => [...m[1].matchAll(/href="#([^"]+)"/g)].map((h) => h[1]));
+    const dead = anchors.filter((a) => !markup.includes(`<section id="${a}"`));
+    check(`/${page.label}/features: the index jumps to its 10 sections`, anchors.length === 10 && dead.length === 0, `${anchors.length} links, dead ${dead.join(", ")}`);
+    const homeHtml = read(page.home);
+    // Astro adds `data-astro-cid-…` to every tag, and the act links also carry `th-wrap`.
+    const fromHome = (homeHtml.match(new RegExp(`class="[^"]*\\bth-all\\b"[^>]*><a href="${page.href}"`, "g")) || []).length;
+    check(`/${page.label} home links «What you can do» after act 1, act 2 and «and then»`, fromHome === 3, `${fromHome}×`);
+    const navAndFoot = (homeHtml.match(new RegExp(`<a href="${page.href}"[\\s>]`, "g")) || []).length - fromHome;
+    check(`/${page.label} home has «What you can do» in the menu and the footer`, navAndFoot >= 2, `${navAndFoot}×`);
+    check(`/${page.label}/pricing links «What you can do»`, fileExists(page.pricing) && read(page.pricing).includes(`href="${page.href}"`));
   }
 }
 
