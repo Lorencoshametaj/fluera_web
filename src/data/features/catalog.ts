@@ -101,6 +101,7 @@ export const FEATURES: FeatureRow[] = [
 
   // ── 3 · the web, with Stilonda
   { id: "web", section: "web", plan: "free", gates: ["inAppBrowser"], mentor: [], cloud: [], image: wide("web") },
+  { id: "lens", section: "web", plan: "free", gates: ["inAppBrowser", "multiview"], mentor: [], cloud: [], image: { ...wide("lens"), it: "/img/features/lens-it.webp" } },
   { id: "video-corner", section: "web", plan: "free", gates: ["inAppBrowser"], mentor: [], cloud: [], image: wide("video-corner") },
   { id: "lecture-ear", section: "web", plan: "free", gates: ["inAppBrowser"], mentor: ["sbobine"], cloud: [], image: wide("lecture-ear") },
 

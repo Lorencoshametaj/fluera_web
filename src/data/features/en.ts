@@ -139,6 +139,12 @@ const copy: FeaturesCopy = {
       alt: "On a computer, the “Phagocytosis” canvas on the left and Stilonda with the Wikipedia page on the right: the lassoed sentence is in the notes and highlighted on the page.",
       credits: creditsOf("web"),
     },
+    lens: {
+      title: "Search with Google Lens",
+      line: "Crop a figure from a PDF and search it with Google Lens: the results open in Stilonda, right beside it.",
+      alt: "The PDF “The neuron” open in Stilera: a blue box around the drawing of the synapse and, in the crop bar, the “Search with Google Lens” button.",
+      credits: [{ work: "the drawing of the neuron by LadyofHats", href: "https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_en.svg", license: "public domain" }],
+    },
     "video-corner": {
       title: "The video lecture in a corner",
       line: "The video stays in a corner and keeps playing while you write; one tap puts that minute in your notes.",

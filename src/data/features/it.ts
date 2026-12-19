@@ -139,6 +139,12 @@ const copy: FeaturesCopy = {
       alt: "Sul computer, a sinistra il canvas «Phagocytosis», a destra Stilonda con la pagina Wikipedia: la frase presa col lazo è negli appunti ed è evidenziata nella pagina.",
       credits: creditsOf("web"),
     },
+    lens: {
+      title: "Cerca con Google Lens",
+      line: "Ritagli una figura dal PDF e la cerchi con Google Lens: i risultati si aprono in Stilonda, lì accanto.",
+      alt: "Il PDF «Il neurone» aperto in Stilera: un riquadro blu attorno al disegno della sinapsi e, nella barra del ritaglio, la voce «Cerca con Google Lens».",
+      credits: [{ work: "il disegno del neurone di LadyofHats", href: "https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_it.svg", license: "pubblico dominio" }],
+    },
     "video-corner": {
       title: "La videolezione in un angolo",
       line: "Il video resta in un angolo e va avanti mentre scrivi; con un tocco quel minuto entra negli appunti.",
