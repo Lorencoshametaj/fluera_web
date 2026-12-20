@@ -101,6 +101,17 @@ export interface TwoActHomeCopy {
     getItOn: string;
     downloadOn: string;
   };
+  /** The computer installers from the site (queue 149): one button for the
+   *  visitor's own system, a line with the others. `{os}`, `{version}` and
+   *  `{mb}` are filled by the page. */
+  desktop: {
+    button: string;
+    meta: string;
+    /** Before the other systems, under the button. */
+    also: string;
+    /** Before the list when there is no button (phone, or no file for this system). */
+    other: string;
+  };
   /** The first screen (2026-12-04): what Stilera is, as a category and a path
    *  ("from the lecture to the exam, on one canvas"), over a full canvas of the
    *  real app with every way of taking notes in it. */
@@ -167,22 +178,32 @@ export interface TwoActHomeCopy {
     what: Record<PricingTierId, string>;
     /** Extra line under the Mentor period. */
     mentorTrial: string;
+    /** Small line under the plans: the euros are the Italian store prices
+     *  (the base country, decision of 14/12/2026); every other store converts
+     *  them itself, and the app shows the store's own price. */
+    priceNote: string;
+    /** The link to the plan comparison page (/pricing/, queue 248). */
+    compare: string;
   };
   privacy: {
     title: string;
     points: { title: string; body: string }[];
   };
-  download: { hand: string; title: string };
+  download: {
+    hand: string;
+    title: string;
+    /** The open beta goes through the Discord server (Lorenco, 15/12/2026):
+     *  the channel of each device carries the install link. */
+    beta: { line: string; button: string };
+  };
   footer: {
-    /** «Stilera (già Fluera)»: the stores still list the app as Fluera
-     *  until it is renamed, so the old name is said once. */
+    /** «Stilera» — the old name is not said anywhere on the site since
+     *  14/12/2026 («Fluera» is a mark registered in the EU by others). */
     name: string;
     place: string;
     navLabel: string;
     privacyPolicy: string;
     terms: string;
-    security: string;
-    press: string;
     language: string;
   };
 }

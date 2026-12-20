@@ -5,7 +5,7 @@ title: "Stilera Marketplace — Condizioni di Servizio per i Creator"
 versione: "mkt-2026-10"
 fonte: "Fluera/assets/legal/creator_terms_it.md"
 ---
-<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è Fluera/assets/legal/creator_terms_it.md, il testo che l'app mostra. -->
+<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
 
 > **⚠️ NON REVISIONATO DA UN LEGALE.** Questo documento è pubblicato e viene
 > presentato agli utenti dal 14 agosto 2026, ma **non** è stato revisionato da un
@@ -28,7 +28,7 @@ e coincide con `kMarketplaceTosVersion` in
 `fluera_engine/lib/src/marketplace/study_seed_publish.dart`. Modificare le
 condizioni comporta modificare quella costante e riottenere l'accettazione.*
 *La versione precedente, `mkt-2026-08`, valeva dal 14 agosto 2026; questa porta
-a 16 anni l'età minima per usare Stilera (già Fluera).*
+a 16 anni l'età minima per usare Stilera.*
 *⚠️ Fino al 2026-08-14 questo documento dichiarava `marketplace-terms-v1-2026-07`
 e il codice registrava tutt'altro: la stringa qui dev'essere la stessa del
 codice, o «a cosa ha acconsentito questa persona» non ha risposta.)*
@@ -50,8 +50,9 @@ sono qui incorporate mediante rinvio.
 
 ## 1. Ambito e accettazione
 
-1.1 Il **Stilera Marketplace** ("Marketplace") è un servizio, gestito da Stilera
-Srl ("Stilera", "noi", "ci"), che consente agli utenti di pubblicare modelli di
+1.1 Il **Stilera Marketplace** ("Marketplace") è un servizio, gestito da Lorenco
+Shametaj (persona fisica; «Stilera» è il marchio/prodotto — società in corso di
+costituzione) ("Stilera", "noi", "ci"), che consente agli utenti di pubblicare modelli di
 studio — schede, appunti e diagrammi scritti o disegnati a mano creati
 nell'app Stilera — affinché altri utenti possano scoprirli, visualizzarne
 l'anteprima e importarli. Un singolo elemento pubblicato è un **"Seed"**. Un
@@ -86,8 +87,8 @@ presente Sezione concede una licenza, non un trasferimento della titolarità.
 
 2.2 **Concessione della licenza.** Per ciascun Seed che pubblichi, e per tutto il
 tempo in cui rimane pubblicato (oltre a un breve periodo tecnico successivo per
-cache, backup e copie già distribuite a chi le ha importate), concedi a Stilera
-Srl una **licenza mondiale, non esclusiva, esente da royalty, sub-licenziabile e
+cache, backup e copie già distribuite a chi le ha importate), concedi a Lorenco
+Shametaj una **licenza mondiale, non esclusiva, esente da royalty, sub-licenziabile e
 trasferibile** per:
 
   (a) ospitare, archiviare, sottoporre a backup e riprodurre il Seed;

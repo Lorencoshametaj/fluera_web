@@ -5,7 +5,7 @@ title: "Stilera Marketplace — Creator Terms of Service"
 versione: "mkt-2026-10"
 fonte: "Fluera/assets/legal/creator_terms_en.md"
 ---
-<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è Fluera/assets/legal/creator_terms_en.md, il testo che l'app mostra. -->
+<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
 
 > **⚠️ NOT REVIEWED BY A LAWYER.** This document is published and presented to
 > users from 14 August 2026, but it has **not** been reviewed by a lawyer: it is a
@@ -28,7 +28,7 @@ it matches `kMarketplaceTosVersion` in
 `fluera_engine/lib/src/marketplace/study_seed_publish.dart`. Changing these terms
 means changing that constant and obtaining acceptance again.*
 *The previous version, `mkt-2026-08`, applied from 14 August 2026; this one raises
-the minimum age to use Stilera (formerly Fluera) to 16.*
+the minimum age to use Stilera to 16.*
 *⚠️ Until 2026-08-14 this document declared `marketplace-terms-v1-2026-07` while
 the code recorded something else entirely: the string here must be the same as in
 the code, or "what did this person agree to" has no answer.)*
@@ -49,8 +49,9 @@ process**, which are incorporated here by reference.
 
 ## 1. Scope & acceptance
 
-1.1 The **Stilera Marketplace** ("Marketplace") is a service, operated by Stilera
-Srl ("Stilera", "we", "us"), that lets users publish study templates —
+1.1 The **Stilera Marketplace** ("Marketplace") is a service, operated by Lorenco
+Shametaj (natural person; "Stilera" is the brand/product — a company is being
+incorporated) ("Stilera", "we", "us"), that lets users publish study templates —
 handwritten or drawn worksheets, notes and diagrams created in the Stilera app —
 so that other users can discover, preview and import them. A single published
 item is a **"Seed"**. A user who publishes one or more Seeds is a **"Creator"**

@@ -18,7 +18,8 @@ const data: PricingData = {
       features: [
         "Infinite canvas and handwriting",
         "Review, courses, every brush and export",
-        "Mentor to try in your first month",
+        "4 new lecture notes a month",
+        "Mentor free to try for 14 days",
         "500 MB that match on all your devices, without audio",
         "Works offline too: your canvases stay on your device",
       ],
@@ -50,10 +51,12 @@ const data: PricingData = {
       tagline:
         "A tutor who has read your notes, with a monthly allowance always shown as a percentage.",
       features: [
+        "Unlimited lecture notes",
         "Asks you questions about what you wrote",
         "Gives you an oral exam and tells you what is missing",
         "Gives a title to every concept you write",
         "Turns handwritten formulas into editable ones",
+        "Solve with me: exercises step by step, without giving you the answer",
         "A monthly allowance, always shown as a percentage",
         "The first 14 days are free",
       ],
@@ -92,8 +95,8 @@ const data: PricingData = {
       a: "Yes. You subscribe inside the Stilera app on your phone or tablet, through the App Store or Google Play, and pay with the methods saved in your store account. Your plan then works on every device where you sign in with the same account, computers included.",
     },
     {
-      q: "Does Anywhere already work across devices?",
-      a: "Yes. With Anywhere your canvases are the same on phone, tablet and computer: what you write on one, you find on the others. Without a connection they keep working on the device.",
+      q: "Do I need Anywhere to have my canvases on all my devices?",
+      a: "No. Stilera free keeps your canvases the same on phone, tablet and computer too, up to 500 MB and without the audio of recorded lectures: sign in with the same account and turn on “Sync across your devices”. Anywhere raises the space to 20 GB (or 60 GB) and brings your recorded lectures to your other devices as well. Without a connection your canvases keep working, on the device.",
     },
     {
       q: "Is there a free trial?",
@@ -106,10 +109,6 @@ const data: PricingData = {
     {
       q: "Refund policy?",
       a: "Refund and withdrawal terms depend on the store and purchase channel. The applicable policy is shown before you confirm; for help, email support@fluera.dev from the address you signed up with.",
-    },
-    {
-      q: "Team or Education plans?",
-      a: "Coming in phase 2 (shared workspaces, admin dashboard, SSO). Interested? Email support@fluera.dev — we're building the roadmap with our first design partners.",
     },
   ],
 };

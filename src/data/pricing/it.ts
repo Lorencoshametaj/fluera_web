@@ -26,7 +26,8 @@ const data: PricingData = {
       features: [
         "Canvas infinito e scrittura a mano",
         "Ripasso, corsi, tutti i pennelli ed export",
-        "Mentore da provare nel primo mese",
+        "4 sbobine nuove al mese",
+        "Mentore da provare 14 giorni gratis",
         "500 MB uguali su tutti i tuoi dispositivi, senza audio",
         "Funziona anche offline: i tuoi canvas restano sul dispositivo",
       ],
@@ -58,10 +59,12 @@ const data: PricingData = {
       tagline:
         "Un tutor che ha letto i tuoi appunti, con una quota del mese sempre visibile in percentuale.",
       features: [
+        "Sbobine illimitate",
         "Ti fa domande su quello che hai scritto",
         "Ti fa l’esame orale e ti dice cosa manca",
         "Dà un titolo a ogni concetto che scrivi",
         "Trasforma le formule scritte a mano in formule modificabili",
+        "Risolvi con me: gli esercizi passo per passo, senza darti la soluzione",
         "Una quota al mese, sempre visibile in percentuale",
         "I primi 14 giorni sono gratis",
       ],
@@ -100,8 +103,8 @@ const data: PricingData = {
       a: "Sì. Ti abboni dall’app Stilera sul telefono o sul tablet, tramite App Store o Google Play, e paghi con i metodi salvati nel tuo account dello store. Il piano vale poi su tutti i dispositivi in cui accedi con lo stesso account, computer compresi.",
     },
     {
-      q: "Ovunque funziona già fra i dispositivi?",
-      a: "Sì. Con Ovunque i tuoi canvas sono gli stessi su telefono, tablet e computer: quello che scrivi su uno lo ritrovi sugli altri. Senza rete funzionano lo stesso, sul dispositivo.",
+      q: "Serve Ovunque per avere i canvas su tutti i dispositivi?",
+      a: "No. Anche Stilera gratis tiene i tuoi canvas uguali su telefono, tablet e computer, fino a 500 MB e senza l’audio delle lezioni registrate: basta accedere con lo stesso account e accendere «Sincronizza fra i tuoi dispositivi». Ovunque porta lo spazio a 20 GB (o 60 GB) e fa arrivare sugli altri dispositivi anche le lezioni registrate. Senza rete i canvas funzionano lo stesso, sul dispositivo.",
     },
     {
       q: "C’è una prova gratuita?",
@@ -114,10 +117,6 @@ const data: PricingData = {
     {
       q: "C'è una politica di rimborso?",
       a: "I termini di rimborso e recesso dipendono dallo store e dal canale di acquisto. La policy applicabile viene mostrata prima della conferma; per assistenza scrivi a support@fluera.dev dall'indirizzo con cui ti sei iscritto.",
-    },
-    {
-      q: "Piani Team o Education?",
-      a: "In arrivo come fase 2 (workspace condivisi, dashboard admin, SSO). Se sei interessato scrivi a support@fluera.dev: stiamo costruendo la roadmap con i primi clienti.",
     },
   ],
 };

@@ -1,0 +1,350 @@
+#!/usr/bin/env node
+/**
+ * "Only the new site is online" — run after `npm run build`.
+ *
+ * Since 14/12/2026 the public site is ONLY the two-act home (EN at /, IT at
+ * /it/) plus what it links to (the eight legal pages, and since 16/12/2026 —
+ * queue 248 — the page that compares the plans, /pricing/ and /it/pricing/)
+ * and the 404 page that rescues old share links. The old multi-page site (16 languages, science,
+ * blog, docs…) carried the name «Fluera», a mark registered in the EU by
+ * someone else, and is gone from the tracked tree. Every address it used to
+ * serve now lands on the new home.
+ *
+ * This gate reads the BUILT site and fails when:
+ *   1. any page shows «Fluera» — visible text, attributes, meta tags or
+ *      JSON-LD (technical names stay: share.fluera.dev and the @fluera.dev
+ *      mailboxes are lowercase, see 8) — and, since the mirror
+ *      publishes every built file, any HTML, CSS, script or text file that
+ *      names it in its source (comments and font names included);
+ *   2. the language menu of the home or of the plans page offers anything
+ *      but Italiano and English (each pointing at its own page);
+ *   3. a real page exists outside the new site (anything that is not the
+ *      home, the plans page, a legal page or the 404 must be a redirect
+ *      stub) — and the plans page itself is a redirect again, or its two
+ *      addresses are back in the retired list (they were retired on
+ *      14/12/2026 and reused on purpose by queue 248);
+ *   4. an old address (src/data/retired-paths.json, measured on the last
+ *      build of the old site) does not redirect to the new home — English
+ *      to /, /it/… to /it/;
+ *   5. an address the app, the stores, the share pages or Flathub use does
+ *      not respond;
+ *   6. the 404 page lost the rescue of old share links (/s/<id>, /collab/<id>…);
+ *   7. the sitemap lists anything but the two homes and the two plans pages;
+ *   8. the site does not live on stilera.app (queue 220, 2026-12-14): CNAME,
+ *      canonical, sitemap and structured data must say https://stilera.app,
+ *      and no built file may name fluera.dev except share.fluera.dev (the
+ *      share server, queue 128/221), the @fluera.dev mailboxes and, in the
+ *      legal pages only, the text generated from Fluera/assets/legal/ — those
+ *      move with the kStileraEmailLive / kStileraSiteLive switches
+ *      (tools/dominio_stilera/accendi.sh), not here. fluera.dev itself
+ *      redirects to the same path on stilera.app (see
+ *      tools/dominio_stilera/verifica_dominio_stilera.sh rimando).
+ *
+ * Usage: node tools/check-only-new-site.mjs [--dist <dir>] [--retired <json>]
+ * Exits 0 when clean, 1 with a defect list otherwise.
+ */
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve, join, relative, sep } from "node:path";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(__dirname, "..");
+const arg = (name, fallback) => {
+  const i = process.argv.indexOf(name);
+  return i > -1 ? resolve(process.argv[i + 1]) : fallback;
+};
+const DIST = arg("--dist", join(ROOT, "dist"));
+const RETIRED = arg("--retired", join(ROOT, "src", "data", "retired-paths.json"));
+
+if (!existsSync(DIST)) {
+  console.error(`✗ dist/ not found at ${DIST}. Run \`npm run build\` first.`);
+  process.exit(1);
+}
+
+const LEGAL_DOCS = ["privacy", "terms", "creator-terms", "content-policy"];
+
+/** The page that compares the plans, EN and IT (queue 248, 16/12/2026). */
+const PRICING_PAGES = ["pricing/index.html", "it/pricing/index.html"];
+const PRICING_PATHS = ["/pricing/", "/it/pricing/"];
+
+/** The only real pages of the site (paths of their HTML file in dist). */
+const REAL_PAGES = new Set([
+  "index.html",
+  "it/index.html",
+  ...PRICING_PAGES,
+  "404.html",
+  ...LEGAL_DOCS.flatMap((d) => [`legal/${d}/index.html`, `legal/${d}/en/index.html`]),
+]);
+
+/**
+ * Addresses that must keep responding (a file in dist). Who uses them:
+ * the app (legal pages, the site root), the share pages of share.fluera.dev
+ * (/beta/, /it/beta/ while the stores are closed), Flathub's metainfo
+ * (/docs, /contact, /flathub/*.png), Android/iOS link verification
+ * (.well-known), every share card (/og/default.png) and seed-share's
+ * fonts. /collab/ /s/ /u/ /i/ /c/ /r/ are answered by the 404 rescue (6).
+ */
+const MUST_RESPOND = [
+  "index.html",
+  "it/index.html",
+  ...PRICING_PAGES,
+  "beta/index.html",
+  "it/beta/index.html",
+  "docs/index.html",
+  "contact/index.html",
+  ...LEGAL_DOCS.flatMap((d) => [`legal/${d}/index.html`, `legal/${d}/en/index.html`]),
+  "og/default.png",
+  "fonts/Sora-Bold.woff2",
+  "fonts/PlayfairDisplay-SemiBoldItalic.woff2",
+  "flathub/fluera-canvas.png",
+  "flathub/fluera-pdf.png",
+  "flathub/fluera-gallery.png",
+  ".well-known/assetlinks.json",
+  ".well-known/apple-app-site-association",
+  ".well-known/security.txt",
+  "press/logo-full.png",
+  "favicon.png",
+  "favicon.ico",
+  "apple-touch-icon.png",
+  "site.webmanifest",
+  "robots.txt",
+  "sitemap-index.xml",
+  "CNAME",
+];
+
+const defects = [];
+const fail = (msg) => defects.push(msg);
+
+const htmlFiles = [];
+(function walk(d) {
+  for (const e of readdirSync(d, { withFileTypes: true })) {
+    const full = join(d, e.name);
+    if (e.isDirectory()) walk(full);
+    else if (e.name.endsWith(".html")) htmlFiles.push(relative(DIST, full).split(sep).join("/"));
+  }
+})(DIST);
+
+const read = (rel) => readFileSync(join(DIST, rel), "utf8");
+
+/** Target of a meta-refresh redirect stub, or null for a real page. */
+function redirectTarget(html) {
+  const m = html.match(/<meta\s+http-equiv="refresh"\s+content="\d+;\s*url=([^"]+)"/i);
+  return m ? m[1] : null;
+}
+
+/**
+ * What a visitor, a search engine or a link preview can read: the HTML with
+ * styles, scripts (but NOT JSON-LD), comments and inline style attributes
+ * taken out. Tags stay in on purpose — alt, title, aria-label and meta
+ * content are visible too.
+ */
+function readableHtml(html) {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, "")
+    .replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/gi, "")
+    .replace(/\sstyle="[^"]*"/gi, "");
+}
+
+const BRAND = /\bFluera\b/;
+
+// ── 1 · «Fluera» on the pages ────────────────────────────────────────────────
+const withBrand = [];
+for (const rel of htmlFiles) {
+  const text = readableHtml(read(rel));
+  if (BRAND.test(text)) withBrand.push(rel);
+}
+if (withBrand.length) {
+  fail(`${withBrand.length} page(s) still show «Fluera», e.g. ${withBrand.slice(0, 5).join(", ")}`);
+}
+// The web manifest names the site when it is installed: visible too.
+// The text files a person reads too: the install name and the security contact.
+for (const file of ["site.webmanifest", ".well-known/security.txt"]) {
+  if (existsSync(join(DIST, file)) && BRAND.test(read(file))) fail(`${file} still names «Fluera»`);
+}
+// What «view source» shows: the mirror publishes every built file, so the name
+// must not hide in an HTML comment, a font-family or a script either (queue
+// 219, 2026-12-14: the legal pages carried it in a comment, the CSS in the
+// font names). The lowercase domain is not the name: section 8 checks it.
+const TEXT_FILE = /\.(html|css|js|mjs|json|xml|txt|svg|webmanifest|map)$/i;
+const sourceWithBrand = [];
+(function walkAll(d) {
+  for (const e of readdirSync(d, { withFileTypes: true })) {
+    const full = join(d, e.name);
+    if (e.isDirectory()) walkAll(full);
+    else if (TEXT_FILE.test(e.name) && BRAND.test(readFileSync(full, "utf8"))) {
+      sourceWithBrand.push(relative(DIST, full).split(sep).join("/"));
+    }
+  }
+})(DIST);
+if (sourceWithBrand.length) {
+  fail(`${sourceWithBrand.length} published file(s) name «Fluera» in their source, e.g. ${sourceWithBrand.slice(0, 5).join(", ")}`);
+}
+
+// ── 2 · language menu: Italiano and English only ─────────────────────────────
+for (const home of ["index.html", "it/index.html"]) {
+  if (!existsSync(join(DIST, home))) continue; // reported by 5
+  const sel = read(home).match(/<select[^>]*data-th-lang[^>]*>([\s\S]*?)<\/select>/);
+  if (!sel) {
+    fail(`${home}: no language menu (<select data-th-lang>)`);
+    continue;
+  }
+  const options = [...sel[1].matchAll(/<option[^>]*value="([^"]*)"[^>]*>([^<]*)<\/option>/g)]
+    .map(([, value, name]) => `${name.trim()}→${value}`)
+    .sort();
+  const want = ["English→/", "Italiano→/it/"];
+  if (options.join("|") !== want.join("|")) {
+    fail(`${home}: language menu offers ${options.length} entries (${options.join(", ")}), want only ${want.join(", ")}`);
+  }
+}
+
+// The plans page has its own menu: each language points at its plans page.
+for (const page of PRICING_PAGES) {
+  if (!existsSync(join(DIST, page))) continue; // reported by 5
+  const sel = read(page).match(/<select[^>]*data-cp-lang[^>]*>([\s\S]*?)<\/select>/);
+  if (!sel) {
+    fail(`${page}: no language menu (<select data-cp-lang>)`);
+    continue;
+  }
+  const options = [...sel[1].matchAll(/<option[^>]*value="([^"]*)"[^>]*>([^<]*)<\/option>/g)]
+    .map(([, value, name]) => `${name.trim()}→${value}`)
+    .sort();
+  const want = ["English→/pricing/", "Italiano→/it/pricing/"];
+  if (options.join("|") !== want.join("|")) {
+    fail(`${page}: language menu offers ${options.length} entries (${options.join(", ")}), want only ${want.join(", ")}`);
+  }
+}
+
+// ── 3 · no real page outside the new site ────────────────────────────────────
+const strayPages = [];
+for (const rel of htmlFiles) {
+  if (REAL_PAGES.has(rel)) continue;
+  if (redirectTarget(read(rel)) === null) strayPages.push(rel);
+}
+if (strayPages.length) {
+  fail(`${strayPages.length} page(s) of the old site are still built, e.g. ${strayPages.slice(0, 5).join(", ")}`);
+}
+// The plans page is a real page, not a stub: a redirect left in
+// retired-paths.json (or added back) would win over it.
+for (const page of PRICING_PAGES) {
+  if (existsSync(join(DIST, page)) && redirectTarget(read(page)) !== null) {
+    fail(`${page} is a redirect, not the page that compares the plans`);
+  }
+}
+
+// ── 4 · old addresses redirect to the new home ───────────────────────────────
+const homeFor = (path) => (path === "/it" || path.startsWith("/it/") ? "/it/" : "/");
+const landsHome = (target, path) => {
+  const bare = target.split("#")[0];
+  return bare === homeFor(path);
+};
+let retired = [];
+if (!existsSync(RETIRED)) {
+  fail(`retired address list not found: ${RETIRED}`);
+} else {
+  retired = JSON.parse(readFileSync(RETIRED, "utf8"));
+  const reused = PRICING_PATHS.filter((path) => retired.includes(path));
+  if (reused.length) {
+    fail(`${reused.join(", ")} are in the retired list, but they are the page that compares the plans (queue 248)`);
+  }
+  const wrong = [];
+  for (const path of retired) {
+    const rel = `${path.replace(/^\/|\/$/g, "")}/index.html`;
+    if (!existsSync(join(DIST, rel))) {
+      wrong.push(`${path} (missing)`);
+      continue;
+    }
+    const target = redirectTarget(read(rel));
+    if (target === null) wrong.push(`${path} (still a page)`);
+    else if (!landsHome(target, path)) wrong.push(`${path} (→ ${target})`);
+  }
+  if (wrong.length) {
+    fail(`${wrong.length} of ${retired.length} old addresses do not redirect to the new home, e.g. ${wrong.slice(0, 5).join(", ")}`);
+  }
+}
+// Every redirect stub in the build, retired or not, must land on a home.
+const badStubs = [];
+for (const rel of htmlFiles) {
+  const target = redirectTarget(read(rel));
+  if (target === null) continue;
+  const path = `/${rel.replace(/index\.html$/, "")}`;
+  if (!landsHome(target, path)) badStubs.push(`${path} → ${target}`);
+}
+if (badStubs.length) {
+  fail(`${badStubs.length} redirect(s) do not land on the new home, e.g. ${badStubs.slice(0, 5).join(", ")}`);
+}
+
+// ── 5 · addresses in use keep responding ─────────────────────────────────────
+const missing = MUST_RESPOND.filter((rel) => !existsSync(join(DIST, rel)));
+if (missing.length) fail(`${missing.length} address(es) in use do not respond: ${missing.join(", ")}`);
+
+// ── 6 · the 404 page rescues old share links ─────────────────────────────────
+if (existsSync(join(DIST, "404.html"))) {
+  const page = read("404.html");
+  if (!page.includes("(i|s|u|c|collab|r)") || !page.includes("share.fluera.dev")) {
+    fail("404.html lost the rescue of old share links (/s/<id>, /collab/<id>… → share.fluera.dev)");
+  }
+}
+
+// ── 7 · the sitemap lists the two homes only ─────────────────────────────────
+const sitemaps = existsSync(DIST)
+  ? readdirSync(DIST).filter((f) => /^sitemap-\d+\.xml$/.test(f))
+  : [];
+const locs = sitemaps.flatMap((f) => [...read(f).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+const extraLocs = locs.filter((l) => !/^https:\/\/[^/]+\/(it\/)?(pricing\/)?$/.test(l));
+if (extraLocs.length) fail(`sitemap lists ${extraLocs.length} address(es) besides the two homes and the two plans pages, e.g. ${extraLocs.slice(0, 3).join(", ")}`);
+const missingLocs = ["/", "/it/", ...PRICING_PATHS].filter((p) => !locs.some((l) => l.endsWith(p) && new URL(l).pathname === p));
+if (locs.length && missingLocs.length) fail(`sitemap does not list ${missingLocs.join(", ")}`);
+
+// ── 8 · the site lives on stilera.app ────────────────────────────────────────
+const HOME = "https://stilera.app";
+const cname = existsSync(join(DIST, "CNAME")) ? read("CNAME").trim() : "";
+if (cname !== "stilera.app") fail(`CNAME says «${cname}», not stilera.app`);
+const badLocs = locs.filter((l) => !l.startsWith(`${HOME}/`));
+if (!locs.length || badLocs.length) fail(`sitemap addresses not on ${HOME}: ${badLocs.slice(0, 3).join(", ") || "(none listed)"}`);
+for (const rel of ["index.html", "it/index.html", ...PRICING_PAGES]) {
+  if (!existsSync(join(DIST, rel))) continue;
+  const html = read(rel);
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? "";
+  if (!canonical.startsWith(`${HOME}/`)) fail(`${rel}: canonical is «${canonical}», not on ${HOME}`);
+  const ogUrl = html.match(/<meta property="og:url" content="([^"]+)"/)?.[1] ?? "";
+  if (!ogUrl.startsWith(`${HOME}/`)) fail(`${rel}: og:url is «${ogUrl}», not on ${HOME}`);
+  const hreflangs = [...html.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g)].map((m) => m[1]);
+  if (!hreflangs.length || hreflangs.some((h) => !h.startsWith(`${HOME}/`))) fail(`${rel}: hreflang not all on ${HOME}: ${hreflangs.join(", ")}`);
+}
+if (existsSync(join(DIST, "robots.txt")) && !read("robots.txt").includes(`Sitemap: ${HOME}/sitemap-index.xml`)) {
+  fail(`robots.txt does not point at ${HOME}/sitemap-index.xml`);
+}
+// Every mention of the old domain, minus the three that move with their own
+// switch: share.fluera.dev, a mailbox (…@fluera.dev), and the generated legal
+// text (only inside legal/).
+const OLD_DOMAIN = /(?<![A-Za-z0-9-])((?:[A-Za-z0-9-]+\.)*)fluera\.dev(?![A-Za-z0-9-])/g;
+const oldDomain = [];
+(function walkDomain(d) {
+  for (const e of readdirSync(d, { withFileTypes: true })) {
+    const full = join(d, e.name);
+    if (e.isDirectory()) { walkDomain(full); continue; }
+    if (!TEXT_FILE.test(e.name) && e.name !== "CNAME") continue;
+    const rel = relative(DIST, full).split(sep).join("/");
+    const text = readFileSync(full, "utf8");
+    for (const m of text.matchAll(OLD_DOMAIN)) {
+      const before = text[m.index - 1];
+      if (m[1] === "share.") continue;
+      if (m[1] === "" && before === "@") continue;
+      if (m[1] === "" && rel.startsWith("legal/")) continue;
+      oldDomain.push(`${rel}: ${text.slice(Math.max(0, m.index - 30), m.index + m[0].length + 10).replace(/\s+/g, " ")}`);
+    }
+  }
+})(DIST);
+if (oldDomain.length) {
+  fail(`${oldDomain.length} mention(s) of fluera.dev outside share.fluera.dev, the mailboxes and the legal text, e.g.\n    ${oldDomain.slice(0, 8).join("\n    ")}`);
+}
+
+// ── report ───────────────────────────────────────────────────────────────────
+const real = htmlFiles.filter((rel) => redirectTarget(read(rel)) === null).length;
+console.log(`only-new-site: ${htmlFiles.length} HTML files in ${relative(process.cwd(), DIST) || "."} — ${real} real page(s), ${htmlFiles.length - real} redirect(s); ${withBrand.length} show «Fluera», ${sourceWithBrand.length} name it in their source; ${retired.length} old addresses checked`);
+if (defects.length) {
+  for (const d of defects) console.error(`✗ ${d}`);
+  process.exit(1);
+}
+console.log("✓ only the new site is online: two homes, the plans page EN/IT, eight legal pages, the 404; old addresses land on the home; it lives on https://stilera.app");

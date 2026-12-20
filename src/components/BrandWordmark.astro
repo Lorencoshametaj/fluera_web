@@ -8,7 +8,7 @@ const { size = "md", muted = false } = Astro.props;
 ---
 
 <span class={`brand-wordmark brand-wordmark-${size} ${muted ? "brand-wordmark-muted" : ""}`} role="img" aria-label="Stilera">
-  <span class="brand-wordmark-flu" aria-hidden="true">Stil</span><span class="brand-wordmark-era" aria-hidden="true">era</span>
+  <span class="brand-wordmark-name" aria-hidden="true">Stilera</span>
 </span>
 
 <style>
@@ -22,17 +22,11 @@ const { size = "md", muted = false } = Astro.props;
        (Arabic) reverse the flex items and the logo renders as "eraFlu". */
     direction: ltr;
   }
-  .brand-wordmark-flu {
-    font-family: "Sora Fluera", "Sora Fallback", system-ui, sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.052em;
-  }
-  .brand-wordmark-era {
-    margin-inline-start: 0.02em;
-    font-family: "Playfair Fluera", "Playfair Fallback", Georgia, serif;
+  /* The name is one word since 2026-12-17 (the «firma» logo): Sora 600, -0.02em. */
+  .brand-wordmark-name {
+    font-family: "Stilera Sora Text", "Sora Stilera", "Sora Fallback", system-ui, sans-serif;
     font-weight: 600;
-    font-style: italic;
-    letter-spacing: 0.026em;
+    letter-spacing: -0.02em;
   }
   .brand-wordmark-sm { font-size: 1rem; }
   .brand-wordmark-md { font-size: 1.125rem; }

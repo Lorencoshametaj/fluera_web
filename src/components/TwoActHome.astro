@@ -3,9 +3,9 @@
  * The home "in two acts" — Claude Design canvas BgPd9avJYVjPSMtUpB7h65, v41
  * (`project/Sito.dc.html` + `project/Piede.dc.html`), 2026-11-29.
  *
- * Used by the English and Italian home pages only; the other 14 locales keep
- * `PremiumHome` until they are translated. It brings its own header and footer
- * (the page renders BaseLayout with `hideChrome`).
+ * Used by the English and Italian home pages — since 14/12/2026 the whole
+ * public site, with the legal pages it links to. It brings its own header and
+ * footer (the page renders BaseLayout with `hideChrome`).
  *
  * The first screen was redone on 2026-12-04 (same canvas, row «Prima
  * facciata»): the title says what Stilera is, three stops show the shape of the
@@ -29,7 +29,8 @@ import type { PricingData } from "@/data/types";
 import type { TwoActHomeCopy } from "@/data/twoActHome/types";
 import { CLIPS, SCENE, STILLS, clipSrc, type SceneSpotId } from "@/data/twoActHome/clips";
 import type { ActStep } from "@/data/twoActHome/types";
-import { SITE, STORE_LINKS, localizedHref, type StoreId } from "@/lib/site";
+import { SITE, STORE_LINKS, type StoreId } from "@/lib/site";
+import TwoActHomeDesktop from "@/components/TwoActHomeDesktop.astro";
 
 export interface Props {
   locale: Locale;
@@ -38,7 +39,6 @@ export interface Props {
 }
 
 const { locale, copy, pricing } = Astro.props;
-const href = (path: string) => localizedHref(path, locale);
 const ids = copy.ids;
 
 const STORES: { id: StoreId; name: string; verb: "getItOn" | "downloadOn" }[] = [
@@ -51,7 +51,9 @@ const stores = STORES.map((store) => {
   const url = STORE_LINKS[store.id];
   return {
     name: store.name,
-    href: url ?? href("/download"),
+    // Not public yet: the button leads to the download section of this
+    // page (the old /download page left with the old site).
+    href: url ?? `#${ids.download}`,
     label: url ? copy.stores[store.verb] : copy.stores.soon,
     external: url !== null,
   };
@@ -73,27 +75,14 @@ const plans = pricing.tiers.map((tier) => ({
 }));
 
 // The legal texts live once, at unprefixed paths: Italian at /legal/<doc>,
-// English at /legal/<doc>/en (LOCALE_NATIVE_PATHS in site.ts).
+// English at /legal/<doc>/en.
 const legal = (doc: "privacy" | "terms") => (locale === "it" ? `/legal/${doc}` : `/legal/${doc}/en`);
 
-// Endonyms, capitalized as in the canvas footer, in the canvas order.
+// The site speaks Italian and English only (14/12/2026: the other fourteen
+// languages were the old site's, now gone). Endonyms, the page's own first.
 const LANGUAGES: [Locale, string][] = [
   ["it", "Italiano"],
   ["en", "English"],
-  ["de", "Deutsch"],
-  ["es", "Español"],
-  ["fr", "Français"],
-  ["pt-br", "Português (Brasil)"],
-  ["nl", "Nederlands"],
-  ["pl", "Polski"],
-  ["sv", "Svenska"],
-  ["da", "Dansk"],
-  ["no", "Norsk"],
-  ["fi", "Suomi"],
-  ["ar", "العربية"],
-  ["hi", "हिन्दी"],
-  ["ja", "日本語"],
-  ["ko", "한국어"],
 ];
 const homeOf = (l: Locale) => (l === "en" ? "/" : `/${l}/`);
 const year = new Date().getFullYear();
@@ -109,8 +98,7 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   <header class="th-header">
     <div class="th-wrap th-header-row">
       <a class="th-logo" href={`#${ids.start}`} aria-label={copy.header.homeLabel}>
-        <span class="th-pen" aria-hidden="true"><img src="/img/home/pen.png" alt="" width="52" height="52" /></span>
-        <span class="th-wordmark" aria-hidden="true"><span class="flu">Stil</span><span class="era">era</span></span>
+        <img class="th-firma" src="/img/brand/stilera-firma.svg" alt="" width="117" height="36" aria-hidden="true" />
       </a>
       <nav class="th-nav" aria-label={copy.header.navLabel}>
         <a href={`#${ids.act1}`}>{copy.header.nav.act1}</a>
@@ -196,6 +184,7 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
         )}
       </figure>
       <div class="th-hero-stores">
+        <TwoActHomeDesktop copy={copy.desktop} />
         <div class="th-stores th-stores4">
           {stores.map((store) => (
             <a class="th-store" href={store.href} {...(store.external ? { rel: "noopener" } : {})}>
@@ -386,6 +375,8 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
           </div>
         ))}
       </div>
+      <p class="th-pricing-note">{copy.pricing.priceNote}</p>
+      <a class="th-compare" href={locale === "en" ? "/pricing/" : `/${locale}/pricing/`}>{copy.pricing.compare}</a>
     </div>
   </section>
 
@@ -405,8 +396,18 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
 
   <section id={ids.download} class="th-download">
     <div class="th-wrap th-download-in">
+      {/* 17/12/2026, board «Il sito: l'icona in Scarica» (option «grande, a destra»):
+          the app's real icon, named as on the phone's home screen, so the
+          visitor knows what to look for after installing. Decorative. */}
+      <figure class="th-appicon" aria-hidden="true">
+        <img src="/img/brand/stilera-app-icon.svg" alt="" width="200" height="200" />
+        <figcaption>{SITE.name}</figcaption>
+      </figure>
       <p class="th-hand th-hand-34 th-download-hand">{copy.download.hand}</p>
       <h2 class="th-h2 th-h2-76">{copy.download.title}</h2>
+      <p class="th-lead th-download-beta">{copy.download.beta.line}</p>
+      <a class="th-cta th-cta-beta" href={SITE.community.discord} rel="noopener">{copy.download.beta.button}</a>
+      <TwoActHomeDesktop copy={copy.desktop} />
       <div class="th-stores th-stores4">
         {stores.map((store) => (
           <a class="th-store" href={store.href} {...(store.external ? { rel: "noopener" } : {})}>
@@ -424,8 +425,6 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
       <nav class="th-foot-nav" aria-label={copy.footer.navLabel}>
         <a href={legal("privacy")}>{copy.footer.privacyPolicy}</a>
         <a href={legal("terms")}>{copy.footer.terms}</a>
-        <a href={href("/security")}>{copy.footer.security}</a>
-        <a href={href("/company/press")}>{copy.footer.press}</a>
         <a href={SITE.community.discord} rel="noopener">Discord</a>
         <a href={`mailto:${SITE.company.supportEmail}`}>{SITE.company.supportEmail}</a>
       </nav>
@@ -611,18 +610,18 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
 
 <style is:global>
   @font-face {
-    font-family: "Fluera Sora Text";
+    font-family: "Stilera Sora Text";
     src: url("/fonts/Sora-Variable.woff2") format("woff2");
     font-weight: 100 800;
     font-display: swap;
   }
   @font-face {
-    font-family: "Fluera Instrument Serif";
+    font-family: "Stilera Instrument Serif";
     src: url("/fonts/InstrumentSerif-Regular.woff2") format("woff2");
     font-display: swap;
   }
   @font-face {
-    font-family: "Fluera Caveat";
+    font-family: "Stilera Caveat";
     src: url("/fonts/Caveat-Regular.woff2") format("woff2");
     font-display: swap;
   }
@@ -646,13 +645,13 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
     --pen: #1d4ed8;
     --red: #b3402b;
     --margin: #e7b9ae;
-    --serif: "Fluera Instrument Serif", Georgia, serif;
-    --hand: "Fluera Caveat", cursive;
+    --serif: "Stilera Instrument Serif", Georgia, serif;
+    --hand: "Stilera Caveat", cursive;
     color-scheme: light;
     container: th / inline-size;
     background: var(--bg);
     color: var(--ink);
-    font-family: "Fluera Sora Text", system-ui, sans-serif;
+    font-family: "Stilera Sora Text", system-ui, sans-serif;
     font-size: 17px;
     line-height: 1.55;
     font-feature-settings: normal;
@@ -701,11 +700,8 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   .th-header { border-bottom: 1px solid var(--hair); }
   .th-header-row { padding-top: 18px; padding-bottom: 18px; display: flex; align-items: center; gap: 32px; }
   .th-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .th-pen { display: inline-block; position: relative; width: 24px; height: 34px; overflow: hidden; flex: none; }
-  .th-pen img { position: absolute; width: 52px; height: 52px; max-width: none; left: -14px; top: -9px; }
-  .th-wordmark { font-size: 26px; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; direction: ltr; }
-  .th-wordmark .flu { font-family: "Sora Fluera", "Fluera Sora Text", sans-serif; font-weight: 700; }
-  .th-wordmark .era { font-family: "Playfair Fluera", Georgia, serif; font-style: italic; font-weight: 600; }
+  /* the logo's S is the initial of the name: one drawing, S + «tilera» (17/12/2026) */
+  .th-firma { display: block; width: auto; height: 36px; flex: none; }
   .th-nav { display: flex; gap: 28px; font-size: 15px; margin-left: 12px; color: var(--muted); }
   .th-nav a { text-decoration: none; }
   .th-nav a:hover { color: var(--ink); }
@@ -841,7 +837,7 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
     font-family: var(--hand); font-size: 26px; line-height: 1.15;
   }
   .th-chore .old { color: var(--red); text-decoration: line-through; text-decoration-thickness: 1.5px; }
-  .th-chore .arrow { color: var(--muted); font-family: "Fluera Sora Text", system-ui, sans-serif; font-size: 16px; }
+  .th-chore .arrow { color: var(--muted); font-family: "Stilera Sora Text", system-ui, sans-serif; font-size: 16px; }
   .th-chore .new { color: var(--pen); }
   .th-pill { display: inline-flex; align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; border-radius: 999px; padding: 4px 11px; }
   .th-pill-act-free { background: #3e4a2e; color: #dcebc4; }
@@ -915,6 +911,12 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   .th-plan-price { margin: 0; font-family: var(--serif); font-size: 44px; line-height: 1; }
   .th-plan-per { margin: 0; font-size: 13px; color: var(--muted); }
   .th-plan-what { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+  .th-pricing-note { margin: -12px 0 0; font-size: 13px; color: var(--muted); }
+  /* The link to the plan comparison page (queue 248). */
+  .th-compare {
+    align-self: flex-start; margin-top: -8px; font-size: 15px; font-weight: 600; color: var(--pen) !important;
+    text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center;
+  }
 
   /* ── privacy ── */
   .th-privacy { background: #f2ede2; border-top: 1px solid var(--hair); }
@@ -925,8 +927,27 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
 
   /* ── download ── */
   .th-download { border-top: 1px solid var(--hair); }
-  .th-download-in { padding-top: 88px; padding-bottom: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .th-download-in { position: relative; padding-top: 88px; padding-bottom: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  /* Wide page: big, in the half the text leaves empty. The paper tile is the
+     page's own colour, so a hairline and a soft shadow lift it off the page. */
+  .th-appicon {
+    position: absolute; right: 9%; top: 50%; transform: translateY(-50%); margin: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .th-appicon img {
+    display: block; width: 200px; height: 200px; border-radius: 22.5%;
+    box-shadow: 0 0 0 1px rgba(35, 33, 27, 0.07), 0 2px 4px rgba(35, 33, 27, 0.06), 0 18px 40px -12px rgba(35, 33, 27, 0.28);
+  }
+  .th-appicon figcaption { font-family: "Stilera Sora Text", sans-serif; font-weight: 500; font-size: 14px; color: var(--ink); }
+  /* Narrower than text (640) + icon: the icon opens the section, smaller. */
+  @container th (max-width: 1100px) {
+    .th-appicon { position: static; transform: none; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .th-appicon img { width: 76px; height: 76px; }
+    .th-appicon figcaption { font-size: 12px; width: 76px; text-align: center; }
+  }
   .th-download-hand { transform: rotate(-2deg); }
+  .th-download-beta { margin: 0; max-width: 560px; }
+  .th-cta-beta { margin-left: 0; margin-bottom: 10px; }
 
   /* ── footer ── */
   .th-footer { border-top: 1px solid var(--hair); background: var(--bg); }

@@ -5,10 +5,10 @@ title: "Stilera Marketplace — Content Policy & Community Guidelines"
 versione: "content-policy-v1-2026-07"
 fonte: "Fluera/assets/legal/content_policy_en.md"
 ---
-<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è Fluera/assets/legal/content_policy_en.md, il testo che l'app mostra. -->
+<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
 
 > **⚠️ NOT REVIEWED BY A LAWYER.** This policy has been presented to users in
-> the app since 14 August 2026 and published on fluera.dev since 27 September
+> the app since 14 August 2026 and published on stilera.app since 27 September
 > 2026, but it has **not** been reviewed by a lawyer: it is a declared risk
 > decision, taken knowingly in order to ship v1, as for the Creator Terms of
 > Service. It does not constitute legal advice.
@@ -18,7 +18,7 @@ fonte: "Fluera/assets/legal/content_policy_en.md"
 > **before** the app is publicly installable.
 
 **Version:** `content-policy-v1-2026-07`
-**Applies to:** the Stilera (formerly Fluera) study-template marketplace ("Seeds"), for creators and
+**Applies to:** the Stilera study-template marketplace ("Seeds"), for creators and
 readers alike.
 **Audience:** used by people aged **16 and over**.
 **Contact:** lorenco@fluera.dev

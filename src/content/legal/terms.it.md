@@ -3,11 +3,11 @@ lang: "it"
 slug: "terms"
 title: "Termini e Condizioni d'uso"
 versione: "1.6"
-aggiornato: "25 ottobre 2026"
-sommario: "I presenti Termini e Condizioni d'uso (i \"**Termini**\") disciplinano l'accesso e l'utilizzo dell'applicazione Stilera (già Fluera) e dei servizi correlati. L'utilizzo del servizio implica l'accettazione integrale dei presenti Termini."
+aggiornato: "17 dicembre 2026"
+sommario: "I presenti Termini e Condizioni d'uso (i \"**Termini**\") disciplinano l'accesso e l'utilizzo dell'applicazione Stilera e dei servizi correlati. L'utilizzo del servizio implica l'accettazione integrale dei presenti Termini."
 fonte: "Fluera/assets/legal/terms_it.md"
 ---
-<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è Fluera/assets/legal/terms_it.md, il testo che l'app mostra. -->
+<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
 
 
 ## 1. Fornitore del servizio
@@ -21,7 +21,7 @@ Stilera è un servizio fornito da:
 
 ## 2. Accettazione dei Termini
 
-L'utilizzo dell'applicazione Stilera e del sito fluera.dev implica l'accettazione integrale e senza riserve dei presenti Termini. Qualora l'utente non intenda accettarli, è pregato di non utilizzare il servizio.
+L'utilizzo dell'applicazione Stilera e del sito stilera.app implica l'accettazione integrale e senza riserve dei presenti Termini. Qualora l'utente non intenda accettarli, è pregato di non utilizzare il servizio.
 
 I presenti Termini costituiscono, unitamente alla Privacy Policy, l'accordo completo tra l'utente e il Fornitore.
 
@@ -119,7 +119,9 @@ Le funzioni AI usano modelli di Google Gemini, erogati tramite Google Vertex AI 
 ## 8. Abbonamenti e pagamenti
 
 ### 8.1 Piani
-Stilera ha un piano Free e piani a pagamento (Essential, Plus, Pro). Dettagli (prezzo, funzioni, limiti) sono visibili in-app nella schermata di upgrade. I prezzi variano per regione secondo le regole degli app store.
+Stilera ha un piano Free e tre abbonamenti: **Stilera Ovunque** (più spazio per i canvas sincronizzati fra i dispositivi; solo annuale), **Stilera Mentore** (le funzioni AI del §7; mensile o annuale) e **Stilera Ovunque + Mentore** (i due insieme; annuale). Il piano Free non include le funzioni AI. Chi ha Mentore, fuori dalla prova, può aggiungere quota con i pacchetti **Spark**: acquisti singoli, senza rinnovo, che restano finché non sono usati, anche dopo la disdetta di Mentore. Dettagli (prezzo, funzioni, limiti) sono visibili in-app nella schermata dei piani. I prezzi variano per regione secondo le regole degli app store. Ci si abbona dall'app su telefono o tablet; con lo stesso account il piano vale anche sul computer. Con il piano Free, e con Stilera Ovunque senza Mentore, si possono fare 4 sbobine nuove ogni mese di calendario; con Mentore, anche nella prova, sono illimitate. Registrare e trascrivere una lezione non si contano, e rifare la sbobina di una lezione già contata non conta di nuovo (cfr. Privacy Policy §2.7).
+
+**Prova di Mentore.** Stilera Mentore si può provare gratis per 14 giorni, solo se lo store (App Store o Google Play) offre la prova all'account dell'utente. Alla fine della prova l'abbonamento si rinnova a pagamento, al prezzo mostrato prima della conferma, salvo disdetta nello store prima della fine della prova (cfr. 8.2 e 8.3).
 
 ### 8.2 Addebito e rinnovo
 Gli abbonamenti sono gestiti via Apple App Store, Google Play Store o RevenueCat. Pagamento al momento della conferma; rinnovo automatico salvo disdetta almeno 24 ore prima della fine del periodo.

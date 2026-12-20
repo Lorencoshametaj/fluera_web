@@ -15,12 +15,11 @@
  * carried across by tools/deploy-landing-local.sh.
  *
  * A page's date is the newest commit among its own source and the components
- * and data it imports directly — /pricing/ must move when the pricing data
- * moves, not only when the .astro wrapper is edited.
+ * and data it imports directly — a home must move when its copy or pricing
+ * data moves, not only when the .astro wrapper is edited.
  *
- * Dynamic [slug] routes are skipped on purpose: those pages are articles, and
- * their honest date is the frontmatter publishedAt/updatedAt that
- * astro.config.mjs already reads. A template tweak is not a content change.
+ * Dynamic [slug] routes are skipped on purpose: since 14/12/2026 the only ones
+ * are the legal texts, which are noindex and never in the sitemap.
  *
  * Usage: node tools/build-lastmod.mjs [outfile]   (default: ./.lastmod.json)
  */
@@ -32,7 +31,6 @@ import { dirname, resolve, relative, join } from "node:path";
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = resolve(PKG, "..");
 const OUT = process.argv[2] ? resolve(process.argv[2]) : join(PKG, ".lastmod.json");
-const DEFAULT_LOCALE = "en";
 
 // ── one git pass: file → newest commit date ──────────────────────────────
 const fileDate = new Map();
@@ -113,38 +111,6 @@ for (const page of pages) {
   if (!url.endsWith("/")) url += "/";
   url = url.replace(/\/{2,}/g, "/");
   map[url] = newest;
-}
-
-// ── content collections without frontmatter dates ────────────────────────
-// principles, authors and features carry no publishedAt/updatedAt, so
-// astro.config could not date them either: 721 URLs, the whole reference half
-// of the site. Their honest date is the last commit that touched the file.
-// astro.config only fills gaps with this map, so a real frontmatter date
-// always wins.
-const COLLECTION_TO_ROUTE = {
-  blog: "blog",
-  features: "features",
-  principles: "science/principles",
-  authors: "science/authors",
-  docs: "docs",
-};
-const LOCALES = ["en", "it", "es", "pt-br", "fr", "de", "ja", "ko", "hi", "pl", "ar", "nl", "sv", "da", "no", "fi"];
-
-for (const [collection, route] of Object.entries(COLLECTION_TO_ROUTE)) {
-  const dir = join(PKG, "src", "content", collection);
-  if (!existsSync(dir)) continue;
-  for (const file of readdirSync(dir)) {
-    if (!/\.(md|mdx)$/.test(file)) continue;
-    const date = dateOf(join(dir, file));
-    if (!date) continue;
-    const id = file.replace(/\.(md|mdx)$/, "");
-    const m = id.match(/\.([a-z-]+)$/);
-    const locale = m && LOCALES.includes(m[1]) ? m[1] : DEFAULT_LOCALE;
-    const slug = m && LOCALES.includes(m[1]) ? id.slice(0, -1 - m[1].length) : id;
-    const prefix = locale === DEFAULT_LOCALE ? "" : `/${locale}`;
-    const url = `${prefix}/${route}/${slug}/`;
-    if (!map[url] || map[url] < date) map[url] = date;
-  }
 }
 
 writeFileSync(OUT, JSON.stringify(map, null, 2) + "\n");

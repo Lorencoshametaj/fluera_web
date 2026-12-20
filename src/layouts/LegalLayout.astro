@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import PaperFrame from "@/components/PaperFrame.astro";
 
 export interface Props {
   title: string;
@@ -21,30 +22,34 @@ const meta = [
   updatedAt ? `${etichette.aggiornato}: ${updatedAt}` : null,
   version ? `${etichette.versione} ${version}` : null,
 ].filter(Boolean).join(" · ");
+const alternates = alternate
+  ? { [locale]: Astro.url.pathname, [alternate.hreflang]: alternate.href }
+  : undefined;
 ---
 
-<BaseLayout title={title} description={summary ? summary.replace(/<[^>]+>/g, "") : title} noIndex locale={locale}>
-  <section class="py-20 md:py-24 border-b border-white/[0.04]">
-    <div class="container-prose">
-      <p class="eyebrow mb-6 text-accent-glow">{kicker}</p>
-      <h1 class="entry-title mb-5">{title}</h1>
-      {summary && <p class="prose-ink text-lg max-w-prose" set:html={summary} />}
+<BaseLayout
+  title={title}
+  description={summary ? summary.replace(/<[^>]+>/g, "") : title}
+  noIndex
+  locale={locale}
+  bodyClass="pf-body"
+  alternates={alternates}
+>
+  <PaperFrame locale={locale} other={alternate ? { href: alternate.href, locale: alternate.hreflang } : undefined}>
+    <article class="pf-doc">
+      <p class="pf-kicker">{kicker}</p>
+      <h1 class="pf-title">{title}</h1>
+      {summary && <p class="pf-summary" set:html={summary} />}
       {(meta || alternate) && (
-        <p class="mt-6 text-xs font-mono text-ink-500">
+        <p class="pf-meta">
           {meta}
           {meta && alternate && " · "}
-          {alternate && <a href={alternate.href} hreflang={alternate.hreflang} lang={alternate.hreflang} class="underline underline-offset-2">{alternate.label}</a>}
+          {alternate && <a href={alternate.href} hreflang={alternate.hreflang} lang={alternate.hreflang}>{alternate.label}</a>}
         </p>
       )}
-    </div>
-  </section>
-
-  <section class="py-16 md:py-20">
-    <div class="container-prose">
-      <article class="prose-v2 prose-v2-legal">
+      <div class="pf-text">
         <slot />
-      </article>
-    </div>
-  </section>
-
+      </div>
+    </article>
+  </PaperFrame>
 </BaseLayout>

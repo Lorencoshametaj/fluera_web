@@ -5,10 +5,10 @@ title: "Marketplace Stilera — Policy sui Contenuti e Linee Guida della Communi
 versione: "content-policy-v1-2026-07"
 fonte: "Fluera/assets/legal/content_policy_it.md"
 ---
-<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è Fluera/assets/legal/content_policy_it.md, il testo che l'app mostra. -->
+<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
 
 > **⚠️ NON REVISIONATO DA UN LEGALE.** Questa policy è presentata agli utenti
-> nell'app dal 14 agosto 2026 ed è pubblicata su fluera.dev dal 27 settembre
+> nell'app dal 14 agosto 2026 ed è pubblicata su stilera.app dal 27 settembre
 > 2026, ma **non** è stata revisionata da un avvocato: è una scelta di rischio
 > dichiarata, presa consapevolmente per poter lanciare la v1, come per le
 > Condizioni di Servizio per i Creator. Non costituisce consulenza legale.
@@ -18,7 +18,7 @@ fonte: "Fluera/assets/legal/content_policy_it.md"
 > l'app sia pubblicamente installabile.
 
 **Versione:** `content-policy-v1-2026-07`
-**Si applica a:** il marketplace di modelli di studio Stilera (già Fluera) ("Seed"), sia per i
+**Si applica a:** il marketplace di modelli di studio Stilera ("Seed"), sia per i
 creatori sia per i lettori.
 **Pubblico:** utilizzato da persone di età pari o superiore a **16 anni**.
 **Contatto:** lorenco@fluera.dev

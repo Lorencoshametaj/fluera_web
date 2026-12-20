@@ -10,7 +10,6 @@ const jsonLd = [{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: SITE.name,
-  alternateName: "Fluera",
   applicationCategory: ["EducationalApplication", "ProductivityApplication"],
   operatingSystem: "iOS, iPadOS, Android, macOS, Windows, Linux, Web",
   description,
@@ -26,20 +25,22 @@ const jsonLd = [{
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Stilera",
-    alternateName: "Fluera",
-    url: "https://fluera.dev/",
+    url: `${SITE.url}/`,
   },
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Stilera",
-    alternateName: "Fluera",
-    url: "https://fluera.dev/",
-    logo: "https://fluera.dev/press/logo-full.png",
+    url: `${SITE.url}/`,
+    logo: `${SITE.url}/press/logo-full.png`,
   },
 ];
 ---
 
-<BaseLayout title={copy.meta.title} description={description} jsonLd={jsonLd} locale="it" hideChrome bodyClass="th-body">
-  <TwoActHome locale="it" pricing={pricing} copy={copy} />
+<BaseLayout title={copy.meta.title} description={description} jsonLd={jsonLd} locale="it" bodyClass="th-body" alternates={{ en: "/", it: "/it/" }}>
+  {/* The same landmark the page always had: the home brings its own header
+      and footer, inside it. */}
+  <main id="main-content" tabindex="-1">
+    <TwoActHome locale="it" pricing={pricing} copy={copy} />
+  </main>
 </BaseLayout>

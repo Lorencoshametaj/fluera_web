@@ -2,7 +2,9 @@
 # Actions legge i workflow solo da .github/workflows/ alla RADICE del repo, e qui
 # siamo sotto fluera-landing/. Questo file diventa attivo solo dopo essere stato
 # rispecchiato su Lorencoshametaj/fluera_web, dove finisce alla radice ed e' il
-# workflow che pubblica davvero fluera.dev su GitHub Pages.
+# workflow che pubblica davvero il sito (stilera.app dal lavoro 220) su GitHub Pages.
+# Con il deploy via Actions il file CNAME NON conta: il dominio sta in
+# Settings → Pages → Custom domain di fluera_web.
 # Chi lo rispecchia: .github/workflows/deploy-landing.yml nella radice del monorepo.
 
 name: Deploy to GitHub Pages
