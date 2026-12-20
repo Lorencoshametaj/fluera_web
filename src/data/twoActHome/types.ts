@@ -126,6 +126,21 @@ export interface TwoActHomeCopy {
     storesLine: string;
     /** The three stops of the page, under the title: each jumps to its part. */
     path: { label: string; steps: HeroStop[] };
+    /** The demo video of the whole round (queue 310): the button under the
+     *  stops and the window it opens. The three chapters are the stops above. */
+    tour: {
+      button: string;
+      sub: string;
+      /** Title of the window. */
+      title: string;
+      close: string;
+      /** aria-label of the list of chapters. */
+      chapters: string;
+      /** The video described for screen readers. */
+      alt: string;
+      /** Name of the subtitles in the player's menu. */
+      subtitles: string;
+    };
     alt: string;
     caption: string;
     /** Handwritten notes over the clip: each kind of note, the browser beside

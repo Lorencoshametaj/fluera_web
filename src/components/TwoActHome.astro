@@ -31,6 +31,7 @@ import { CLIPS, SCENE, STILLS, clipSrc, type SceneSpotId } from "@/data/twoActHo
 import type { ActStep } from "@/data/twoActHome/types";
 import { SITE, STORE_LINKS, type StoreId } from "@/lib/site";
 import TwoActHomeDesktop from "@/components/TwoActHomeDesktop.astro";
+import TwoActHomeTour from "@/components/TwoActHomeTour.astro";
 
 export interface Props {
   locale: Locale;
@@ -145,6 +146,9 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
           </li>
         ))}
       </ol>
+      <div class="th-tour-row">
+        <TwoActHomeTour locale={locale} copy={copy.hero.tour} chapters={copy.hero.path.steps.map((stop) => stop.title)} />
+      </div>
       <figure class="th-hero-figure" data-th-scene>
         <div class="th-dev th-dev-laptop th-hero-dev">
           <div class="th-screen">
@@ -454,6 +458,8 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   function setUpHome(home: HTMLElement) {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let still = reducedMotion.matches;
+    // While the demo video is open over the page, the clips under it rest.
+    let covered = false;
 
     // A video plays only when it is WANTED (the active step's clip) and NEAR
     // the viewport; it loads its file the first time both are true.
@@ -472,7 +478,7 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
         return;
       }
       video.controls = false;
-      if (wanted.has(video) && near.has(video)) {
+      if (wanted.has(video) && near.has(video) && !covered) {
         load(video);
         video.muted = true;
         const playing = video.play();
@@ -507,6 +513,10 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
 
     reducedMotion.addEventListener("change", () => {
       still = reducedMotion.matches;
+      allVideos.forEach(sync);
+    });
+    home.addEventListener("th-tour", (event) => {
+      covered = (event as CustomEvent<boolean>).detail;
       allVideos.forEach(sync);
     });
 
@@ -727,7 +737,7 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   .th-hero-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: end; }
   .th-hero-top > * { animation: th-in 0.6s ease both; }
   .th-hero-top > :nth-child(2) { animation-delay: 0.25s; }
-  .th-path, .th-hero-figure { animation: th-in 0.6s ease 0.4s both; }
+  .th-path, .th-tour-row, .th-hero-figure { animation: th-in 0.6s ease 0.4s both; }
   @keyframes th-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   /* The title sizes to its column, not to the window (both lines must fit). */
   .th-hero-titles { container-type: inline-size; }
@@ -744,6 +754,8 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   .th-stop-s { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--muted); }
   .th-stop-join { position: absolute; right: 6px; top: 18px; width: 64px; height: 16px; }
   .th-stop-join path { stroke: var(--pen); stroke-width: 1.8; fill: none; stroke-linecap: round; }
+  /* The button of the demo video (queue 310), under the three stops. */
+  .th-tour-row { margin: 18px 0 0; display: flex; }
   .th-hero-figure { margin: 22px 0 0; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
   /* The screen is exactly 16:10, like the clip, so the notes land on it. */
   .th-dev-laptop.th-hero-dev { width: 100%; max-width: none; aspect-ratio: auto; margin-bottom: 14px; }
@@ -981,7 +993,7 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
 
   @media (prefers-reduced-motion: reduce) {
     .th-layer, .th-rail a, .th-rail a .dot, .th-vstep, .th-vbar span { transition: none; }
-    .th-hero-top > *, .th-path, .th-hero-figure { animation: none; }
+    .th-hero-top > *, .th-path, .th-tour-row, .th-hero-figure { animation: none; }
     .th-scene-note { transition: none; }
   }
 
@@ -1000,12 +1012,13 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
     .th-hero-dev { padding: 6px 6px 10px; }
     .th-scene-notes, .th-hand-cap { display: none; }
     .th-scene-line { display: block; margin: 2px 4px 0; font-family: var(--hand); font-size: 22px; line-height: 1.15; color: var(--red); transform: rotate(-1deg); }
-    .th-hero-side { order: 3; margin-top: 22px; padding-bottom: 0; }
+    .th-tour-row { order: 3; margin-top: 18px; }
+    .th-hero-side { order: 4; margin-top: 22px; padding-bottom: 0; }
     .th-lead-hero { font-size: 17px; }
-    .th-path { order: 4; margin-top: 26px; grid-template-columns: 1fr; gap: 4px; }
+    .th-path { order: 5; margin-top: 26px; grid-template-columns: 1fr; gap: 4px; }
     .th-stop a { padding: 8px 0; }
     .th-stop-join { display: none; }
-    .th-hero-stores { order: 5; }
+    .th-hero-stores { order: 6; }
     .th-h2 { font-size: 40px; }
     .th-grid { grid-template-columns: 1fr; gap: 0; }
     .th-rail { display: none; }

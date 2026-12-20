@@ -46,6 +46,15 @@ const copy: TwoActHomeCopy = {
         { title: "Study", sub: "review, tutor, exam", target: "act2" },
       ],
     },
+    tour: {
+      button: "Watch the whole round",
+      sub: "from lecture to exam, no sound needed",
+      title: "The whole round: from lecture to exam",
+      close: "Close",
+      chapters: "Chapters of the video",
+      alt: "A silent video, one and a half minutes, of the real app. In the lecture, notes on cellular respiration are written with the pen on a tablet. In the evening, on the laptop, the same canvas gets the slides, a typed line and the recorded lecture, which plays over the notes. The notes are cut into concepts, each gets its name, and the lecture goes into the Biochemistry course. The next day the phone asks what stayed. Then the course is rewritten without looking and compared with the notes, and at the end there is a written exam and an oral one.",
+      subtitles: "English",
+    },
     alt: "Stilera on a computer, the real app with its English interface. A canvas titled “Cellular respiration” holds every kind of note: handwritten lines on glycolysis, “Krebs cycle” typed with the keyboard, a photo of the whiteboard, the lecture slides, the transcript of the recorded lecture and a sentence taken from the web. On the right, beside the notes, the browser shows the genome.gov page “Mitochondria” with that sentence highlighted in yellow and “1 mark” in the bar. Then the canvas fills the screen and the video lecture “What Is Aerobic Respiration?” keeps playing in a small window at the top right. The pointer clicks “Add to note at this minute”, and a card “▶ 2:24 · What Is Aerobic Respiration? | Physiology | Biology | FuseSchool, youtube.com” is placed in the notes under the slides, while the video goes on.",
     caption: "the real app, not a drawing",
     notes: {

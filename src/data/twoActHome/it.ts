@@ -44,6 +44,15 @@ const copy: TwoActHomeCopy = {
         { title: "Studi", sub: "ripasso, tutor, esame", target: "act2" },
       ],
     },
+    tour: {
+      button: "Guarda il giro intero",
+      sub: "dalla lezione all’esame, anche senza audio",
+      title: "Il giro intero: dalla lezione all’esame",
+      close: "Chiudi",
+      chapters: "Capitoli del video",
+      alt: "Un video muto di un minuto e mezzo con l’app vera, in inglese, e i sottotitoli in italiano. A lezione si scrivono a penna, sul tablet, gli appunti sulla respirazione cellulare. La sera, sul portatile, nello stesso canvas arrivano le slide, una riga scritta con la tastiera e la lezione registrata, che scorre sopra gli appunti. Gli appunti si dividono in concetti, ognuno prende il suo nome e la lezione finisce nel corso di Biochimica. Il giorno dopo il telefono chiede che cosa è rimasto. Poi si riscrive il corso senza guardare, lo si confronta con gli appunti, e alla fine ci sono un esame scritto e uno orale.",
+      subtitles: "Italiano",
+    },
     alt: "Stilera sul computer, con l'interfaccia in inglese. Un canvas intitolato “Cellular respiration” tiene appunti di ogni tipo: righe scritte a penna sulla glicolisi, “Krebs cycle” scritto con la tastiera, la foto della lavagna, le slide della lezione, la trascrizione della lezione registrata e una frase presa dal web. A destra, accanto agli appunti, il browser mostra la pagina “Mitochondria” di genome.gov con quella frase evidenziata in giallo e “1 mark” nella barra. Poi il canvas prende tutto lo schermo e la videolezione “What Is Aerobic Respiration?” continua in una finestrella in alto a destra. Il puntatore clicca “Add to note at this minute” e una scheda “▶ 2:24 · What Is Aerobic Respiration? | Physiology | Biology | FuseSchool, youtube.com” si posa negli appunti sotto le slide, mentre il video va avanti.",
     caption: "l'app vera, non un disegno",
     notes: {

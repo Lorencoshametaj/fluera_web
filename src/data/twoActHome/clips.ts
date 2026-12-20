@@ -56,6 +56,23 @@ export const CLIPS = {
 export type ClipId = keyof typeof CLIPS;
 
 /**
+ * The demo video of the whole round, lecture to exam (scheda of queue 249,
+ * filmed in queue 256, 2026-12-19; on the home since queue 310). Silent, 90 s,
+ * texts in English. It is NOT a clip: 7.6 MB (webm) or 11.2 MB (mp4), so the
+ * page must not fetch any of it, poster and subtitles included, before the
+ * button is pressed (tools/check-tour-video.mjs measures it in a browser).
+ * `chapters`: the second each stop of the hero's path begins at.
+ */
+export const TOUR = {
+  mp4: "/video/home/whole-round.mp4",
+  webm: "/video/home/whole-round.webm",
+  poster: "/video/home/whole-round.jpg",
+  subtitles: { en: "/video/home/whole-round.en.vtt", it: "/video/home/whole-round.it.vtt" },
+  seconds: 90,
+  chapters: [0, 30, 48],
+} as const;
+
+/**
  * Still photos of the real app, for steps whose clip is not recorded yet
  * (Lorenco, 2026-11-30: "a static image for now, the animations later").
  * `transcript`: the Linux app on the bench of 2026-11-29 with a real

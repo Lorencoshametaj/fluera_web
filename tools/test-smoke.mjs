@@ -193,6 +193,16 @@ console.log("\nThe English and Italian homepages are the two-act home");
     const missingClips = [...new Set(clips)].filter((src) => !fileExists(src.slice(1)));
     check(`/${page.label} home: every clip it names is shipped`, clips.length >= 22 && missingClips.length === 0,
       missingClips.join(", ") || `${clips.length} clips`);
+    // Queue 310: the demo video. The button is a link to a file that exists and
+    // every address of the video waits in a data-* attribute; what the browser
+    // really fetches is measured by check-tour-video.mjs.
+    const tourFiles = [...new Set([...markup.matchAll(/"(\/video\/home\/whole-round\.[a-z0-9.]+)"/g)].map((m) => m[1]))];
+    const tourLost = tourFiles.filter((src) => !fileExists(src.slice(1)));
+    check(`/${page.label} home: the demo video, its poster and the ${page.label} subtitles are shipped`,
+      tourFiles.length === 4 && tourFiles.includes(`/video/home/whole-round.${page.label}.vtt`) && tourLost.length === 0, tourLost.join(", ") || tourFiles.join(", "));
+    const tourEager = [...html.matchAll(/([a-z-]+)="[^"]*\/whole-round\.[^"]*"/g)].map((m) => m[1]).filter((name) => !name.startsWith("data-"));
+    check(`/${page.label} home: the demo video is named only by the button's link and by data-* attributes`,
+      tourEager.length === 1 && tourEager[0] === "href" && html.includes('<a class="tour-btn" href="/video/home/whole-round.mp4"'), tourEager.join(", "));
     // 17/12: the header's pen became the S of the «firma» logo (/img/brand/), so the brand mark counts too.
     const stills = [...markup.matchAll(/<img[^>]*src="(\/img\/(?:home|brand)\/[a-z-]+\.(?:webp|png|svg))"/g)].map((m) => m[1]);
     const missingStills = stills.filter((src) => !fileExists(src.slice(1)));

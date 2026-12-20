@@ -9,10 +9,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "npm run lastmod && npm run build && node tools/check-only-new-site.mjs && node tools/check-links.mjs && node tools/test-smoke.mjs",
+    "test": "npm run lastmod && npm run build && node tools/check-only-new-site.mjs && node tools/check-links.mjs && node tools/test-smoke.mjs && node tools/check-tour-video.mjs",
     "test:only-new-site": "node tools/check-only-new-site.mjs",
     "test:smoke": "node tools/test-smoke.mjs",
     "test:links": "node tools/check-links.mjs",
+    "test:tour": "node tools/check-tour-video.mjs",
     "lighthouse": "lhci autorun",
     "lighthouse:build": "npm run build && npm run lighthouse",
     "lastmod": "node tools/build-lastmod.mjs"
@@ -31,6 +32,7 @@
     "@lhci/cli": "^0.14.0",
     "@types/node": "^22.0.0",
     "lightningcss": "^1.32.0",
+    "puppeteer-core": "22.15.0",
     "typescript": "^5.6.0"
   }
 }
