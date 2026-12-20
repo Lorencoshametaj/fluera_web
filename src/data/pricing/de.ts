@@ -10,16 +10,16 @@ const data: PricingData = {
   tiers: [
     {
       id: "free",
-      name: "Fluera",
+      name: "Stilera",
       price: "€0",
       period: "für immer",
       tagline:
         "Der ganze Canvas, Wiederholung und Kurse. Ohne Abo und ohne Ablaufdatum.",
       features: [
         "Unendlicher Canvas und Handschrift",
-        "Wiederholung, Kurse, alle Pinsel, Export und Time Travel",
+        "Wiederholung, Kurse, alle Pinsel und Export",
         "Mentor im ersten Monat zum Ausprobieren",
-        "500 MB auf allen deinen Geräten gleich, ohne Audio, sobald die Synchronisierung startet",
+        "500 MB auf allen deinen Geräten gleich, ohne Audio",
         "Funktioniert auch offline: deine Canvas bleiben auf dem Gerät",
       ],
       cta: { label: "Kostenlos starten", href: "/beta" },
@@ -27,11 +27,11 @@ const data: PricingData = {
     },
     {
       id: "cloud",
-      name: "Fluera Überall",
+      name: "Stilera Überall",
       price: "€29,99",
       period: "pro Jahr · nur jährlich · 60 GB für €44,99 / Jahr",
       tagline:
-        "Alles auf Handy, Tablet und Computer, ohne an Speicherplatz zu denken. Startet mit einem App-Update.",
+        "Alles auf Handy, Tablet und Computer, ohne an Speicherplatz zu denken.",
       features: [
         "20 GB statt der 500 MB der Gratisversion",
         "Aufgenommene Vorlesungen mit Ton auf jedem Gerät",
@@ -44,7 +44,7 @@ const data: PricingData = {
     },
     {
       id: "ia",
-      name: "Fluera Mentor",
+      name: "Stilera Mentor",
       price: "€9,99",
       period: "pro Monat · €84,99 / Jahr (sparst €34,89)",
       tagline:
@@ -54,7 +54,6 @@ const data: PricingData = {
         "Prüft dich mündlich und zeigt dir, was noch fehlt",
         "Gibt jedem Begriff, den du schreibst, einen Titel",
         "Macht handgeschriebene Formeln bearbeitbar",
-        "Und du kannst deinen Notizen im Chat Fragen stellen",
         "Ein Kontingent pro Monat, immer in Prozent sichtbar",
         "Die ersten 14 Tage sind kostenlos",
       ],
@@ -63,7 +62,7 @@ const data: PricingData = {
     },
     {
       id: "cloud_ia",
-      name: "Fluera Überall + Mentor",
+      name: "Stilera Überall + Mentor",
       price: "€99,99",
       period: "pro Jahr · du sparst €14,99 gegenüber beiden einzeln · mit 60 GB €119,99 / Jahr",
       tagline:
@@ -94,7 +93,7 @@ const data: PricingData = {
     },
     {
       q: "Funktioniert Überall schon zwischen den Geräten?",
-      a: "Noch nicht. Die Synchronisierung zwischen Handy, Tablet und Computer ist im Bau und startet mit einem App-Update. Bis dahin bleiben deine Canvas auf dem Gerät, wo sie auch offline funktionieren.",
+      a: "Ja. Mit Überall sind deine Canvas auf Handy, Tablet und Computer dieselben: Was du auf einem schreibst, findest du auf den anderen. Ohne Netz funktionieren sie trotzdem auf dem Gerät.",
     },
     {
       q: "Gibt es einen kostenlosen Test?",

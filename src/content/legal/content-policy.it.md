@@ -1,7 +1,7 @@
 ---
 lang: "it"
 slug: "content-policy"
-title: "Marketplace Fluera — Policy sui Contenuti e Linee Guida della Community"
+title: "Marketplace Stilera — Policy sui Contenuti e Linee Guida della Community"
 versione: "content-policy-v1-2026-07"
 fonte: "Fluera/assets/legal/content_policy_it.md"
 ---
@@ -18,7 +18,7 @@ fonte: "Fluera/assets/legal/content_policy_it.md"
 > l'app sia pubblicamente installabile.
 
 **Versione:** `content-policy-v1-2026-07`
-**Si applica a:** il marketplace di modelli di studio Fluera ("Seed"), sia per i
+**Si applica a:** il marketplace di modelli di studio Stilera (già Fluera) ("Seed"), sia per i
 creatori sia per i lettori.
 **Pubblico:** utilizzato da persone di età pari o superiore a **16 anni**.
 **Contatto:** lorenco@fluera.dev
@@ -27,7 +27,7 @@ creatori sia per i lettori.
 
 ## 1. Di cosa si tratta
 
-Fluera ti consente di pubblicare **materiale di studio** scritto e disegnato a
+Stilera ti consente di pubblicare **materiale di studio** scritto e disegnato a
 mano — appunti, schede di esercizi, diagrammi, problemi risolti, mappe mentali,
 schede di ripasso — in modo che altri studenti possano studiarci sopra. Questa
 policy spiega ciò che puoi e non puoi pubblicare. Si applica a tutto ciò che
@@ -144,7 +144,7 @@ farlo per legge, o per proteggere la sicurezza dei nostri utenti.
 
 ## 6. Come segnalare un contenuto
 
-**Chiunque può segnalare un Seed** — non ti serve un account Fluera e non devi
+**Chiunque può segnalare un Seed** — non ti serve un account Stilera e non devi
 essere la persona interessata. Usa il controllo di segnalazione sul contenuto
 stesso o sulla sua pagina di condivisione pubblica, oppure scrivi a
 **lorenco@fluera.dev**. Le segnalazioni finiscono nella stessa coda di moderazione

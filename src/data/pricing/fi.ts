@@ -10,16 +10,16 @@ const data: PricingData = {
   tiers: [
     {
       id: "free",
-      name: "Fluera",
+      name: "Stilera",
       price: "€0",
       period: "ikuisesti",
       tagline:
         "Koko canvas, kertaus ja kurssit. Ilman tilausta ja ilman päättymispäivää.",
       features: [
         "Loputon canvas ja käsin kirjoittaminen",
-        "Kertaus, kurssit, kaikki siveltimet, vienti ja time travel",
+        "Kertaus, kurssit, kaikki siveltimet ja vienti",
         "Mentori kokeiltavaksi ensimmäisenä kuukautena",
-        "500 Mt samana kaikilla laitteillasi, ilman ääntä, kun synkronointi käynnistyy",
+        "500 Mt samana kaikilla laitteillasi, ilman ääntä",
         "Toimii myös offline: canvasisi pysyvät laitteella",
       ],
       cta: { label: "Aloita ilmaiseksi", href: "/beta" },
@@ -27,11 +27,11 @@ const data: PricingData = {
     },
     {
       id: "cloud",
-      name: "Fluera Kaikkialla",
+      name: "Stilera Kaikkialla",
       price: "€29,99",
       period: "vuodessa · vain vuosittain · 60 GB hintaan €44,99 / vuosi",
       tagline:
-        "Kaikki puhelimessa, tabletissa ja tietokoneella, tilaa ajattelematta. Käynnistyy sovelluksen päivityksen myötä.",
+        "Kaikki puhelimessa, tabletissa ja tietokoneella, tilaa ajattelematta.",
       features: [
         "20 Gt ilmaisversion 500 Mt:n sijaan",
         "Tallennetut luennot äänineen jokaisella laitteella",
@@ -44,7 +44,7 @@ const data: PricingData = {
     },
     {
       id: "ia",
-      name: "Fluera Mentori",
+      name: "Stilera Mentori",
       price: "€9,99",
       period: "kuukaudessa · €84,99 / vuosi (säästä €34,89)",
       tagline:
@@ -54,7 +54,6 @@ const data: PricingData = {
         "Pitää sinulle suullisen kokeen ja kertoo, mitä puuttuu",
         "Antaa otsikon jokaiselle kirjoittamallesi käsitteelle",
         "Muuttaa käsin kirjoitetut kaavat muokattaviksi",
-        "Ja voit kysyä muistiinpanoiltasi chatissa",
         "Kuukausikiintiö, aina näkyvissä prosentteina",
         "Ensimmäiset 14 päivää ovat ilmaisia",
       ],
@@ -63,7 +62,7 @@ const data: PricingData = {
     },
     {
       id: "cloud_ia",
-      name: "Fluera Kaikkialla + Mentori",
+      name: "Stilera Kaikkialla + Mentori",
       price: "€99,99",
       period: "vuodessa · säästät €14,99 verrattuna kahteen erikseen · 60 GB:n kanssa €119,99 / vuosi",
       tagline:
@@ -94,7 +93,7 @@ const data: PricingData = {
     },
     {
       q: "Toimiiko Kaikkialla jo laitteiden välillä?",
-      a: "Ei vielä. Synkronointi puhelimen, tabletin ja tietokoneen välillä on rakenteilla ja käynnistyy sovelluksen päivityksen myötä. Siihen asti canvasisi pysyvät laitteella, jossa ne toimivat myös ilman verkkoa.",
+      a: "Kyllä. Kun sinulla on Kaikkialla, canvasisi ovat samat puhelimessa, tabletissa ja tietokoneella: minkä kirjoitat yhdellä laitteella, löydät muilta. Ilman verkkoa ne toimivat silti laitteella.",
     },
     {
       q: "Onko ilmaista kokeilua?",

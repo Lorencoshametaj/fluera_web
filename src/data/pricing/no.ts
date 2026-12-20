@@ -10,16 +10,16 @@ const data: PricingData = {
   tiers: [
     {
       id: "free",
-      name: "Fluera",
+      name: "Stilera",
       price: "€0",
       period: "for alltid",
       tagline:
         "Hele canvaset, repetisjon og fag. Uten abonnement og uten utløpsdato.",
       features: [
         "Uendelig canvas og håndskrift",
-        "Repetisjon, kurs, alle pensler, eksport og time travel",
+        "Repetisjon, kurs, alle pensler og eksport",
         "Mentor å prøve den første måneden",
-        "500 MB som er like på alle enhetene dine, uten lyd, når synkroniseringen starter",
+        "500 MB som er like på alle enhetene dine, uten lyd",
         "Fungerer også offline: canvasene dine blir på enheten",
       ],
       cta: { label: "Start gratis", href: "/beta" },
@@ -27,11 +27,11 @@ const data: PricingData = {
     },
     {
       id: "cloud",
-      name: "Fluera Overalt",
+      name: "Stilera Overalt",
       price: "€29,99",
       period: "per år · kun årlig · 60 GB for €44,99 / år",
       tagline:
-        "Alt på telefon, nettbrett og datamaskin, uten å tenke på plass. Starter med en oppdatering av appen.",
+        "Alt på telefon, nettbrett og datamaskin, uten å tenke på plass.",
       features: [
         "20 GB i stedet for gratisversjonens 500 MB",
         "Innspilte forelesninger, med lyd, på hver enhet",
@@ -44,7 +44,7 @@ const data: PricingData = {
     },
     {
       id: "ia",
-      name: "Fluera Mentor",
+      name: "Stilera Mentor",
       price: "€9,99",
       period: "per måned · €84,99 / år (spar €34,89)",
       tagline:
@@ -54,7 +54,6 @@ const data: PricingData = {
         "Gir deg en muntlig eksamen og sier hva som mangler",
         "Gir hvert begrep du skriver en tittel",
         "Gjør håndskrevne formler redigerbare",
-        "Og du kan stille notatene dine spørsmål i en chat",
         "En kvote i måneden, alltid vist i prosent",
         "De første 14 dagene er gratis",
       ],
@@ -63,7 +62,7 @@ const data: PricingData = {
     },
     {
       id: "cloud_ia",
-      name: "Fluera Overalt + Mentor",
+      name: "Stilera Overalt + Mentor",
       price: "€99,99",
       period: "per år · spar €14,99 sammenlignet med de to hver for seg · med 60 GB €119,99 / år",
       tagline:
@@ -94,7 +93,7 @@ const data: PricingData = {
     },
     {
       q: "Fungerer Overalt allerede mellom enhetene?",
-      a: "Ikke ennå. Synkroniseringen mellom telefon, nettbrett og datamaskin bygges og starter med en oppdatering av appen. Frem til da blir canvasene dine på enheten, der de også virker uten nett.",
+      a: "Ja. Med Overalt er canvasene dine de samme på telefon, nettbrett og datamaskin: det du skriver på én, finner du på de andre. Uten nett virker de fortsatt på enheten.",
     },
     {
       q: "Finnes det en gratis prøveperiode?",

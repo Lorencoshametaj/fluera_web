@@ -10,16 +10,16 @@ const data: PricingData = {
   tiers: [
     {
       id: "free",
-      name: "Fluera",
+      name: "Stilera",
       price: "€0",
       period: "pour toujours",
       tagline:
         "Le canvas complet, la révision et les cours. Sans abonnement et sans échéance.",
       features: [
         "Canvas infini et écriture à la main",
-        "Révision, cours, tous les pinceaux, export et time travel",
+        "Révision, cours, tous les pinceaux et export",
         "Mentor à essayer le premier mois",
-        "500 Mo identiques sur tous tes appareils, sans audio, quand la synchronisation sera activée",
+        "500 Mo identiques sur tous tes appareils, sans audio",
         "Fonctionne aussi hors ligne : tes canvas restent sur l’appareil",
       ],
       cta: { label: "Commencer gratuitement", href: "/beta" },
@@ -27,11 +27,11 @@ const data: PricingData = {
     },
     {
       id: "cloud",
-      name: "Fluera Partout",
+      name: "Stilera Partout",
       price: "€29,99",
       period: "par an · annuel uniquement · 60 GB à €44,99 / an",
       tagline:
-        "Tout sur téléphone, tablette et ordinateur, sans penser à l’espace. Il s’active avec une mise à jour de l’app.",
+        "Tout sur téléphone, tablette et ordinateur, sans penser à l’espace.",
       features: [
         "20 Go au lieu des 500 Mo du gratuit",
         "Les cours enregistrés, avec le son, sur chaque appareil",
@@ -44,7 +44,7 @@ const data: PricingData = {
     },
     {
       id: "ia",
-      name: "Fluera Mentor",
+      name: "Stilera Mentor",
       price: "€9,99",
       period: "par mois · €84,99 / an (économise €34,89)",
       tagline:
@@ -54,7 +54,6 @@ const data: PricingData = {
         "Te fait passer un oral et te dit ce qui manque",
         "Donne un titre à chaque concept que tu écris",
         "Transforme les formules manuscrites en formules modifiables",
-        "Et tu peux poser des questions à tes notes, dans un chat",
         "Un quota par mois, toujours visible en pourcentage",
         "Les 14 premiers jours sont gratuits",
       ],
@@ -63,7 +62,7 @@ const data: PricingData = {
     },
     {
       id: "cloud_ia",
-      name: "Fluera Partout + Mentor",
+      name: "Stilera Partout + Mentor",
       price: "€99,99",
       period: "par an · tu économises €14,99 par rapport aux deux séparés · avec 60 GB €119,99 / an",
       tagline:
@@ -94,7 +93,7 @@ const data: PricingData = {
     },
     {
       q: "Partout fonctionne-t-il déjà entre les appareils ?",
-      a: "Pas encore. La synchronisation entre téléphone, tablette et ordinateur est en construction et s’active avec une mise à jour de l’app. D’ici là, tes canvas restent sur l’appareil, où ils fonctionnent aussi hors ligne.",
+      a: "Oui. Avec Partout, tes canvas sont les mêmes sur téléphone, tablette et ordinateur : ce que tu écris sur l’un, tu le retrouves sur les autres. Sans connexion, ils fonctionnent quand même sur l’appareil.",
     },
     {
       q: "Y a-t-il un essai gratuit ?",

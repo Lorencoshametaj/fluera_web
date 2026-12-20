@@ -1,18 +1,18 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import PremiumHome from "@/components/PremiumHome.astro";
+import TwoActHome from "@/components/TwoActHome.astro";
 import { SITE } from "@/lib/site";
-import home from "@/data/home/en";
 import pricing from "@/data/pricing/en";
-import copy from "@/data/homeCopy/en";
+import copy from "@/data/twoActHome/en";
 
 const jsonLd = [{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: SITE.name,
+  alternateName: "Fluera",
   applicationCategory: ["EducationalApplication", "ProductivityApplication"],
   operatingSystem: "iOS, iPadOS, Android, macOS, Windows, Linux, Web",
-  description: SITE.description,
+  description: copy.meta.description,
   url: SITE.url,
   audience: [
     { "@type": "EducationalAudience", educationalRole: "student" },
@@ -24,19 +24,21 @@ const jsonLd = [{
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Fluera",
+    name: "Stilera",
+    alternateName: "Fluera",
     url: "https://fluera.dev/",
   },
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Fluera",
+    name: "Stilera",
+    alternateName: "Fluera",
     url: "https://fluera.dev/",
     logo: "https://fluera.dev/press/logo-full.png",
   },
 ];
 ---
 
-<BaseLayout title="Fluera — the digital notebook that studies you back" description={SITE.description} jsonLd={jsonLd}>
-  <PremiumHome locale="en" home={home} pricing={pricing} copy={copy} />
+<BaseLayout title={copy.meta.title} description={copy.meta.description} jsonLd={jsonLd} hideChrome bodyClass="th-body">
+  <TwoActHome locale="en" pricing={pricing} copy={copy} />
 </BaseLayout>

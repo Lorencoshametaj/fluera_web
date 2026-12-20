@@ -10,7 +10,7 @@
  *
  * Exits 0 on success, 1 on any failure (with a list of failures).
  */
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
@@ -45,9 +45,10 @@ function read(rel) {
 // Fluera Ovunque, Fluera Mentore, Fluera Ovunque + Mentore. «Ovunque» e
 // «Mentore» si traducono (src/data/pricing/<lingua>.ts), quindi li passa chi
 // chiama. Né i nomi del listino del 22/10 (Free, Cloud, Cloud + AI) né Plus e
-// Pro devono tornare come nome di una scheda.
+// Pro devono tornare come nome di una scheda. Dal 06/12/2026 il sito nuovo si
+// chiama Stilera e i nomi dei piani dell'app (abbonamenti_piano*) con lui.
 function hasPublicTiers(html, ovunque = "Anywhere", mentore = "Mentor") {
-  return ["Fluera", `Fluera ${ovunque}`, `Fluera ${mentore}`, `Fluera ${ovunque} + ${mentore}`]
+  return ["Stilera", `Stilera ${ovunque}`, `Stilera ${mentore}`, `Stilera ${ovunque} + ${mentore}`]
       .every((tier) => html.includes(`>${tier}<`))
     && !html.includes(">Free<")
     && !html.includes(">Cloud<")
@@ -56,6 +57,14 @@ function hasPublicTiers(html, ovunque = "Anywhere", mentore = "Mentor") {
     && !html.includes(">Pro<")
     && !html.includes(">Team<")
     && !html.includes(">Education<");
+}
+
+// The two-act home's pricing section only: elsewhere on that page "Free" is a
+// pill ("Free · no AI"), not the name of a plan.
+function twoActPricing(html) {
+  const start = html.indexOf('class="th-pricing"');
+  const end = html.indexOf('class="th-privacy"', start);
+  return start >= 0 && end > start ? html.slice(start, end) : "";
 }
 
 function hasFaqSurface(html) {
@@ -100,10 +109,12 @@ for (const route of ROUTES) {
 
 console.log("\nV1 content");
 {
+  // The English home is the two-act home (canvas v41): the old pillar copy
+  // ("Exam Session · Step 11") lives on in the 14 locales still on PremiumHome.
   const home = read("index.html");
-  check("homepage Step 11 = Exam Session", home.includes("Exam Session · Step 11"));
-  check("homepage pillar Exam Session present", home.includes("A closed-book exam built from your own notes"));
-  check("homepage pricing snapshot has the 4 public plans (Fluera/Anywhere/Mentor/Anywhere + Mentor)", hasPublicTiers(home));
+  check("homepage pricing snapshot has the 4 public plans (Stilera/Anywhere/Mentor/Anywhere + Mentor)", hasPublicTiers(twoActPricing(home)));
+  const homeDe = read("de/index.html");
+  check("DE homepage pillar Exam Session present", homeDe.includes("Exam Session"));
 }
 {
   const pricing = read("pricing/index.html");
@@ -165,7 +176,7 @@ console.log("\nV1 content");
     }
   }
 
-  check("pricing page has the 4 public plans (Fluera/Anywhere/Mentor/Anywhere + Mentor)", hasPublicTiers(pricing));
+  check("pricing page has the 4 public plans (Stilera/Anywhere/Mentor/Anywhere + Mentor)", hasPublicTiers(pricing));
 }
 {
   const examEn = read("features/exam-session/index.html");
@@ -232,7 +243,8 @@ console.log("\nCatalogue");
 {
   const mk = read("catalogue/index.html");
   check("/catalogue renders the hero", mk.includes("Someone already worked this chapter out"));
-  check("/catalogue is linked from the nav", read("index.html").includes('href="/catalogue/"'));
+  // The two-act home has its own header (no site nav): the nav is checked on /pricing.
+  check("/catalogue is linked from the nav", read("pricing/index.html").includes('href="/catalogue/"'));
   // The page deliberately carries no catalog/usage numbers: the catalog is new and
   // any count would be a vanity claim. Guard the promise so it can't silently rot.
   check("/catalogue quotes no retention percentage",
@@ -279,13 +291,106 @@ console.log("\nEducation hidden (UI surface only)");
     !/Teaching a course\?|Running a department\?/i.test(pricing));
 }
 
-console.log("\nEvery localized homepage is the premium home");
+console.log("\nThe plans promise only what ships in v1");
+{
+  // Lorenco, 2026-11-30: Time Travel is off in v1, so no plan may list it.
+  // Checked at the SOURCE (the 16 pricing data files), in every script the
+  // site uses: the /pricing pages also carry the site nav, which is not a plan.
+  const PRICING_DIR = resolve(__dirname, "..", "src", "data", "pricing");
+  const TIME_TRAVEL = /time[\s-]?travel|タイムトラベル|타임 트래블|टाइम ट्रैवल|السفر عبر الزمن|viaggio nel tempo|zeitreise/i;
+  const files = readdirSync(PRICING_DIR).filter((f) => f.endsWith(".ts"));
+  const listing = files.filter((f) => TIME_TRAVEL.test(readFileSync(resolve(PRICING_DIR, f), "utf8")));
+  check("no plan lists Time Travel (16 pricing data files)", files.length === 16 && listing.length === 0,
+    listing.join(", ") || `${files.length} files`);
+}
+
+console.log("\nThe English and Italian homepages are the two-act home");
+{
+  // Claude Design canvas v41 (2026-11-29). Lorenco, 29/11: in public only what
+  // is in a store build; the canvas's work labels never reach the site. 30/11:
+  // the voice/transcript step and the web (Stilonda) step are back, each with a
+  // still photo of the real app until its clip is recorded. 03/12: web has its
+  // clip, and two steps are new (video lectures, the oral); a clip that shows
+  // someone else's work credits it on the page (CC BY asks for it).
+  const TWO_ACT = [
+    { route: "index.html", label: "en", ovunque: "Anywhere", mentore: "Mentor", lang: 'lang="en"',
+      soon: "Soon on", live: ["Get it on", "Download on"], forbidden: [/notebook/i],
+      heroMark: "on one canvas", question: "Do you really know what you wrote?", formerly: "Stilera (formerly Fluera)" },
+    { route: "it/index.html", label: "it", ovunque: "Ovunque", mentore: "Mentore", lang: 'lang="it"',
+      soon: "Presto su", live: ["Disponibile su", "Scarica da"], forbidden: [/quaderno/i],
+      heroMark: "in un canvas solo", question: "Sai davvero quello che hai scritto?", formerly: "Stilera (già Fluera)" },
+  ];
+  const WORK_LABELS = [/tempo da misurare/i, /Demo da girare/i, /solo nella tela/i, /da registrare dal telefono/i, /\/_blob\//];
+  for (const page of TWO_ACT) {
+    const html = read(page.route);
+    const markup = html.replace(/<script[\s\S]*?<\/script>/g, "");
+    const count = (marker) => (markup.match(new RegExp(`${marker}[ >=]`, "g")) || []).length;
+    check(`/${page.label} home declares its language`, html.includes(page.lang));
+    // 06/12/2026: the site is Stilera. The old name is said ONCE, in the footer,
+    // because the stores still list the app as Fluera. Text and the attributes a
+    // person reads (alt, title, aria-label, meta content); fluera.dev, the
+    // JSON-LD alternateName and the @font-face families are not the name.
+    const shown = markup.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]*>/g, " ");
+    const said = [...markup.matchAll(/\s(?:alt|title|aria-label|content|placeholder)="([^"]*)"/g)].map((m) => m[1]).join(" ");
+    const oldName = `${shown} ${said}`.match(/Fluer\w*/g) || [];
+    check(`/${page.label} home says Stilera: «Fluera» only in the footer's «${page.formerly}»`,
+      oldName.length === 1 && shown.includes(page.formerly), `${oldName.length}× ${oldName.slice(0, 4).join(", ")}`);
+    check(`/${page.label} home has the two acts (8 + 8 steps)`, count("data-th-step") === 16, String(count("data-th-step")));
+    check(`/${page.label} home has the 6 clips of «and then»`, count("data-th-vstep") === 6, String(count("data-th-vstep")));
+    check(`/${page.label} home has the 4 public plans`, hasPublicTiers(twoActPricing(html), page.ovunque, page.mentore));
+    const clips = [...html.matchAll(/data-src="(\/video\/home\/[a-z-]+\.mp4)#t=[0-9.]+"/g)].map((m) => m[1]);
+    const missingClips = [...new Set(clips)].filter((src) => !fileExists(src.slice(1)));
+    check(`/${page.label} home: every clip it names is shipped`, clips.length >= 22 && missingClips.length === 0,
+      missingClips.join(", ") || `${clips.length} clips`);
+    const stills = [...markup.matchAll(/<img[^>]*src="(\/img\/home\/[a-z-]+\.(?:webp|png))"/g)].map((m) => m[1]);
+    const missingStills = stills.filter((src) => !fileExists(src.slice(1)));
+    check(`/${page.label} home: every still it shows is shipped`, stills.length >= 2 && missingStills.length === 0,
+      missingStills.join(", ") || `${stills.length} images`);
+    const credited = ["creativecommons.org/licenses/by/4.0/", "Andrei Savitsky", "Volker Brinkmann", "svs.gsfc.nasa.gov/10501", "NASA/Goddard Space Flight Center",
+      // 04/12: the first screen's clip shows a genome.gov sentence (public
+      // domain, credit as NHGRI asks) and a FuseSchool lecture (CC BY 3.0).
+      "genome.gov/genetics-glossary/Mitochondria", "National Human Genome Research Institute",
+      "youtube.com/watch?v=ZkqEno1r2jk", "FuseSchool", "creativecommons.org/licenses/by/3.0/"]
+      .filter((s) => !markup.includes(s));
+    check(`/${page.label} home credits the work of others it shows (Savitsky, Brinkmann CC BY, NASA, NHGRI, FuseSchool)`,
+      count("data-th-credit") === 3 && credited.length === 0, credited.join(", ") || String(count("data-th-credit")));
+    // 04/12: the first screen says what Fluera is (from the lecture to the
+    // exam, on one canvas) over a full canvas of the real app; the review's
+    // question opens act 2 instead. The three stops jump to parts that exist.
+    const h1 = (markup.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || ["", ""])[1].replace(/<[^>]+>/g, "");
+    check(`/${page.label} home: the title is the category and the path`, h1.includes(page.heroMark) && !h1.includes("?"), h1.trim().slice(0, 80));
+    const h2s = [...markup.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+    check(`/${page.label} home: act 2 opens with the review's question`, h2s.includes(page.question), h2s.slice(0, 4).join(" | "));
+    const stops = [...markup.matchAll(/<li class="th-stop"[^>]*>\s*<a href="#([^"]+)"/g)].map((m) => m[1]);
+    const lostStops = stops.filter((id) => !markup.includes(`id="${id}"`));
+    check(`/${page.label} home: the hero's 3 stops jump to sections that exist`, stops.length === 3 && lostStops.length === 0,
+      lostStops.join(", ") || `${stops.length} stops`);
+    // 04/12, Lorenco: "it isn't clear the browser opens from there, nor that a
+    // video plays on the canvas" → the clip shows both and the page says so.
+    check(`/${page.label} home: the full canvas carries its 9 handwritten notes, the browser's and the video's among them`,
+      ["pen", "keyboard", "whiteboard", "slides", "web", "transcript", "browser", "miniVideo", "videoMinute"]
+        .every((spot) => markup.includes(`data-th-note="${spot}"`)), String(count("data-th-note")));
+    const leaked = WORK_LABELS.filter((re) => re.test(html)).map(String);
+    check(`/${page.label} home carries none of the canvas's work labels`, leaked.length === 0, leaked.join(", "));
+    const wrongWords = page.forbidden.filter((re) => re.test(markup)).map(String);
+    check(`/${page.label} home says canvas, never notebook`, wrongWords.length === 0, wrongWords.join(", "));
+    // A store button may say "Get it on …" only when it points at a real store
+    // listing; until STORE_LINKS has the URL it says "Soon on …" and goes to /download.
+    const stores = [...html.matchAll(/<a class="th-store"[^>]*href="([^"]*)"[^>]*>\s*<span class="th-store-k"[^>]*>([^<]*)</g)];
+    const falseLive = stores.filter(([, href, label]) => page.live.includes(label.trim()) && !/^https:\/\//.test(href));
+    const soonNotDownload = stores.filter(([, href, label]) => label.trim() === page.soon && !/\/download\/?$/.test(href));
+    check(`/${page.label} home: 8 store buttons, none claims a listing it doesn't link`,
+      stores.length === 8 && falseLive.length === 0 && soonNotDownload.length === 0,
+      `${stores.length} buttons, ${falseLive.length} false, ${soonNotDownload.length} soon→elsewhere`);
+  }
+}
+
+console.log("\nEvery other localized homepage is the premium home");
 {
   // The signature badge is short and unique per locale. A locale that silently
   // falls back to English copy — or loses its translation — turns this red.
+  // EN ("") and IT are the two-act home (checked above).
   const HOME_BADGE = {
-    "": "INK → ATLAS → RECALL",
-    it: "INCHIOSTRO → ATLAS → RECUPERO",
     es: "TINTA → ATLAS → RECUPERACIÓN",
     "pt-br": "TINTA → ATLAS → RECUPERAÇÃO",
     fr: "ENCRE → ATLAS → RAPPEL",

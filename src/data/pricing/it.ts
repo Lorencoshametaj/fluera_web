@@ -1,7 +1,7 @@
 import type { PricingData } from "../types";
 
-// Listino del 22/10/2026 coi nomi della tavola «I piani di Fluera» (26/10):
-// Fluera (gratis), Fluera Ovunque, Fluera Mentore, Fluera Ovunque + Mentore,
+// Listino del 22/10/2026 coi nomi della tavola «I piani di Stilera» (26/10):
+// Stilera (gratis), Stilera Ovunque, Stilera Mentore, Stilera Ovunque + Mentore,
 // tradotti in ogni lingua con le stesse parole dell’app (ARB del motore).
 // `public_truth_gate.dart` lega prezzi e periodi a FlueraPricing per `id`, e
 // i nomi a `abbonamenti_piano*` della stessa lingua.
@@ -10,24 +10,24 @@ import type { PricingData } from "../types";
 // `fluera_engine/tool/public_truth_gate.dart` contro le costanti di
 // `FlueraPricing`, per `id`: un prezzo si cambia nel codice, poi qui.
 // Niente crediti e niente Ghost Map: Mentore si mostra in percentuale del mese.
-// La sincronizzazione fra i dispositivi arriva con il lavoro del cross-piattaforma:
-// si scrive «quando si attiva», mai con una data.
+// La sincronizzazione fra i dispositivi è nella v1 (CRDT, Lorenco 30/11/2026):
+// Ovunque si descrive come una cosa che c'è, non «quando si attiva».
 // ─────────────────────────────────────────────────────────────────────────
 
 const data: PricingData = {
   tiers: [
     {
       id: "free",
-      name: "Fluera",
+      name: "Stilera",
       price: "€0",
       period: "per sempre",
       tagline:
         "Il canvas completo, il ripasso e i corsi. Senza abbonamento e senza scadenza.",
       features: [
         "Canvas infinito e scrittura a mano",
-        "Ripasso, corsi, tutti i pennelli, export e time travel",
+        "Ripasso, corsi, tutti i pennelli ed export",
         "Mentore da provare nel primo mese",
-        "500 MB uguali su tutti i tuoi dispositivi, senza audio, quando la sincronizzazione si attiva",
+        "500 MB uguali su tutti i tuoi dispositivi, senza audio",
         "Funziona anche offline: i tuoi canvas restano sul dispositivo",
       ],
       cta: { label: "Inizia gratis", href: "/beta" },
@@ -35,11 +35,11 @@ const data: PricingData = {
     },
     {
       id: "cloud",
-      name: "Fluera Ovunque",
+      name: "Stilera Ovunque",
       price: "€29,99",
       period: "all’anno · solo annuale · 60 GB a €44,99 / anno",
       tagline:
-        "Tutto su telefono, tablet e computer, senza pensare allo spazio. Si attiva con un aggiornamento dell’app.",
+        "Tutto su telefono, tablet e computer, senza pensare allo spazio.",
       features: [
         "20 GB invece dei 500 MB del gratis",
         "Le lezioni registrate, con la voce, su ogni dispositivo",
@@ -52,7 +52,7 @@ const data: PricingData = {
     },
     {
       id: "ia",
-      name: "Fluera Mentore",
+      name: "Stilera Mentore",
       price: "€9,99",
       period: "al mese · €84,99 / anno (risparmi €34,89)",
       tagline:
@@ -62,7 +62,6 @@ const data: PricingData = {
         "Ti fa l’esame orale e ti dice cosa manca",
         "Dà un titolo a ogni concetto che scrivi",
         "Trasforma le formule scritte a mano in formule modificabili",
-        "E puoi fare domande ai tuoi appunti, in chat",
         "Una quota al mese, sempre visibile in percentuale",
         "I primi 14 giorni sono gratis",
       ],
@@ -71,11 +70,11 @@ const data: PricingData = {
     },
     {
       id: "cloud_ia",
-      name: "Fluera Ovunque + Mentore",
+      name: "Stilera Ovunque + Mentore",
       price: "€99,99",
       period: "all’anno · risparmi €14,99 rispetto ai due separati · con 60 GB €119,99 / anno",
       tagline:
-        "Tutto Fluera, su ogni dispositivo, con il tutor. Il piano consigliato.",
+        "Tutto Stilera, su ogni dispositivo, con il tutor. Il piano consigliato.",
       features: [
         "Tutto Ovunque: 20 GB e le lezioni con la voce",
         "Tutto Mentore: domande, esame, titoli e formule",
@@ -98,15 +97,15 @@ const data: PricingData = {
     },
     {
       q: "Compro una volta: vale su tutti i miei dispositivi?",
-      a: "Sì. Ti abboni dall’app Fluera sul telefono o sul tablet, tramite App Store o Google Play, e paghi con i metodi salvati nel tuo account dello store. Il piano vale poi su tutti i dispositivi in cui accedi con lo stesso account, computer compresi.",
+      a: "Sì. Ti abboni dall’app Stilera sul telefono o sul tablet, tramite App Store o Google Play, e paghi con i metodi salvati nel tuo account dello store. Il piano vale poi su tutti i dispositivi in cui accedi con lo stesso account, computer compresi.",
     },
     {
       q: "Ovunque funziona già fra i dispositivi?",
-      a: "Non ancora. La sincronizzazione fra telefono, tablet e computer è in costruzione e si attiva con un aggiornamento dell’app. Fino ad allora i tuoi canvas restano sul dispositivo, dove funzionano anche offline.",
+      a: "Sì. Con Ovunque i tuoi canvas sono gli stessi su telefono, tablet e computer: quello che scrivi su uno lo ritrovi sugli altri. Senza rete funzionano lo stesso, sul dispositivo.",
     },
     {
       q: "C’è una prova gratuita?",
-      a: "Sì: 14 giorni gratis, solo su Mentore. Puoi disdire dallo store quando vuoi, prima della fine della prova. Fluera gratis non scade e non chiede nessun pagamento.",
+      a: "Sì: 14 giorni gratis, solo su Mentore. Puoi disdire dallo store quando vuoi, prima della fine della prova. Stilera gratis non scade e non chiede nessun pagamento.",
     },
     {
       q: "Cosa succede ai miei canvas se disdico?",

@@ -10,16 +10,16 @@ const data: PricingData = {
   tiers: [
     {
       id: "free",
-      name: "Fluera",
+      name: "Stilera",
       price: "€0",
       period: "na zawsze",
       tagline:
         "Cały canvas, powtórki i kursy. Bez subskrypcji i bez daty ważności.",
       features: [
         "Nieskończony canvas i pismo odręczne",
-        "Powtórki, kursy, wszystkie pędzle, eksport i time travel",
+        "Powtórki, kursy, wszystkie pędzle i eksport",
         "Mentor do wypróbowania w pierwszym miesiącu",
-        "500 MB takie samo na wszystkich twoich urządzeniach, bez audio, gdy wystartuje synchronizacja",
+        "500 MB takie samo na wszystkich twoich urządzeniach, bez audio",
         "Działa też offline: twoje canvasy zostają na urządzeniu",
       ],
       cta: { label: "Zacznij za darmo", href: "/beta" },
@@ -27,11 +27,11 @@ const data: PricingData = {
     },
     {
       id: "cloud",
-      name: "Fluera Wszędzie",
+      name: "Stilera Wszędzie",
       price: "€29,99",
       period: "rocznie · tylko rocznie · 60 GB za €44,99 / rok",
       tagline:
-        "Wszystko na telefonie, tablecie i komputerze, bez myślenia o miejscu. Startuje wraz z aktualizacją aplikacji.",
+        "Wszystko na telefonie, tablecie i komputerze, bez myślenia o miejscu.",
       features: [
         "20 GB zamiast 500 MB w wersji darmowej",
         "Nagrane wykłady, z dźwiękiem, na każdym urządzeniu",
@@ -44,7 +44,7 @@ const data: PricingData = {
     },
     {
       id: "ia",
-      name: "Fluera Mentor",
+      name: "Stilera Mentor",
       price: "€9,99",
       period: "miesięcznie · €84,99 / rok (oszczędzasz €34,89)",
       tagline:
@@ -54,7 +54,6 @@ const data: PricingData = {
         "Przeprowadza egzamin ustny i mówi, czego brakuje",
         "Nadaje tytuł każdemu pojęciu, które piszesz",
         "Zamienia odręczne wzory w wzory do edycji",
-        "Możesz też zadawać pytania swoim notatkom na czacie",
         "Miesięczny limit, zawsze widoczny w procentach",
         "Pierwsze 14 dni jest za darmo",
       ],
@@ -63,7 +62,7 @@ const data: PricingData = {
     },
     {
       id: "cloud_ia",
-      name: "Fluera Wszędzie + Mentor",
+      name: "Stilera Wszędzie + Mentor",
       price: "€99,99",
       period: "rocznie · oszczędzasz €14,99 w porównaniu z dwoma osobno · z 60 GB €119,99 / rok",
       tagline:
@@ -94,7 +93,7 @@ const data: PricingData = {
     },
     {
       q: "Czy Wszędzie działa już między urządzeniami?",
-      a: "Jeszcze nie. Synchronizacja między telefonem, tabletem i komputerem jest w budowie i wystartuje wraz z aktualizacją aplikacji. Do tego czasu twoje canvasy zostają na urządzeniu, gdzie działają też offline.",
+      a: "Tak. Z Wszędzie twoje canvasy są takie same na telefonie, tablecie i komputerze: to, co napiszesz na jednym, znajdziesz na pozostałych. Bez sieci nadal działają na urządzeniu.",
     },
     {
       q: "Czy jest darmowy okres próbny?",

@@ -3,8 +3,8 @@ lang: "it"
 slug: "privacy"
 title: "Informativa Privacy"
 versione: "1.10.0"
-aggiornato: "15 novembre 2026"
-sommario: "Informativa sul trattamento dei dati personali degli utenti dell'applicazione Fluera, redatta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (**GDPR**) e del D.Lgs. 196/2003 come novellato dal D.Lgs. 101/2018."
+aggiornato: "10 dicembre 2026"
+sommario: "Informativa sul trattamento dei dati personali degli utenti dell'applicazione Stilera (già Fluera), redatta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (**GDPR**) e del D.Lgs. 196/2003 come novellato dal D.Lgs. 101/2018."
 fonte: "Fluera/assets/legal/privacy_it.md"
 ---
 <!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è Fluera/assets/legal/privacy_it.md, il testo che l'app mostra. -->
@@ -14,7 +14,7 @@ fonte: "Fluera/assets/legal/privacy_it.md"
 
 Il Titolare del trattamento dei dati personali è:
 
-- **Titolare:** Lorenco Shametaj (persona fisica; "Fluera" è il marchio/prodotto — società in corso di costituzione, a cui il ruolo sarà trasferito)
+- **Titolare:** Lorenco Shametaj (persona fisica; "Stilera" è il marchio/prodotto — società in corso di costituzione, a cui il ruolo sarà trasferito)
 - **Indirizzo:** `Via Boccaccio 44, 35128 Padova (PD), Italia`
 - **P.IVA / C.F.:** non ancora attribuita (da inserire alla costituzione)
 - **Email privacy:** lorenco@fluera.dev
@@ -24,7 +24,7 @@ Non è stato nominato un Data Protection Officer (DPO) in quanto non ricorrono i
 
 ## 2. Dati personali trattati
 
-Fluera tratta le seguenti categorie di dati personali, esclusivamente nella misura necessaria alle finalità dichiarate e previo consenso granulare ove richiesto.
+Stilera tratta le seguenti categorie di dati personali, esclusivamente nella misura necessaria alle finalità dichiarate e previo consenso granulare ove richiesto.
 
 ### 2.1 Dati di account
 - Indirizzo email se l'utente crea un account (Supabase Auth)
@@ -35,9 +35,9 @@ Fluera tratta le seguenti categorie di dati personali, esclusivamente nella misu
 - Canvas, tratti, note, annotazioni PDF, immagini inserite
 - Registrazioni audio delle sessioni di studio (solo se Time Travel attivo)
 - I contenuti sono conservati in un database locale dedicato al tuo account. Il database sul dispositivo è **cifrato a riposo con ChaCha20-Poly1305** (art. 32 GDPR) con una chiave a 256 bit generata sul tuo dispositivo e custodita nel portachiavi del sistema operativo — Keychain su iOS/macOS, Keystore su Android, libsecret su Linux, DPAPI su Windows. Noi la chiave non la vediamo mai. Perché un cambio di telefono non ti faccia perdere i canvas, la chiave ha una copia nel **backup cifrato del sistema**, accanto alla copia del database che il sistema fa già: su Android in Block Store di Google Play services, salvata nel tuo account Google solo se quel backup è cifrato end-to-end con il blocco schermo del telefono (Android 9 o successivi con PIN, sequenza o password), altrimenti solo sul telefono; su iOS nel backup cifrato di iCloud o del Finder, insieme al resto del Keychain (non in iCloud Keychain). I contenuti lasciano il tuo dispositivo in tre casi, tutti su tua azione: quando attivi il **Cloud Sync**; quando **pubblichi** una scheda di studio nel catalogo; quando tieni una scheda nel tuo **catalogo privato** per condividerla con un link. Gli ultimi due funzionano anche con il Cloud Sync spento e riguardano solo la porzione di appunti che scegli tu, mai l'intero canvas — vedi §2.11
-- **Foto, PDF, audio e cronologia:** le foto e le immagini inserite, i PDF importati, le registrazioni audio e la cronologia del canvas (Time Travel) non stanno in quel database: sono file a parte nelle cartelle dell'app. Fluera non li cifra con la chiave del database; li protegge il sistema operativo, che tiene la cartella dell'app chiusa alle altre app e, quando è attiva, la cifratura del dispositivo.
+- **Foto, PDF, audio e cronologia:** le foto e le immagini inserite, i PDF importati, le registrazioni audio e la cronologia del canvas (Time Travel) non stanno in quel database: sono file a parte nelle cartelle dell'app. Stilera non li cifra con la chiave del database; li protegge il sistema operativo, che tiene la cartella dell'app chiusa alle altre app e, quando è attiva, la cifratura del dispositivo.
 - **Cosa comporta se cambi dispositivo o reinstalli:** se ripristini un backup del sistema (telefono nuovo, ripristino del telefono o, su Android con il backup Google attivo, reinstallazione dell'app), database e chiave tornano insieme e i canvas si riaprono da soli, così com'erano all'ultimo backup fatto dal sistema. Non tornano se il backup del sistema è spento; su Android senza Google Play services, o nel backup Google senza blocco schermo; se cancelli i dati dell'app, o la disinstalli e la reinstalli senza ripristino (su iOS il database non sopravvive alla disinstallazione); su Android se i dati dell'app superano i 25 MB del backup Google, perché allora il sistema non ne fa il backup. In questi casi il database locale resta illeggibile — a te come a noi — e **la via di recupero è il Cloud Sync**, che è opt-in: se non l'hai attivato, i tuoi canvas esistono solo su quel dispositivo.
-- **Nota beta:** i database creati prima che la cifratura arrivasse nell'app (agosto 2026) non sono cifrati e non possono essere aperti con una chiave. Al primo avvio di una versione con la cifratura un database del genere viene **cancellato** e ne nasce uno cifrato. I canvas già sincronizzati sul cloud tornano; quelli esistiti solo in locale no.
+- **Nota beta:** i database creati prima che la cifratura arrivasse nell'app (agosto 2026) non erano cifrati: al primo avvio di una versione recente vengono **cifrati sul posto**, senza perdere nessun canvas; il file in chiaro si cancella solo dopo aver riletto la copia cifrata.
 
 ### 2.3 Dati di utilizzo (telemetria)
 Solo se l'utente ha prestato consenso alla categoria **Analytics di prodotto**:
@@ -57,19 +57,19 @@ Solo se l'utente ha prestato consenso alla categoria **Funzioni AI**:
 
 ### 2.5 Dati per Cloud Sync
 Solo se l'utente ha prestato consenso alla categoria **Cloud Sync**:
-- Copie dei canvas archiviate su Supabase (regione UE `eu-north-1`), cifrate in transito (TLS) e a riposo a livello infrastrutturale. Il Cloud Sync **non** è cifrato end-to-end: in qualità di titolare del trattamento, Fluera può tecnicamente accedere ai contenuti sincronizzati per erogare, proteggere e supportare il servizio (non li vende né li usa per pubblicità)
+- Copie dei canvas archiviate su Supabase (regione UE `eu-north-1`), cifrate in transito (TLS) e a riposo a livello infrastrutturale. Il Cloud Sync **non** è cifrato end-to-end: in qualità di titolare del trattamento, Stilera può tecnicamente accedere ai contenuti sincronizzati per erogare, proteggere e supportare il servizio (non li vende né li usa per pubblicità)
 - **Le pieghe del browser fanno eccezione.** Se accendi «Stilonda sugli altri dispositivi» in Impostazioni → Stilonda, le pagine piegate in un canvas (indirizzi, frasi, copie delle pagine, il retro, i fili, l'inchiostro al minuto, i segni a mano sulle pagine) passano ai tuoi altri dispositivi **cifrate end-to-end**: chiuse sul dispositivo con AES-256-GCM e una chiave nata sul dispositivo, che il server non riceve mai. La chiave passa a un tuo nuovo dispositivo con un abbinamento che mostra lo stesso codice di 6 cifre sui due, o con il codice di recupero che vedi una sola volta all'accensione; sul server ne resta solo una copia chiusa con quel codice. Il server vede a quale canvas appartiene ogni piega, di che tipo è e quando cambia, mai il contenuto. Con la stessa chiave viaggiano anche la cronologia, i preferiti, le preferenze dei siti e le schede aperte di Stilonda, se non li fermi in «Cosa viaggia» (§2.14). Se perdi tutti i tuoi dispositivi e il codice di recupero, quelle pieghe non si possono recuperare (i canvas sì). «Spegni su tutti i dispositivi» le cancella dal server
 - Metadati di sincronizzazione (hash, timestamp, dimensione)
 
 **Sincronizzazione fra i tuoi dispositivi** *(piano Cloud; con il piano Free fino a 500 MB, senza le lezioni registrate)*. In *Impostazioni → Dati e sincronizzazione* c'è l'interruttore «Sincronizza fra i tuoi dispositivi». È spento finché non lo accendi tu. Vale per tutto il tuo account: acceso su un dispositivo, vale su ogni dispositivo con cui entri. Per accenderlo servono un account (non una sessione ospite) e il piano Cloud. Quando lo accendi, il server registra la data e la versione di questa informativa che avevi davanti.
 
-- **Cosa sale nel cloud, solo con l'interruttore acceso:** i canvas interi (tratti, sezioni, formule, tabelle, grafici, collegamenti, i PDF con i segni fatti nel lettore, le foto); le lezioni registrate (l'audio, a pezzi, con i tratti legati all'audio); lo studio di ogni canvas (le carte del ripasso con la storia delle tue risposte, i concetti, gli esami con il loro inchiostro, il tutor socratico, la chat, il richiamo, la mappa concettuale, i corsi); le cartelle della galleria (nome, colore, cartella madre, fissata), la cartella di ogni canvas, i canvas fissati, le etichette e il Cestino (quali canvas ci sono e da quando); il testo che Fluera ha riconosciuto nella tua scrittura a mano, con le tue correzioni; le tue scelte nelle impostazioni (aspetto, lingua, carta e formato di esportazione, ordine della galleria, ripasso, esami e promemoria, colori, gomma, formule usate di recente, impostazioni del browser, gruppi di strumenti dell'astuccio). Le impostazioni legate al singolo dispositivo (mano, palmo, penna, finestra) restano sul dispositivo.
+- **Cosa sale nel cloud, solo con l'interruttore acceso:** i canvas interi (tratti, sezioni, formule, tabelle, grafici, collegamenti, i PDF con i segni fatti nel lettore, le foto); le lezioni registrate (l'audio, a pezzi, con i tratti legati all'audio); lo studio di ogni canvas (le carte del ripasso con la storia delle tue risposte, i concetti, gli esami con il loro inchiostro, il tutor socratico, la chat, il richiamo, la mappa concettuale, i corsi); le cartelle della galleria (nome, colore, cartella madre, fissata), la cartella di ogni canvas, i canvas fissati, le etichette e il Cestino (quali canvas ci sono e da quando); il testo che Stilera ha riconosciuto nella tua scrittura a mano, con le tue correzioni; le tue scelte nelle impostazioni (aspetto, lingua, carta e formato di esportazione, ordine della galleria, ripasso, esami e promemoria, colori, gomma, formule usate di recente, impostazioni del browser, gruppi di strumenti dell'astuccio). Le impostazioni legate al singolo dispositivo (mano, palmo, penna, finestra) restano sul dispositivo.
 - **Cosa resta sul dispositivo anche con l'interruttore acceso:** la cronologia del canvas (Time Travel) e la pila di annulla e ripeti.
 - **Titoli dei gruppi di appunti, tra i tuoi dispositivi.** Quando dai un nome a un gruppo di appunti, quel nome è testo scritto da te. Con l'interruttore acceso sale nel cloud insieme a un riferimento ai tratti a cui appartiene e all'ora in cui l'hai cambiato, così vince il nome più recente anche se lo modifichi su due dispositivi.
 - **Chi vede questi dati:** tu. Su un canvas che condividi con altre persone, i membri vedono il canvas e i titoli dei gruppi di appunti; il tuo studio (carte, risposte, esami, chat) lo vedi solo tu.
 - **Il nome che scegli per gli altri.** Su un canvas condiviso con altre persone, chi lo condivide con te vede il nome che hai scelto in «Come ti vedono gli altri»: sulla tua penna mentre scrivi e accanto a ciò che hai aggiunto, anche quando non sei collegato. Lo scegli tu e puoi saltarlo (allora compari come «Un’altra persona»); lo cambi in *Impostazioni → Account*. Non è mai preso dalla tua email: il campo parte dal nome che ti danno Google o Apple, se c’è, e decidi tu. Lo conserviamo sul server finché lo tieni (al massimo 24 caratteri) e se ne va con l’account.
-- **Il nome del dispositivo.** Per mostrare «Connesso a Redmi 15 5G» quando lo stesso canvas è aperto su due tuoi dispositivi, e per portare la chiave delle pieghe su un altro dispositivo, l'app usa il nome che il dispositivo ha nelle impostazioni del sistema (su un computer, il suo nome). Se in quel nome c'è il tuo nome («Telefono di Mario»), passa anche quello. Lo vedi solo tu, sui dispositivi del tuo account. Per il canvas il nome passa soltanto sul canale dal vivo fra i tuoi dispositivi quando uno di loro apre il canvas, insieme a un codice casuale nuovo a ogni apertura: il server lo inoltra e non lo conserva. Per la chiave delle pieghe il server lo tiene finché una richiesta di abbinamento è aperta: la richiesta scade dopo 15 minuti, una scaduta può restare fino al prossimo abbinamento, e se ne va con l'account. Un caso dura di più: se una versione meno recente di Fluera, su un tuo dispositivo, ha scritto in un canvas che nel frattempo una versione più nuova aveva salvato, il lavoro di quel dispositivo sale nel cloud come canvas a parte, col nome del canvas seguito da «dal» e dal nome del dispositivo («Fisica — dal Redmi 15 5G, da riunire»), così sai da dove viene. Lì il nome del dispositivo fa parte del titolo e resta quanto quel canvas, come ogni altro titolo (§6). Non mandiamo il numero di serie né altri codici del dispositivo.
-- **Dove e come:** su Supabase, nella regione UE `eu-north-1` (Stoccolma), come il resto del Cloud Sync: cifrati in transito (TLS) e a riposo a livello infrastrutturale, **non** cifrati end-to-end. Fluera, come titolare, può tecnicamente accedervi per erogare, proteggere e supportare il servizio; non li vende e non li usa per pubblicità.
+- **Il nome del dispositivo.** Per mostrare «Connesso a Redmi 15 5G» quando lo stesso canvas è aperto su due tuoi dispositivi, e per portare la chiave delle pieghe su un altro dispositivo, l'app usa il nome che il dispositivo ha nelle impostazioni del sistema (su un computer, il suo nome). Se in quel nome c'è il tuo nome («Telefono di Mario»), passa anche quello. Lo vedi solo tu, sui dispositivi del tuo account. Per il canvas il nome passa soltanto sul canale dal vivo fra i tuoi dispositivi quando uno di loro apre il canvas, insieme a un codice casuale nuovo a ogni apertura: il server lo inoltra e non lo conserva. Per la chiave delle pieghe il server lo tiene finché una richiesta di abbinamento è aperta: la richiesta scade dopo 15 minuti, una scaduta può restare fino al prossimo abbinamento, e se ne va con l'account. Un caso dura di più: se una versione meno recente di Stilera, su un tuo dispositivo, ha scritto in un canvas che nel frattempo una versione più nuova aveva salvato, il lavoro di quel dispositivo sale nel cloud come canvas a parte, col nome del canvas seguito da «dal» e dal nome del dispositivo («Fisica — dal Redmi 15 5G, da riunire»), così sai da dove viene. Lì il nome del dispositivo fa parte del titolo e resta quanto quel canvas, come ogni altro titolo (§6). Non mandiamo il numero di serie né altri codici del dispositivo.
+- **Dove e come:** su Supabase, nella regione UE `eu-north-1` (Stoccolma), come il resto del Cloud Sync: cifrati in transito (TLS) e a riposo a livello infrastrutturale, **non** cifrati end-to-end. Stilera, come titolare, può tecnicamente accedervi per erogare, proteggere e supportare il servizio; non li vende e non li usa per pubblicità.
 - **Spegnere:** puoi spegnere l'interruttore da qualunque dispositivo, e si ferma su tutti. Si spegne anche se togli il consenso **Cloud Sync** in *Impostazioni → Privacy e telemetria*. Se il piano Cloud finisce, la sincronizzazione va in pausa. In tutti e tre i casi **non si cancella niente**: quello che è già nel cloud resta finché non lo cancelli tu, salvo la regola del §6 per un piano Cloud chiuso da più di 6 mesi, e sui dispositivi resta tutto.
 - **Senza l'interruttore** questi dati restano sul dispositivo, come prima: canvas, lezioni, studio, memoria cognitiva (§2.9), testo riconosciuto e impostazioni. Di questi dati esce solo quello che mandi tu: un canvas che condividi con altre persone, le schede del catalogo (§2.11), le richieste alle funzioni AI (§2.4).
 
@@ -88,9 +88,9 @@ Solo se l'utente ha prestato consenso alla categoria **Report dei crash**:
 
 ### 2.8 Componenti software third-party (on-device)
 
-Fluera include alcuni SDK third-party embedded che processano dati **esclusivamente sul tuo dispositivo**, senza inviare nulla ai loro produttori. Per trasparenza:
+Stilera include alcuni SDK third-party embedded che processano dati **esclusivamente sul tuo dispositivo**, senza inviare nulla ai loro produttori. Per trasparenza:
 
-- **Google ML Kit** (riconoscimento on-device di scrittura a mano e testo — Digital Ink & Text Recognition) — il riconoscimento avviene localmente sul dispositivo; inchiostri e immagini non vengono inviati a Google per queste API on-device (i modelli di riconoscimento vengono scaricati da Google). Google non riceve alcun contenuto del canvas da Fluera tramite ML Kit.
+- **Google ML Kit** (riconoscimento on-device di scrittura a mano e testo — Digital Ink & Text Recognition) — il riconoscimento avviene localmente sul dispositivo; inchiostri e immagini non vengono inviati a Google per queste API on-device (i modelli di riconoscimento vengono scaricati da Google). Google non riceve alcun contenuto del canvas da Stilera tramite ML Kit.
 - **sqlite3mc** — il motore del database locale, che realizza la cifratura ChaCha20-Poly1305 descritta al §2.2. La chiave gliela fornisce l'app prendendola dal portachiavi del tuo dispositivo; sqlite3mc di suo non invia nulla da nessuna parte. Tutta l'elaborazione è on-device.
 - **Sentry SDK** (Functional Software Inc.) — solo la libreria embedded; vedi §4 per il responsabile del trattamento e §3 per la base giuridica del trasferimento di crash report (consenso, opt-in).
 
@@ -98,16 +98,16 @@ Questi componenti non sono **responsabili del trattamento** ai sensi dell'art. 2
 
 ### 2.9 Memoria cognitiva (indicizzazione sul dispositivo)
 
-Attiva per impostazione predefinita (opt-out). Fluera costruisce **sul tuo dispositivo** un indice cognitivo dei tuoi appunti che alimenta le funzioni di studio — titoli automatici dei cluster, mappa concettuale ("Ghost Map"), ripetizione dilazionata (FSRS) e i checkpoint dello stato di apprendimento ("Sé"). L'indice si costruisce e si calcola sempre sul dispositivo.
+Attiva per impostazione predefinita (opt-out). Stilera costruisce **sul tuo dispositivo** un indice cognitivo dei tuoi appunti che alimenta le funzioni di studio — titoli automatici dei cluster, mappa concettuale ("Ghost Map"), ripetizione dilazionata (FSRS) e i checkpoint dello stato di apprendimento ("Sé"). L'indice si costruisce e si calcola sempre sul dispositivo.
 
-- **Dove resta:** sul tuo dispositivo. Esce solo se accendi «Sincronizza fra i tuoi dispositivi» (§2.5, piano Cloud): allora le carte del ripasso con la storia delle tue risposte, i concetti, la mappa concettuale e i titoli dei gruppi di appunti passano dal cloud di Fluera per arrivare ai tuoi altri dispositivi. Senza l'interruttore l'indice resta sul dispositivo, come prima. È distinto dalle *Funzioni AI* (§2.4), che restano un consenso separato.
+- **Dove resta:** sul tuo dispositivo. Esce solo se accendi «Sincronizza fra i tuoi dispositivi» (§2.5, piano Cloud): allora le carte del ripasso con la storia delle tue risposte, i concetti, la mappa concettuale e i titoli dei gruppi di appunti passano dal cloud di Stilera per arrivare ai tuoi altri dispositivi. Senza l'interruttore l'indice resta sul dispositivo, come prima. È distinto dalle *Funzioni AI* (§2.4), che restano un consenso separato.
 - **Dati derivati:** identificatori di cluster e concetti, titoli generati sul dispositivo, struttura del grafo concettuale, log degli eventi concettuali, programmazione delle ripetizioni. Sul dispositivo sono conservati con la stessa protezione descritta al §2.2; la copia nel cloud, se accendi la sincronizzazione, come descritto al §2.5.
 - **Controllo (opt-out):** puoi disattivarla in qualsiasi momento da *Impostazioni → Privacy → Memoria cognitiva*. Alla disattivazione l'indicizzazione si interrompe e **i dati cognitivi già creati su questo dispositivo vengono cancellati immediatamente**; i tuoi appunti restano intatti. Se usi «Sincronizza fra i tuoi dispositivi», si cancellano anche le copie nel cloud (le carte del ripasso con le risposte, i concetti, la mappa concettuale e i titoli dei gruppi di appunti), e da nessun tuo dispositivo ne sale più una finché non la riattivi; sugli altri tuoi dispositivi le copie restano finché non la disattivi anche lì. Riattivandola, l'indice viene ricostruito.
 
 ### 2.10 Dataset di riconoscimento della scrittura (opt-in, disattivo per impostazione predefinita)
 
-Fluera sta costruendo un proprio riconoscitore della scrittura a mano,
-addestrato sulla scrittura reale degli utenti Fluera. **Ogni modalità di
+Stilera sta costruendo un proprio riconoscitore della scrittura a mano,
+addestrato sulla scrittura reale degli utenti Stilera. **Ogni modalità di
 raccolta è disattiva per impostazione predefinita**, ognuna è una decisione
 separata, e ognuna è revocabile in qualsiasi momento da *Impostazioni →
 Privacy → Migliorare il riconoscimento*.
@@ -148,7 +148,7 @@ Privacy → Migliorare il riconoscimento*.
 
 ### 2.11 Catalogo: schede pubblicate e schede private
 
-Fluera permette di ricavare da una porzione dei tuoi appunti una **scheda di
+Stilera permette di ricavare da una porzione dei tuoi appunti una **scheda di
 studio** e di condividerla. È sempre una tua azione esplicita: senza, nulla di
 quanto scrivi lascia il dispositivo per questa via. Esistono due destinazioni,
 e la differenza fra le due è tutta qui.
@@ -294,11 +294,11 @@ lo spegni da *Impostazioni → Privacy e telemetria → Segnale del marketplace*
 
 ### 2.12 Estratto di studio per il tuo assistente AI collegato (opt-in, disattivo per impostazione predefinita)
 
-Se attivi «Assistente AI collegato», Fluera pubblica sul nostro server un
+Se attivi «Assistente AI collegato», Stilera pubblica sul nostro server un
 **estratto di studio** compatto, così che un assistente AI collegato DA TE
 possa leggere il tuo stato di studio tramite il Model Context Protocol.
 
-- **Cosa contiene, e nient'altro:** solo i nomi dei corsi, le date e gli esiti d'esame, la prontezza come conteggi, i titoli dei concetti in scadenza con la loro data, lo stadio, la solidita' in giorni secondo il modello e quante volte sono gia' caduti, i titoli dei concetti che non hai mai studiato, il CONCETTO su cui hai una correzione ancora da ricontrollare con la data del ricontrollo, e — dove disponibili — i topic deboli come fasce, quanti argomenti hanno superato il controllo che precede una prova a libro chiuso e quanti no, e per quelli che non l'hanno superato il titolo e il MOTIVO che manca: poche domande impegnative, una sola sessione, sessioni troppo ravvicinate, manca il ritrovamento dopo una pausa, troppi errori recenti, ricordo raffreddato, competenza ancora sotto soglia, oppure una risposta che ti sembrava giusta e non lo era, ancora da rivedere. Quel motivo è un'etichetta tecnica scelta da Fluera fra otto possibili — mai una tua frase.
+- **Cosa contiene, e nient'altro:** solo i nomi dei corsi, le date e gli esiti d'esame, la prontezza come conteggi, i titoli dei concetti in scadenza con la loro data, lo stadio, la solidita' in giorni secondo il modello e quante volte sono gia' caduti, i titoli dei concetti che non hai mai studiato, il CONCETTO su cui hai una correzione ancora da ricontrollare con la data del ricontrollo, e — dove disponibili — i topic deboli come fasce, quanti argomenti hanno superato il controllo che precede una prova a libro chiuso e quanti no, e per quelli che non l'hanno superato il titolo e il MOTIVO che manca: poche domande impegnative, una sola sessione, sessioni troppo ravvicinate, manca il ritrovamento dopo una pausa, troppi errori recenti, ricordo raffreddato, competenza ancora sotto soglia, oppure una risposta che ti sembrava giusta e non lo era, ancora da rivedere. Quel motivo è un'etichetta tecnica scelta da Stilera fra otto possibili — mai una tua frase.
 - **Cosa non contiene mai:** le tue note, la calligrafia, il testo OCR, le immagini e il contenuto del diario errori — la frase che avevi scritto, la correzione e la critica — non sono inclusi: del diario esce solo il concetto a cui appartiene e la data del ricontrollo. L'interruttore «Solo conteggi» (Impostazioni → Funzioni cognitive) rimuove anche i titoli.
 - **Dove è conservato:** su Supabase nella regione UE `eu-north-1`, una riga per corso, sovrascritta sul posto. Rientra nell'export dei tuoi dati (§7).
 - **Per quanto:** solo finché tieni attiva la funzione. La revoca di questo consenso cancella l'estratto conservato; cancellare un corso o una tela cancella la sua riga; eliminare l'account cancella tutto.
@@ -307,19 +307,19 @@ possa leggere il tuo stato di studio tramite il Model Context Protocol.
 
 L'assistente collegato lo scegli e lo autorizzi tu; il suo fornitore tratta
 ciò che legge secondo i propri termini (vedi §4, «Assistenti che colleghi
-tu»). Fluera non invia il tuo estratto ad alcun fornitore AI di propria
+tu»). Stilera non invia il tuo estratto ad alcun fornitore AI di propria
 iniziativa.
 
 ### 2.13 Visitatori del sito e del catalogo web
 
 Questa sezione riguarda chi visita **fluera.dev** o **share.fluera.dev** con un
-browser, anche senza un account Fluera.
+browser, anche senza un account Stilera.
 
 - **Log tecnici dei fornitori di hosting.** fluera.dev è servito da GitHub
   (GitHub Pages), share.fluera.dev da Deno (Deno Deploy). Come ogni server web,
   registrano per ogni richiesta l'indirizzo IP, l'ora, la pagina chiesta e
   l'identificativo del browser, per far funzionare e proteggere il servizio. Li
-  conservano i fornitori secondo le proprie regole (§4); Fluera non li usa per
+  conservano i fornitori secondo le proprie regole (§4); Stilera non li usa per
   identificarti né per profilarti.
 - **Nessun cookie nostro, nessuno strumento di analisi.** Le pagine non
   impostano cookie propri e non caricano strumenti di analisi o di
@@ -373,13 +373,13 @@ pagine che visiti, né le ricerche che fai.
   browser, mai dalle schede private e mai quando scrivi un indirizzo. Sono attivi di fabbrica e si
   spengono nelle impostazioni di Stilonda («Suggerimenti di ricerca»).
 - **«Traduci la pagina»**, solo quando lo scegli tu: l'indirizzo della pagina va a Google
-  Traduttore, che la apre, la traduce nella lingua di Fluera e te la mostra come una sua pagina;
+  Traduttore, che la apre, la traduce nella lingua di Stilera e te la mostra come una sua pagina;
   come qualunque sito, Google riceve anche il tuo indirizzo IP e i cookie che ha impostato. Dalle
   schede private non si può.
 - **Google Lens**, solo quando lo usi tu, riceve l'immagine che scegli (un ritaglio del PDF,
   un'immagine della nota o della pagina) e il tuo indirizzo IP. Lens gira in uno spazio separato:
   lì resta solo il consenso di Google, mai l'accesso al tuo account Google della navigazione.
-- **Quando un sito ti manda alla pagina di accesso di Google** e sei entrato in Fluera con Google,
+- **Quando un sito ti manda alla pagina di accesso di Google** e sei entrato in Stilera con Google,
   Stilonda apre quella pagina con l'indirizzo email del tuo account Google già scritto, così non
   devi digitarlo. Lo riceve solo Google, sulla sua pagina, e solo se in Stilonda non hai già fatto
   l'accesso a un account Google; mai nelle schede private. Su Windows e Linux non succede.
@@ -417,14 +417,14 @@ dedicato al tuo account:
 - si cancellano con «Cancella dati di navigazione»;
 - si cancellano quando esci dall'account o lo elimini;
 - si cancellano per un sito solo con «Dimentica questo sito»;
-- se attivi «Cancella tutto alla chiusura», si cancellano ogni volta che chiudi Stilonda o Fluera,
+- se attivi «Cancella tutto alla chiusura», si cancellano ogni volta che chiudi Stilonda o Stilera,
   insieme alla cronologia e alle schede aperte.
 
 Se elimini l'account, anche il suo database locale viene cancellato dal dispositivo.
 
 **Schede private.** Non salvano cronologia, schede o pieghe, e su Android la tastiera non impara
 ciò che vi scrivi. I loro cookie si cancellano alla chiusura, o al primo avvio successivo se l'app è stata
-chiusa di colpo. Si chiudono da sole dopo 15 minuti con Fluera in secondo piano. Il sistema non conserva immagini della scheda nell'elenco delle app recenti.
+chiusa di colpo. Si chiudono da sole dopo 15 minuti con Stilera in secondo piano. Il sistema non conserva immagini della scheda nell'elenco delle app recenti.
 
 **Se scegli Stilonda come browser predefinito**, i link che apri dalle altre app si aprono in Stilonda come qualunque pagina: entrano nella cronologia come le altre e i nostri server non li vedono. Le pagine di accesso con Google che un'altra app ti apre passano direttamente a un altro browser installato.
 
@@ -492,7 +492,7 @@ I responsabili del trattamento, vincolati da contratto ex art. 28 GDPR, sono:
 
 **Fornitori che trattano come titolari autonomi.** fluera.dev è ospitato su GitHub Pages: GitHub Inc. registra i dati tecnici delle visite (indirizzo IP, ora, pagina richiesta) per la sicurezza del proprio servizio, come titolare autonomo e secondo la propria informativa — https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement. Lo stesso vale per i caratteri tipografici che share.fluera.dev carica da fluera.dev (§2.13).
 
-**Apple e Google, per l'accesso e gli acquisti in-app.** Se usi Sign in with Apple o Sign in with Google, o ti abboni tramite App Store o Google Play, Apple e Google non sono responsabili del trattamento dei dati di Fluera: agiscono come titolari autonomi per i dati delle loro piattaforme, e quel rapporto è regolato dai termini e dalle informative delle loro piattaforme — https://www.apple.com/legal/privacy/ e https://policies.google.com/privacy. Da loro riceviamo solo quanto descritto ai §2.1 e §2.7.
+**Apple e Google, per l'accesso e gli acquisti in-app.** Se usi Sign in with Apple o Sign in with Google, o ti abboni tramite App Store o Google Play, Apple e Google non sono responsabili del trattamento dei dati di Stilera: agiscono come titolari autonomi per i dati delle loro piattaforme, e quel rapporto è regolato dai termini e dalle informative delle loro piattaforme — https://www.apple.com/legal/privacy/ e https://policies.google.com/privacy. Da loro riceviamo solo quanto descritto ai §2.1 e §2.7.
 
 **Allarmi interni.** Per gli avvisi di servizio — i costi e le segnalazioni sulla sicurezza dei minori — usiamo Discord. I messaggi non contengono dati personali: né identificativi di account, né contenuti, né chi ha segnalato o chi è stato segnalato; solo il tipo di avviso, la fascia di abbonamento, gli importi e il numero interno dell'avviso o della segnalazione.
 
@@ -509,7 +509,7 @@ autonomi, secondo le loro informative (§2.14). Sono:
 - Google per Lens, quando lo usi;
 - Google Traduttore, quando traduci una pagina;
 - Google, quando un sito ti manda alla sua pagina di accesso: l'indirizzo email del tuo account
-  Google con cui sei entrato in Fluera;
+  Google con cui sei entrato in Stilera;
 - il servizio di protezione dai siti pericolosi del sistema: Google Safe Browsing su Android,
   Apple su iPhone, iPad e Mac (su Windows e Linux nessuno).
 
@@ -544,7 +544,7 @@ Supabase consente di scegliere la regione del database: utilizziamo la regione `
 - **Dataset di riconoscimento della scrittura (§2.10):** fino a 5 anni dopo la cancellazione dell'account, o finché non lo revochi da *Impostazioni → Privacy → Migliorare il riconoscimento* — quello che viene prima, sempre in forma pseudonimizzata. La revoca raggiunge solo i contributi fatti da un dispositivo i cui dati dell'app sono ancora presenti; dopo una disinstallazione ciò che li limita è la finestra di 5 anni (vedi §2.10, art. 11 GDPR)
 - **Cronologia di Stilonda (sul dispositivo e, con la sincronizzazione, cifrata nel cloud, §2.14):** per il periodo che scegli senza nuove visite — 1 giorno, 1 settimana, 1 mese o 3 mesi (di fabbrica); una pagina tolta lascia nel cloud un segno cifrato per 30 giorni; cookie e dati dei siti finché non li cancelli, esci dall'account o lo elimini
 - **Indice di memoria cognitiva (sul dispositivo):** conservato localmente finché la funzione resta attiva; cancellato immediatamente alla disattivazione (opt-out) o su richiesta di cancellazione dei dati. La sua copia nel cloud, se hai acceso la sincronizzazione fra i tuoi dispositivi, si cancella anch'essa alla disattivazione (§2.9)
-- **Sessioni anonime:** quando usi Fluera senza account permanente, i dati sono associati a un identificatore device temporaneo. Se non converti la sessione in un account permanente entro **24 ore di inattività** dall'apertura di una nuova sessione su un altro device, l'account anonimo e tutti i dati associati vengono cancellati automaticamente tramite un job pianificato sui nostri server.
+- **Sessioni anonime:** quando usi Stilera senza account permanente, i dati sono associati a un identificatore device temporaneo. Se non converti la sessione in un account permanente entro **24 ore di inattività** dall'apertura di una nuova sessione su un altro device, l'account anonimo e tutti i dati associati vengono cancellati automaticamente tramite un job pianificato sui nostri server.
 
 ## 7. Diritti dell'utente
 
@@ -578,11 +578,11 @@ Qualora l'utente ritenga che il trattamento violi il GDPR, ha diritto di proporr
 
 ### 9.1 Notifica di violazione dei dati
 
-In caso di violazione dei dati personali, Fluera notificherà l'autorità di controllo competente (il *Garante per la protezione dei dati personali*, o l'autorità locale dell'utente) senza ingiustificato ritardo e, ove possibile, entro **72 ore** dal momento in cui ne è venuta a conoscenza, ai sensi dell'art. 33 GDPR. Qualora la violazione possa comportare un rischio elevato per i diritti e le libertà dell'utente, informeremo anche gli utenti interessati senza ingiustificato ritardo e con linguaggio chiaro, ai sensi dell'art. 34 GDPR. Manteniamo un registro interno delle violazioni come richiesto dall'art. 33(5).
+In caso di violazione dei dati personali, Stilera notificherà l'autorità di controllo competente (il *Garante per la protezione dei dati personali*, o l'autorità locale dell'utente) senza ingiustificato ritardo e, ove possibile, entro **72 ore** dal momento in cui ne è venuta a conoscenza, ai sensi dell'art. 33 GDPR. Qualora la violazione possa comportare un rischio elevato per i diritti e le libertà dell'utente, informeremo anche gli utenti interessati senza ingiustificato ritardo e con linguaggio chiaro, ai sensi dell'art. 34 GDPR. Manteniamo un registro interno delle violazioni come richiesto dall'art. 33(5).
 
 ## 10. Utenti minorenni
 
-**Fluera non è destinata a utenti di età inferiore ai 16 anni. Utilizzando il Servizio dichiari di avere almeno 16 anni.**
+**Stilera non è destinata a utenti di età inferiore ai 16 anni. Utilizzando il Servizio dichiari di avere almeno 16 anni.**
 
 Per età 16-18 il trattamento è consentito ai sensi dell'art. 2-quinquies D.Lgs. 196/2003, eventualmente subordinato al consenso di chi esercita la responsabilità genitoriale ove richiesto dalla legge nazionale applicabile. Per età inferiori a 16 anni la creazione di account non è consentita.
 
@@ -603,11 +603,11 @@ Residenti della **California** beneficiano dei diritti del *California Consumer 
 - **Right to Know**: ottenere conferma del trattamento e copia dei dati raccolti negli ultimi 12 mesi.
 - **Right to Delete**: richiedere la cancellazione dei dati personali.
 - **Right to Correct**: chiedere la correzione di dati inaccurati.
-- **Right to Limit Use of Sensitive Personal Information**: Fluera **non raccoglie SPI** (no geolocalizzazione precisa, no biometrici, no dati sanitari) — diritto non applicabile in pratica.
+- **Right to Limit Use of Sensitive Personal Information**: Stilera **non raccoglie SPI** (no geolocalizzazione precisa, no biometrici, no dati sanitari) — diritto non applicabile in pratica.
 - **Right to Non-Discrimination**: l'esercizio dei diritti non comporta degradazione del servizio.
 - **Right to Opt-Out of Sale/Share**: vedi sotto.
 
-**Do Not Sell or Share Notice**: Fluera **non vende, condivide o cede** i tuoi dati personali per advertising cross-context behavioral o qualsiasi altro scopo commerciale. Onoriamo i segnali *Global Privacy Control* (GPC) ove tecnicamente rilevanti.
+**Do Not Sell or Share Notice**: Stilera **non vende, condivide o cede** i tuoi dati personali per advertising cross-context behavioral o qualsiasi altro scopo commerciale. Onoriamo i segnali *Global Privacy Control* (GPC) ove tecnicamente rilevanti.
 
 **Categorie di informazioni raccolte** (Cal. Civ. Code §1798.130): identificatori (user_id pseudonimo; il codice casuale del dispositivo che il segnale del marketplace usava prima, §2.11), informazioni commerciali (subscription tier), attività internet (telemetria di prodotto se consentita), informazioni inferite (preferenze d'uso). Nessun dato sensibile ai sensi CCPA.
 
@@ -641,11 +641,11 @@ Residenti in Giappone sono protetti dall'*Act on the Protection of Personal Info
 
 Residenti in Corea del Sud sono protetti dal *Personal Information Protection Act* (PIPA).
 
-**Personal Information Processing Notice**: Fluera tratta i tuoi dati personali per le finalità descritte nella sezione 3, conservandoli per i periodi indicati nella sezione 6. Ricevono dati tre responsabili con sede negli Stati Uniti (§5): Sentry, solo dopo il tuo consenso esplicito ai `Report dei crash` nella consent screen; RevenueCat, dall'avvio dell'app su iOS, macOS e Android, senza un consenso separato, perché gestisce l'abbonamento (§2.7; esecuzione del contratto, §3): riceve l'identificativo pseudonimo del tuo account, o un identificativo anonimo se non hai fatto l'accesso, i dati dell'abbonamento e i dati tecnici della connessione (come l'indirizzo IP), mai i contenuti; Deno, quando usi share.fluera.dev (§2.13). Le funzioni AI sono elaborate da Vertex AI nell'UE e non vengono trasferite negli USA.
+**Personal Information Processing Notice**: Stilera tratta i tuoi dati personali per le finalità descritte nella sezione 3, conservandoli per i periodi indicati nella sezione 6. Ricevono dati tre responsabili con sede negli Stati Uniti (§5): Sentry, solo dopo il tuo consenso esplicito ai `Report dei crash` nella consent screen; RevenueCat, dall'avvio dell'app su iOS, macOS e Android, senza un consenso separato, perché gestisce l'abbonamento (§2.7; esecuzione del contratto, §3): riceve l'identificativo pseudonimo del tuo account, o un identificativo anonimo se non hai fatto l'accesso, i dati dell'abbonamento e i dati tecnici della connessione (come l'indirizzo IP), mai i contenuti; Deno, quando usi share.fluera.dev (§2.13). Le funzioni AI sono elaborate da Vertex AI nell'UE e non vengono trasferite negli USA.
 
 **Diritti**: accesso, correzione, cancellazione, sospensione del trattamento. Per esercitarli: `lorenco@fluera.dev`. In caso di reclamo, l'autorità competente è la **Personal Information Protection Commission (PIPC)** — <https://www.pipc.go.kr>.
 
-**Chief Privacy Officer (CPO)**: Lorenco Shametaj (founder, Fluera). Contatto operativo: `lorenco@fluera.dev`. Designato ai sensi dell'Art. 31 PIPA che richiede la nomina di un CPO per ogni controller di dati personali, indipendentemente dal volume di utenti trattati. In caso di reclami non risolti tramite il canale CPO, gli utenti coreani possono contattare direttamente la Personal Information Protection Commission (PIPC) al link sopra.
+**Chief Privacy Officer (CPO)**: Lorenco Shametaj (founder, Stilera). Contatto operativo: `lorenco@fluera.dev`. Designato ai sensi dell'Art. 31 PIPA che richiede la nomina di un CPO per ogni controller di dati personali, indipendentemente dal volume di utenti trattati. In caso di reclami non risolti tramite il canale CPO, gli utenti coreani possono contattare direttamente la Personal Information Protection Commission (PIPC) al link sopra.
 
 ### 12.5 India (DPDP Act 2023)
 
@@ -657,7 +657,7 @@ Residenti in India sono protetti dal *Digital Personal Data Protection Act 2023*
 - Grievance redressal entro 30 giorni (Sec. 14)
 - Nomina di un Consent Manager (Sec. 6)
 
-**Minori**: il DPDP Act richiede **consenso genitoriale per utenti sotto i 18 anni**, soglia più stretta del GDPR (14 in Italia). Fluera applica l'età minima dichiarata in ToS §4.3 (≥16) e, per residenti indiani, richiede che gli utenti tra 16-18 anni acquisiscano il consenso del genitore prima dell'uso. Le segnalazioni di non conformità sono gestite via `support@fluera.dev` con cancellazione entro 30 giorni come da policy globale.
+**Minori**: il DPDP Act richiede **consenso genitoriale per utenti sotto i 18 anni**, soglia più stretta del GDPR (14 in Italia). Stilera applica l'età minima dichiarata in ToS §4.3 (≥16) e, per residenti indiani, richiede che gli utenti tra 16-18 anni acquisiscano il consenso del genitore prima dell'uso. Le segnalazioni di non conformità sono gestite via `support@fluera.dev` con cancellazione entro 30 giorni come da policy globale.
 
 Contatto Data Protection Officer / Grievance Officer: `lorenco@fluera.dev`.
 
@@ -680,9 +680,9 @@ Residenti canadesi sono protetti dal *Personal Information Protection and Electr
 - Portabilità (Quebec Law 25, Art. 27)
 - Cancellazione / "right to be forgotten" (Quebec Law 25, Art. 28.1)
 
-**Cross-border transfer**: Quebec Law 25 Art. 17 richiede valutazione di privacy impact prima del trasferimento di dati personali fuori dal Quebec. I dati Fluera transitano verso server EEA (Supabase Stockholm; inferenza AI su Vertex AI nell'UE) e responsabili con sede negli Stati Uniti (Sentry, RevenueCat, Deno) — copertura fornita dalle SCC di cui ai DPA dei responsabili e, per Sentry, dal consenso esplicito ai `Report dei crash` nella consent screen.
+**Cross-border transfer**: Quebec Law 25 Art. 17 richiede valutazione di privacy impact prima del trasferimento di dati personali fuori dal Quebec. I dati Stilera transitano verso server EEA (Supabase Stockholm; inferenza AI su Vertex AI nell'UE) e responsabili con sede negli Stati Uniti (Sentry, RevenueCat, Deno) — copertura fornita dalle SCC di cui ai DPA dei responsabili e, per Sentry, dal consenso esplicito ai `Report dei crash` nella consent screen.
 
-**Privacy Officer designato**: Lorenco Shametaj (founder, Fluera). Contatto operativo: `lorenco@fluera.dev`. Designato ai sensi dell'Art. 8 Quebec Law 25.
+**Privacy Officer designato**: Lorenco Shametaj (founder, Stilera). Contatto operativo: `lorenco@fluera.dev`. Designato ai sensi dell'Art. 8 Quebec Law 25.
 
 **Autorità di controllo**:
 - Federale: Office of the Privacy Commissioner of Canada (OPC) — <https://www.priv.gc.ca>
@@ -696,11 +696,11 @@ Residenti australiani sono protetti dal *Privacy Act 1988* (incluse le riforme 2
 - Notifica al momento della raccolta (APP 5) — fornita tramite il consent screen + Privacy Policy
 - Accesso ai dati conservati (APP 12) e correzione (APP 13)
 - Opt-out da uso/disclosure per scopi diversi dal primario (APP 6)
-- Disclosure cross-border accountability (APP 8): Fluera resta responsabile per il trattamento da parte dei responsabili con sede negli Stati Uniti (Sentry, RevenueCat, Deno — §5), anche quando il trasferimento non dipende da un consenso nella consent screen (RevenueCat: §2.7; Deno: §2.13)
+- Disclosure cross-border accountability (APP 8): Stilera resta responsabile per il trattamento da parte dei responsabili con sede negli Stati Uniti (Sentry, RevenueCat, Deno — §5), anche quando il trasferimento non dipende da un consenso nella consent screen (RevenueCat: §2.7; Deno: §2.13)
 
-**Sensitive Personal Information**: Fluera non raccoglie informazioni sensibili ai sensi APP (no health, no biometric, no political/religious).
+**Sensitive Personal Information**: Stilera non raccoglie informazioni sensibili ai sensi APP (no health, no biometric, no political/religious).
 
-**Notifiable Data Breach scheme** (Part IIIC): in caso di "eligible data breach" che possa causare "serious harm", Fluera notifica l'Office of the Australian Information Commissioner (OAIC) e gli utenti interessati "as soon as practicable", in linea con la stessa policy di breach notification GDPR a 72 ore.
+**Notifiable Data Breach scheme** (Part IIIC): in caso di "eligible data breach" che possa causare "serious harm", Stilera notifica l'Office of the Australian Information Commissioner (OAIC) e gli utenti interessati "as soon as practicable", in linea con la stessa policy di breach notification GDPR a 72 ore.
 
 **Autorità di controllo**: Office of the Australian Information Commissioner (OAIC) — <https://www.oaic.gov.au>. Reclami formali: <https://www.oaic.gov.au/privacy/privacy-complaints>.
 

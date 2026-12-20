@@ -1,7 +1,7 @@
 ---
 lang: "it"
 slug: "creator-terms"
-title: "Fluera Marketplace — Condizioni di Servizio per i Creator"
+title: "Stilera Marketplace — Condizioni di Servizio per i Creator"
 versione: "mkt-2026-10"
 fonte: "Fluera/assets/legal/creator_terms_it.md"
 ---
@@ -28,21 +28,21 @@ e coincide con `kMarketplaceTosVersion` in
 `fluera_engine/lib/src/marketplace/study_seed_publish.dart`. Modificare le
 condizioni comporta modificare quella costante e riottenere l'accettazione.*
 *La versione precedente, `mkt-2026-08`, valeva dal 14 agosto 2026; questa porta
-a 16 anni l'età minima per usare Fluera.*
+a 16 anni l'età minima per usare Stilera (già Fluera).*
 *⚠️ Fino al 2026-08-14 questo documento dichiarava `marketplace-terms-v1-2026-07`
 e il codice registrava tutt'altro: la stringa qui dev'essere la stessa del
 codice, o «a cosa ha acconsentito questa persona» non ha risposta.)*
 
 **Data di efficacia:** 15 ottobre 2026
-**Editore / titolare del trattamento:** Lorenco Shametaj (persona fisica; «Fluera» è il marchio/prodotto —
+**Editore / titolare del trattamento:** Lorenco Shametaj (persona fisica; «Stilera» è il marchio/prodotto —
 società in corso di costituzione, a cui il ruolo sarà trasferito),
 Via Boccaccio 44, 35128 Padova (PD), Italia. P. IVA: non ancora attribuita.
 **Contatti:** lorenco@fluera.dev (legale, segnalazioni di contenuti, privacy/cancellazione).
 
 Le presenti Condizioni per i Creator disciplinano la **pubblicazione** di
-materiale di studio generato dagli utenti sul Fluera Marketplace. Esse
+materiale di studio generato dagli utenti sul Stilera Marketplace. Esse
 integrano — e, per l'attività di marketplace, prevalgono su — le Condizioni di
-Servizio generali di Fluera nonché la **Content Policy** e
+Servizio generali di Stilera nonché la **Content Policy** e
 l'**Addendum privacy e procedura di rimozione**, che
 sono qui incorporate mediante rinvio.
 
@@ -50,16 +50,16 @@ sono qui incorporate mediante rinvio.
 
 ## 1. Ambito e accettazione
 
-1.1 Il **Fluera Marketplace** ("Marketplace") è un servizio, gestito da Fluera
-Srl ("Fluera", "noi", "ci"), che consente agli utenti di pubblicare modelli di
+1.1 Il **Stilera Marketplace** ("Marketplace") è un servizio, gestito da Stilera
+Srl ("Stilera", "noi", "ci"), che consente agli utenti di pubblicare modelli di
 studio — schede, appunti e diagrammi scritti o disegnati a mano creati
-nell'app Fluera — affinché altri utenti possano scoprirli, visualizzarne
+nell'app Stilera — affinché altri utenti possano scoprirli, visualizzarne
 l'anteprima e importarli. Un singolo elemento pubblicato è un **"Seed"**. Un
 utente che pubblica uno o più Seed è un **"Creator"** ("tu").
 
 1.2 Le presenti Condizioni per i Creator si applicano a ogni atto di
 pubblicazione di un Seed e a ciascun Seed finché rimane pubblicato. Esse si
-applicano in aggiunta alle Condizioni di Servizio generali di Fluera e
+applicano in aggiunta alle Condizioni di Servizio generali di Stilera e
 all'Informativa sulla privacy; in caso di conflitto relativo alla pubblicazione
 sul marketplace, prevalgono le presenti Condizioni per i Creator.
 
@@ -78,7 +78,7 @@ nuovo.
 
 ---
 
-## 2. Licenza che concedi a Fluera
+## 2. Licenza che concedi a Stilera
 
 2.1 **Mantieni la titolarità.** Conservi tutti i diritti di proprietà
 intellettuale che detieni sul contenuto di ciascun Seed che pubblichi. La
@@ -86,7 +86,7 @@ presente Sezione concede una licenza, non un trasferimento della titolarità.
 
 2.2 **Concessione della licenza.** Per ciascun Seed che pubblichi, e per tutto il
 tempo in cui rimane pubblicato (oltre a un breve periodo tecnico successivo per
-cache, backup e copie già distribuite a chi le ha importate), concedi a Fluera
+cache, backup e copie già distribuite a chi le ha importate), concedi a Stilera
 Srl una **licenza mondiale, non esclusiva, esente da royalty, sub-licenziabile e
 trasferibile** per:
 
@@ -99,11 +99,11 @@ trasferibile** per:
       anteprime ad altri utenti e a non utenti tramite pagine di condivisione
       pubbliche; e
   (d) utilizzare il Seed, il suo titolo, la descrizione e le anteprime per
-      gestire, promuovere e commercializzare il Marketplace e l'app Fluera
+      gestire, promuovere e commercializzare il Marketplace e l'app Stilera
       attraverso vari canali, inclusi gli app store, il web e i social media.
 
 2.3 **Limitazione di finalità.** La licenza esiste esclusivamente per gestire e
-promuovere il Marketplace. Non autorizza Fluera a vendere il tuo Seed come
+promuovere il Marketplace. Non autorizza Stilera a vendere il tuo Seed come
 prodotto autonomo al di fuori del Marketplace, né (in assenza di un tuo separato
 opt-in e del consenso applicabile) a utilizzare il tuo Seed per addestrare
 modelli di apprendimento automatico. La classificazione automatica di sicurezza
@@ -112,14 +112,14 @@ costituisce un'attività di trattamento distinta e necessaria, svolta per
 mantenere il Marketplace lecito e sicuro.
 
 2.4 **Sub-licenza a chi importa.** Quando un altro utente importa il tuo Seed,
-riceve, tramite Fluera, una licenza personale e non esclusiva per utilizzare,
+riceve, tramite Stilera, una licenza personale e non esclusiva per utilizzare,
 adattare e studiare la copia importata per il proprio apprendimento. Salvo che tu
 associ al Seed una licenza più permissiva, chi importa non può ridistribuire il
 tuo Seed come proprio al di fuori dell'app.
 
 2.5 **Diritti morali e attribuzione.** I Seed sono attribuiti a un **codice
 autore pseudonimo**, mai all'email del tuo account o al tuo ID utente. Non farai
-valere i diritti morali in modo tale da impedire a Fluera gli utilizzi di
+valere i diritti morali in modo tale da impedire a Stilera gli utilizzi di
 riformattazione e visualizzazione sopra descritti, nei limiti consentiti dalla
 legge.
 
@@ -164,7 +164,7 @@ pretesa e potremo, a nostra scelta, partecipare alla sua difesa o assumerla.
 3.3 La presente manleva sopravvive alla cessazione del tuo account e delle
 presenti Condizioni per i Creator.
 
-3.4 **Se sei un consumatore.** Se usi Fluera al di fuori di un'attività
+3.4 **Se sei un consumatore.** Se usi Stilera al di fuori di un'attività
 imprenditoriale o professionale — come fa la quasi totalità di chi studia — le
 Sezioni 3.2 e 3.3 si applicano **solo** a pretese di terzi derivanti da una tua
 condotta dolosa o gravemente colposa, e comunque **nei limiti** inderogabili del
@@ -215,7 +215,7 @@ discrezione, rimuovere, limitare, nascondere, sottoporre a filtro per età,
 rimuovere dagli elenchi o sospendere qualsiasi Seed, e possiamo sospendere o
 revocare l'accesso alla pubblicazione, ove riteniamo in buona fede che il Seed o
 la tua condotta violino le presenti Condizioni per i Creator o la Content Policy,
-espongano Fluera o gli utenti a rischi legali, o ove la rimozione sia richiesta
+espongano Stilera o gli utenti a rischi legali, o ove la rimozione sia richiesta
 dalla legge, da un tribunale o da un'autorità competente.
 
 5.3 **Maturità del contenuto.** Ove un Seed costituisca materiale educativo
@@ -239,7 +239,7 @@ motivazione della rimozione o della limitazione, come descritto alla Sezione 7.
 
 ## 6. Diritto d'autore — Notifica e contro-notifica DMCA
 
-6.1 Fluera rispetta i diritti di proprietà intellettuale e dà seguito a valide
+6.1 Stilera rispetta i diritti di proprietà intellettuale e dà seguito a valide
 notifiche di violazione del diritto d'autore. Se ritieni che un Seed violi il tuo
 diritto d'autore, puoi inviare una notifica al nostro agente designato come
 descritto nella **procedura di notifica DMCA e DSA**.
@@ -265,7 +265,7 @@ sono violatori recidivi nelle circostanze appropriate.
 ## 7. Digital Services Act UE — notifica e azione, motivazioni e mezzi di ricorso
 
 7.1 **Notifica e azione (Art. 16 DSA).** Qualsiasi individuo o entità — utente
-Fluera o meno — può notificarci un Seed che ritiene contenuto illegale, utilizzando
+Stilera o meno — può notificarci un Seed che ritiene contenuto illegale, utilizzando
 la funzione di segnalazione sulla pagina di condivisione pubblica (`/s/{hash}`) o
 scrivendo a **lorenco@fluera.dev**. Diamo seguito alle notifiche valide in modo
 tempestivo, diligente, non arbitrario e obiettivo. Le modalità di ricezione e il
@@ -324,7 +324,7 @@ conservate (Sezioni 2.6 e 5.4).
 pubblicazione, rimuovere i tuoi Seed e/o cessare le presenti Condizioni per i
 Creator nei tuoi confronti, ove tu violi in modo sostanziale o ripetuto le presenti
 Condizioni per i Creator o la Content Policy, ove richiesto dalla legge o da
-un'autorità, o ove necessario per proteggere gli utenti o Fluera. Le violazioni
+un'autorità, o ove necessario per proteggere gli utenti o Stilera. Le violazioni
 gravi (in particolare le violazioni relative alla sicurezza dei minori) comportano
 ban immediati e permanenti e possono essere segnalate alle autorità.
 
@@ -344,7 +344,7 @@ pubblicazione.
 10.2 Ci riserviamo il diritto di introdurre in futuro funzionalità a pagamento,
 monetizzazione o compensi per i Creator. Ogni simile funzionalità sarà disciplinata
 da condizioni separate e chiaramente presentate, che dovrai accettare prima di
-parteciparvi. Nulla nelle presenti Condizioni per i Creator obbliga Fluera a
+parteciparvi. Nulla nelle presenti Condizioni per i Creator obbliga Stilera a
 remunerarti per un Seed pubblicato secondo l'attuale modello gratuito.
 
 ---
@@ -353,10 +353,10 @@ remunerarti per un Seed pubblicato secondo l'attuale modello gratuito.
 
 11.1 **Esclusioni.** Il Marketplace e tutti i Seed sono forniti **"così come
 sono"** ("as is") e "secondo disponibilità" ("as available"). I Seed sono ausili
-di studio generati dagli utenti; Fluera non crea, approva, verifica né garantisce
+di studio generati dagli utenti; Stilera non crea, approva, verifica né garantisce
 l'accuratezza, la completezza, la qualità, la liceità o l'idoneità a qualsiasi
 scopo di alcun Seed, e utilizzi i Seed importati a tuo rischio. Nella massima misura
-consentita dalla legge, Fluera esclude tutte le garanzie implicite.
+consentita dalla legge, Stilera esclude tutte le garanzie implicite.
 
 11.2 **Limitazione di responsabilità.** Nella massima misura consentita dalla legge
 applicabile, Lorenco Shametaj non è responsabile per danni indiretti, incidentali,
@@ -387,7 +387,7 @@ accettazione di tale aggiornamento.
 11.5 **Clausola salvatoria e integralità dell'accordo.** Qualora una disposizione
 sia ritenuta inefficace, la parte restante rimane in vigore. Unitamente alle
 Condizioni di Servizio generali, alla Content Policy e all'Addendum privacy, le
-presenti Condizioni per i Creator costituiscono l'intero accordo tra te e Fluera in
+presenti Condizioni per i Creator costituiscono l'intero accordo tra te e Stilera in
 merito alla pubblicazione sul marketplace.
 
 ---

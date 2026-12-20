@@ -10,16 +10,16 @@ const data: PricingData = {
   tiers: [
     {
       id: "free",
-      name: "Fluera",
+      name: "Stilera",
       price: "€0",
       period: "para siempre",
       tagline:
         "El canvas completo, el repaso y las asignaturas. Sin suscripción y sin caducidad.",
       features: [
         "Canvas infinito y escritura a mano",
-        "Repaso, cursos, todos los pinceles, exportación y time travel",
+        "Repaso, cursos, todos los pinceles y exportación",
         "Mentor para probar el primer mes",
-        "500 MB iguales en todos tus dispositivos, sin audio, cuando se active la sincronización",
+        "500 MB iguales en todos tus dispositivos, sin audio",
         "Funciona también sin conexión: tus canvas se quedan en el dispositivo",
       ],
       cta: { label: "Empezar gratis", href: "/beta" },
@@ -27,11 +27,11 @@ const data: PricingData = {
     },
     {
       id: "cloud",
-      name: "Fluera En todas partes",
+      name: "Stilera En todas partes",
       price: "€29,99",
       period: "al año · solo anual · 60 GB a €44,99 / año",
       tagline:
-        "Todo en el móvil, la tableta y el ordenador, sin pensar en el espacio. Se activa con una actualización de la app.",
+        "Todo en el móvil, la tableta y el ordenador, sin pensar en el espacio.",
       features: [
         "20 GB en lugar de los 500 MB del plan gratis",
         "Las clases grabadas, con el audio, en cada dispositivo",
@@ -44,7 +44,7 @@ const data: PricingData = {
     },
     {
       id: "ia",
-      name: "Fluera Mentor",
+      name: "Stilera Mentor",
       price: "€9,99",
       period: "al mes · €84,99 / año (ahorras €34,89)",
       tagline:
@@ -54,7 +54,6 @@ const data: PricingData = {
         "Te hace un examen oral y te dice qué falta",
         "Pone un título a cada concepto que escribes",
         "Convierte las fórmulas escritas a mano en fórmulas editables",
-        "Y puedes hacer preguntas a tus apuntes, en un chat",
         "Una cuota al mes, siempre visible en porcentaje",
         "Los primeros 14 días son gratis",
       ],
@@ -63,7 +62,7 @@ const data: PricingData = {
     },
     {
       id: "cloud_ia",
-      name: "Fluera En todas partes + Mentor",
+      name: "Stilera En todas partes + Mentor",
       price: "€99,99",
       period: "al año · ahorras €14,99 frente a los dos por separado · con 60 GB €119,99 / año",
       tagline:
@@ -94,7 +93,7 @@ const data: PricingData = {
     },
     {
       q: "¿En todas partes ya funciona entre dispositivos?",
-      a: "Todavía no. La sincronización entre móvil, tableta y ordenador está en construcción y se activa con una actualización de la app. Hasta entonces tus canvas se quedan en el dispositivo, donde funcionan también sin conexión.",
+      a: "Sí. Con En todas partes tus canvas son los mismos en el móvil, la tableta y el ordenador: lo que escribes en uno lo encuentras en los demás. Sin conexión siguen funcionando en el dispositivo.",
     },
     {
       q: "¿Hay una prueba gratuita?",

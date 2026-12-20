@@ -1,9 +1,9 @@
 export const SITE = {
-  name: "Fluera",
+  name: "Stilera",
   domain: "fluera.dev",
   url: "https://fluera.dev",
   description:
-    "A learning canvas, not a note app — handwrite on an infinite canvas and Fluera maps your whole degree, then studies you back. Built on 50 years of memory science. iOS, iPadOS, Android, macOS, Windows, Linux, Web.",
+    "A learning canvas, not a note app — handwrite on an infinite canvas and Stilera maps your whole degree, then studies you back. Built on 50 years of memory science. iOS, iPadOS, Android, macOS, Windows, Linux, Web.",
   tagline: "The notebook that studies you back.",
   company: {
     legalName: "Lorenco Shametaj",
@@ -14,9 +14,28 @@ export const SITE = {
     supportEmail: "support@fluera.dev",
   },
   community: {
-    // Permanent invite to the official Fluera Discord server (opened for v1).
+    // Permanent invite to the official Stilera Discord server (opened for v1).
     discord: "https://discord.gg/FGKRbCU37",
   },
+};
+
+// ── Store listings ────────────────────────────────────────────────────
+export type StoreId = "googlePlay" | "appStore" | "microsoftStore" | "flathub";
+
+/**
+ * The app's store pages — the ONE place to write them.
+ *
+ * `null` means the listing is not public yet. While a link is `null` the home
+ * page says "soon on <store>" and points at /download instead: a button that
+ * says "Get it on Google Play" before the app is there would be a false
+ * public claim. On launch day, write the four URLs here and every store
+ * button on the home switches to "Get it on / Download on".
+ */
+export const STORE_LINKS: Record<StoreId, string | null> = {
+  googlePlay: null,
+  appStore: null,
+  microsoftStore: null,
+  flathub: null,
 };
 
 export const PRIMARY_NAV = [
