@@ -1,0 +1,43 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PremiumHome from "@/components/PremiumHome.astro";
+import { SITE } from "@/lib/site";
+import home from "@/data/home/nl";
+import pricing from "@/data/pricing/nl";
+import copy from "@/data/homeCopy/nl";
+
+const description = "Een canvas om te leren, geen notitie-app. Fluera verandert je handgeschreven aantekeningen in een levende kaart van je opleiding en overhoort je voordat je geheugen het laat afweten.";
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: SITE.name,
+  applicationCategory: ["EducationalApplication", "ProductivityApplication"],
+  operatingSystem: "iOS, iPadOS, Android, macOS, Windows, Linux, Web",
+  description,
+  url: `${SITE.url}/nl/`,
+  audience: [
+    { "@type": "EducationalAudience", educationalRole: "student" },
+    { "@type": "Audience", audienceType: "knowledge worker" },
+    { "@type": "EducationalAudience", educationalRole: "teacher" },
+  ],
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+},
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Fluera",
+    url: "https://fluera.dev/",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Fluera",
+    url: "https://fluera.dev/",
+    logo: "https://fluera.dev/press/logo-full.png",
+  },
+];
+---
+
+<BaseLayout title="Fluera — het digitale notitieboek dat jou overhoort" description={description} jsonLd={jsonLd} locale="nl">
+  <PremiumHome locale="nl" home={home} pricing={pricing} copy={copy} />
+</BaseLayout>

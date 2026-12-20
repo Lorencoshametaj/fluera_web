@@ -1,11 +1,12 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import TwoActHome from "@/components/TwoActHome.astro";
+import PremiumHome from "@/components/PremiumHome.astro";
 import { SITE } from "@/lib/site";
+import home from "@/data/home/it";
 import pricing from "@/data/pricing/it";
-import copy from "@/data/twoActHome/it";
+import copy from "@/data/homeCopy/it";
 
-const description = copy.meta.description;
+const description = "Un canvas per imparare, non un'app di note. Fluera trasforma i tuoi appunti a mano in una mappa viva della laurea e ti ri-studia prima che la memoria ceda.";
 const jsonLd = [{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -24,23 +25,19 @@ const jsonLd = [{
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Stilera",
-    url: `${SITE.url}/`,
+    name: "Fluera",
+    url: "https://fluera.dev/",
   },
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Stilera",
-    url: `${SITE.url}/`,
-    logo: `${SITE.url}/press/logo-full.png`,
+    name: "Fluera",
+    url: "https://fluera.dev/",
+    logo: "https://fluera.dev/press/logo-full.png",
   },
 ];
 ---
 
-<BaseLayout title={copy.meta.title} description={description} jsonLd={jsonLd} locale="it" bodyClass="th-body" alternates={{ en: "/", it: "/it/" }}>
-  {/* The same landmark the page always had: the home brings its own header
-      and footer, inside it. */}
-  <main id="main-content" tabindex="-1">
-    <TwoActHome locale="it" pricing={pricing} copy={copy} />
-  </main>
+<BaseLayout title="Fluera — il quaderno digitale che studia te" description={description} jsonLd={jsonLd} locale="it">
+  <PremiumHome locale="it" home={home} pricing={pricing} copy={copy} />
 </BaseLayout>

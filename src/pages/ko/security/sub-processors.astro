@@ -1,0 +1,113 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import { SITE } from "@/lib/site";
+
+const processors = [
+  {
+    name: "Supabase Inc.",
+    purpose: "데이터베이스, 인증, 클라우드 스토리지, 실시간 협업, AI 프록시용 Edge Function.",
+    dataTypes: "계정 이메일, 해시된 사용자 ID, 캔버스 콘텐츠 (전송 중 TLS로 암호화, EU 인프라에 저장 시 암호화 — 단, 종단 간(E2E) 암호화는 아니므로 데이터 컨트롤러인 Fluera가 접근할 수 있으나 절대 판매하거나 광고에 사용하지 않음), 동기화 메타데이터.",
+    region: "스톡홀름, EU (eu-north-1) — 프로덕션. 더블린, EU (eu-west-1) — 스테이징.",
+    privacy: "https://supabase.com/privacy",
+  },
+  {
+    name: "Google Cloud (Google Ireland Ltd.)",
+    purpose: "Socratic Mode, Ghost Map, LaTeX OCR 및 Exam Session 생성을 위한 Vertex AI (Gemini 모델).",
+    dataTypes: "AI 기능에 동의하고 이를 사용하는 경우에만 전송되는 선택된 캔버스 콘텐츠 — 텍스트 부분 및 개별 손글씨 클러스터 영역을 렌더링한 PNG 이미지. 전체 노트북은 절대 아님. 이와 별도로, 불법 콘텐츠 자동 검사를 위해 AI 기능 동의 없이: 카탈로그에 업로드하거나 비공개로 공유한 카드의 썸네일, 이미지, 제목, 설명, 그리고 크리에이터의 프로필 사진.",
+    region: "유럽 연합 내에서만 처리 — Vertex AI의 EU 엔드포인트: europe-west4 (네덜란드) 및 europe-west1 (벨기에) 리전, 또는 Google이 EU 회원국으로 한정하는 EU 멀티 리전 엔드포인트. AI 추론을 위해 캔버스 콘텐츠를 EU 외부로 전송하지 않음.",
+    privacy: "https://cloud.google.com/terms/data-processing-addendum",
+  },
+  {
+    name: "RevenueCat Inc.",
+    purpose: "App Store 및 Google Play(iOS, macOS, Android)에서 이루어진 구매의 구독 관리 및 영수증 검증.",
+    dataTypes: "계정의 가명 ID(Fluera 계정의 사용자 ID, 또는 로그인 전에는 RevenueCat 익명 ID), 구독 상태, 영수증 메타데이터. 구독 관리를 위해 iOS, macOS, Android에서 앱 실행 시점부터 전송됨. 결제 카드 데이터 없음.",
+    region: "미국; SCC.",
+    privacy: "https://www.revenuecat.com/privacy",
+  },
+  {
+    name: "Functional Software Inc. (Sentry)",
+    purpose: "충돌 보고 및 오류 모니터링.",
+    dataTypes: "스택 트레이스, OS 버전, 기기 모델, 앱 버전. sendDefaultPii는 명시적으로 비활성화되어 있으며 IP 주소는 저장하지 않음 — 사용자 콘텐츠 없음.",
+    region: "유럽 연합 (프랑크푸르트) — 프로덕션 DSN은 Sentry의 EU 데이터 지역으로 수집됨. 처리자 법인은 미국에 설립됨; SCC.",
+    privacy: "https://sentry.io/privacy/",
+  },
+  {
+    name: "Deno Land Inc.",
+    purpose: "share.fluera.dev 호스팅: 웹 카탈로그, 카드 페이지, 신고 양식, AI 어시스턴트 커넥터.",
+    dataTypes: "방문자의 IP 주소와 요청 데이터(기술 로그). 양식으로 보낸 신고는 이곳을 거쳐 Supabase로 전달됩니다. 쿠키 없음.",
+    region: "글로벌 엣지. 미국에 본사를 둔 회사. Deno Deploy 약관에 포함된 DPA, SCC.",
+    privacy: "https://docs.deno.com/deploy/privacy_policy/",
+  },
+];
+
+const lastUpdated = "2026-10-15";
+// fluera.dev e' su GitHub Pages: GitHub non e' un sub-processor (titolare
+// autonomo dei log delle visite, nessun DPA con un account gratuito).
+const notaGithub = "fluera.dev 자체는 GitHub Pages에서 호스팅됩니다. GitHub Inc.는 하위 처리자가 아닙니다. 자사 서비스를 보호하기 위해 방문 기술 데이터(IP 주소, 시간, 페이지)를 기록하며, 독립적인 개인정보처리자로서 자체 개인정보 처리방침에 따라 처리합니다. share.fluera.dev가 fluera.dev에서 불러오는 글꼴도 마찬가지입니다.";
+// Apple e Google non sono sub-processor (informativa 1.8.6 §4,
+// docs/processor_agreements.md): titolari autonomi per accesso e acquisti.
+const notaAppleGoogle = "Apple과 Google도 하위 처리자가 아닙니다. Sign in with Apple, Sign in with Google, App Store 및 Google Play 구매에서는 자사 플랫폼 데이터의 독립적인 개인정보처리자로서 자체 약관과 개인정보 처리방침에 따라 처리합니다.";
+---
+
+<BaseLayout
+  title="하위 처리자"
+  description="Fluera가 제품을 제공하기 위해 의지하는 제3자. 각 하위 처리자의 목적, 공유 데이터, 지역 및 개인정보 정책 링크."
+  locale="ko"
+>
+  <PageHero
+    kicker="하위 처리자"
+    title="우리가 의지하는 모든 제3자."
+    description="GDPR 28조에 따라, 우리를 대신해 개인 데이터를 처리하는 모든 하위 처리자가 여기에 나열됩니다 — 공유하는 것, 이유, 살고 있는 곳. 모든 변경 전에 고객에게 알립니다."
+    breadcrumb={{ label: "보안", href: "/ko/security" }}
+  >
+    <p slot="copy" class="mt-6 text-sm text-ink-500 font-mono">최종 업데이트: {lastUpdated}</p>
+  </PageHero>
+
+  <section class="py-12 md:py-16">
+    <div class="container-site">
+      <ul class="space-y-4 list-none p-0 max-w-5xl">
+        {processors.map((p) => (
+          <li class="card p-6 md:p-7">
+            <div class="grid md:grid-cols-4 gap-6">
+              <div class="md:col-span-1">
+                <h2 class="font-serif text-xl text-paper-50 mb-2">{p.name}</h2>
+                <a href={p.privacy} class="text-xs text-accent-glow underline underline-offset-4 font-mono" rel="noopener">
+                  개인정보 정책 ↗
+                </a>
+              </div>
+              <dl class="md:col-span-3 grid gap-3 text-sm">
+                <div>
+                  <dt class="eyebrow text-ink-500 mb-1">목적</dt>
+                  <dd class="text-paper-200">{p.purpose}</dd>
+                </div>
+                <div>
+                  <dt class="eyebrow text-ink-500 mb-1">공유 데이터</dt>
+                  <dd class="text-paper-200">{p.dataTypes}</dd>
+                </div>
+                <div>
+                  <dt class="eyebrow text-ink-500 mb-1">지역</dt>
+                  <dd class="text-paper-200">{p.region}</dd>
+                </div>
+              </dl>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="prose-ink text-sm mt-8 max-w-5xl">{notaGithub} <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub 개인정보 처리방침 ↗</a></p>
+      <p class="prose-ink text-sm mt-4 max-w-5xl">{notaAppleGoogle} <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple 개인정보 처리방침 ↗</a> · <a href="https://policies.google.com/privacy" rel="noopener">Google 개인정보 처리방침 ↗</a></p>
+    </div>
+  </section>
+
+  <section class="py-16 border-t border-white/[0.04] bg-ink-900/40">
+    <div class="container-narrow">
+      <h2 class="font-serif text-xl text-paper-50 mb-4">변경 및 알림</h2>
+      <p class="prose-ink text-sm mb-4">
+        하위 처리자가 추가, 변경 또는 제거될 때마다 이 목록을 업데이트합니다. 기관 및 엔터프라이즈 고객은 GDPR 28(2)조에 따라 변경 최소 30일 전에 이메일 알림을 받습니다.
+      </p>
+      <p class="prose-ink text-sm">
+        하위 처리자 변경 알림을 구독하려면 계정 주소에서 <a href={`mailto:${SITE.company.privacyEmail}`}>{SITE.company.privacyEmail}</a>로 작성하세요.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

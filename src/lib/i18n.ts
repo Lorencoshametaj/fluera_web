@@ -5,10 +5,14 @@
  * This file is the registry: it declares which locales exist, detects the
  * current locale from the URL, and exposes `t()` / `pickLocale()`.
  *
- * Since 14/12/2026 the site speaks Italian and English only: the new
- * two-act home exists in those two languages, and the old multi-page site
- * that carried the other fourteen is gone (its addresses redirect to the
- * English home — see astro.config.mjs and src/data/retired-paths.json).
+ * To add a new locale:
+ *   1. Create `src/locales/{code}.json` (start by copying `en.json`).
+ *   2. Add the code to `Locale` union and `LOCALES` array below.
+ *   3. Add a routing rule in `astro.config.mjs` if needed.
+ *
+ * The 16 target locales for Fluera are documented in
+ * `memory/project_i18n_target_languages.md`. Tier 1: EN, ES, PT-BR, FR, DE,
+ * IT, JA, KO, HI, AR. Tier 2: NL, PL, SV, DA, NO, FI.
  *
  * Scope: nav labels, footer labels, CTAs, repeated section eyebrows,
  * common button text, form labels, status pills, error messages.
@@ -31,8 +35,8 @@
 //
 // Tier 1 priority (high-volume markets):  EN, ES, PT-BR, FR, DE, IT, JA, KO, HI, AR
 // Tier 2 priority (Nordics + NL + PL):    NL, PL, SV, DA, NO, FI
-export type Locale = "en" | "it";
-export const LOCALES: readonly Locale[] = ["en", "it"] as const;
+export type Locale = "en" | "it" | "es" | "pt-br" | "fr" | "de" | "ja" | "ko" | "hi" | "pl" | "ar" | "nl" | "sv" | "da" | "no" | "fi";
+export const LOCALES: readonly Locale[] = ["en", "it", "es", "pt-br", "fr", "de", "ja", "ko", "hi", "pl", "ar", "nl", "sv", "da", "no", "fi"] as const;
 export const DEFAULT_LOCALE: Locale = "en";
 
 /**

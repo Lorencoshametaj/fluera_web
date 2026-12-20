@@ -1,4 +1,4 @@
-# Stilera — canale per le segnalazioni di sicurezza (RFC 9116)
+# Fluera — canale per le segnalazioni di sicurezza (RFC 9116)
 #
 # Perché esiste: fino al 2026-08-07 non c'era alcun canale dichiarato, e chi
 # avesse trovato una vulnerabilità sarebbe finito nella coda del supporto
@@ -14,11 +14,11 @@
 Contact: mailto:support@fluera.dev
 Expires: 2027-02-07T00:00:00.000Z
 Preferred-Languages: it, en
-Canonical: https://stilera.app/.well-known/security.txt
+Canonical: https://fluera.dev/.well-known/security.txt
 
 # Cosa aspettarsi, detto invece che sottinteso:
 #
-#   • Stilera è sviluppata da una persona sola. Non c'è un turno di reperibilità
+#   • Fluera è sviluppata da una persona sola. Non c'è un turno di reperibilità
 #     e non c'è un programma di ricompense.
 #   • Prima risposta: entro 5 giorni lavorativi.
 #   • `support@fluera.dev` è verificato come funzionante (2026-08-06). Un

@@ -1,0 +1,59 @@
+---
+lang: "nl"
+title: "Kwasten"
+description: "Twaalf brush engines, elk gekalibreerd voor een ander type streek. Een korte gids om de juiste te kiezen — en waarom het er minder toe doet dan je denkt."
+section: canvas
+sectionLabel: "Het canvas"
+order: 1
+updatedAt: 2026-04-20
+---
+
+Fluera komt met twaalf brush engines. Elk is een complete rendering-pipeline — druk, tilt, snelheid, fragment shaders per kwast — geen textuurwissel. Het lijkt veel; in de praktijk zal het grootste deel van je leren in een of twee ervan plaatsvinden.
+
+## Het korte antwoord
+
+- Maak je aantekeningen: **vulpen** of **balpen**. Beide snel, leesbaar, vergevingsgezind.
+- Annoteer je een pdf of accentueer je een concept: **markeerstift**.
+- Teken je een diagram met schone geometrische lijnen: **technische pen**.
+- Maak je een snelle visuele metafoor of illustratie: **potlood** (lichte streken) of **houtskool** (dramatische streken).
+
+Al het andere is voor specifieke situaties. Denk er niet te veel over na.
+
+## De twaalf
+
+| Kwast              | Goed voor                                          | Notities                                       |
+|--------------------|----------------------------------------------------|------------------------------------------------|
+| Vulpen             | Handschrift in lange vorm                          | Reageert op tilt, natuurlijke inktstroming     |
+| Balpen             | Snelle aantekeningen, gelijkmatige lijn            | Drukgevoelige breedte                          |
+| Potlood            | Zachte, vergevingsgezinde streken                  | Korrelige textuur, drukafhankelijke gradatie   |
+| Technische pen     | CAD-achtige diagrammen, precieze geometrie         | Bewust nul drukgevoeligheid                    |
+| Marker             | Titels met afgeschuinde punt, accenten             | Vlakke streken, levendige kleur                |
+| Markeerstift       | Overlay-accenten (20–30% dekking)                  | Mixt in overlay-modus                          |
+| Houtskool          | Expressief, ruige textuur                          | Smeereffect, vloeit aan de randen              |
+| Olieverf           | Schilderachtige streken, kleur in lagen            | Wet-edge blending, verdonkering aan de randen  |
+| Aquarel            | Zachte lagen, diffusie                             | Pigmentsimulatie                               |
+| Wassing            | Wet-on-paper-gevoel                                | Kleurbloei aan de randen                       |
+| Spray              | Deeltjeseffecten, schaduwen                        | Distortie aan de randen                        |
+| Neon               | Lichtgevende annotaties                            | Externe gloed, fluorescerende verzadiging      |
+
+## Waarom de engine ertoe doet (kort)
+
+De engine van Fluera behoudt druk-, tilt- en snelheidssignalen met inkt met lage latentie op ondersteunde hardware.
+
+We hebben de engine vanaf nul gebouwd omdat geen enkele off-the-shelf optie aan de standaard voldeed.
+
+## Een kwast aanpassen
+
+Houd een kwast in de toolbar ingedrukt. Een klein paneel opent met:
+
+- **Grootte** (0,5pt – 12pt)
+- **Dekking** (10% – 100%)
+- **Stabilisatie** (geen / zacht / stevig) — strijkt jitter glad zonder de persoonlijkheid te doden
+- **Drukcurve** — past de respons aan op lichte versus stevige druk
+
+Wijzigingen horen bij het huidige canvas en veranderen de app niet globaal. Zo behoudt het canvas van je hele opleiding zijn eigen penseelinstellingen.
+
+## Verder
+
+- [Gebaren en zoom](/nl/docs/gestures-zoom)
+- [Export en back-up](/nl/docs/cloud-sync)

@@ -1,0 +1,60 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+---
+
+<BaseLayout
+  title="Casestudies voor het onderwijs"
+  description="We hebben nog geen pilot gedraaid. Deze pagina blijft leeg tot er één voldoet aan drie vooraf opgeschreven voorwaarden."
+  locale="nl"
+>
+
+  <PageHero
+    kicker="Casestudies"
+    title="Nog geen casestudies.<br />Dat is het eerlijke antwoord."
+    description="We hebben nog geen pilot gedraaid. In plaats van deze pagina te vullen met iets dat op bewijs lijkt en het niet is, staan hier de drie voorwaarden waaraan een pilot moet voldoen voordat hier iets verschijnt — vooraf opgeschreven, zodat u ons eraan kunt houden."
+    breadcrumb={{ label: "Onderwijs", href: "/nl/education" }}
+  />
+
+  <section class="py-20 md:py-24 border-b border-white/[0.04]">
+    <div class="container-site max-w-4xl">
+      <div class="grid md:grid-cols-3 gap-4">
+        <article class="card p-7">
+          <h2 class="font-serif text-xl text-paper-100 mb-2">Een volledig semester</h2>
+          <p class="text-sm text-paper-300">
+            Geen demo, geen proef van twee weken. Een klas gebruikt Fluera een heel semester, tentamens inbegrepen, voordat wij er een woord over schrijven.
+          </p>
+        </article>
+        <article class="card p-7">
+          <h2 class="font-serif text-xl text-paper-100 mb-2">De docent tekent ervoor</h2>
+          <p class="text-sm text-paper-300">
+            De docent leest wat wij schreven en keurt het goed voordat het online gaat. Is hij het oneens met onze lezing van zijn semester, dan publiceren we niet.
+          </p>
+        </article>
+        <article class="card p-7">
+          <h2 class="font-serif text-xl text-paper-100 mb-2">Cijfers, geanonimiseerd en gecontroleerd</h2>
+          <p class="text-sm text-paper-300">
+            Geaggregeerd, geanonimiseerd en op juistheid gecontroleerd. Geen door ons uitgekozen anekdotes, geen citaten zonder de hele context.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-12 p-6 rounded-2xl border border-accent-ink/30 bg-accent-ink/[0.05] max-w-3xl">
+        <h2 class="font-serif text-xl text-paper-50 mb-2">Wilt u de eerste zijn?</h2>
+        <p class="text-sm text-paper-200 mb-4 leading-relaxed">
+          We doen één pilot per semester — één klas, één semester, kosteloos. In ruil vragen we gestructureerde feedback en de mogelijkheid om aan het eind een geanonimiseerde casestudy te publiceren, onder de drie voorwaarden hierboven.
+        </p>
+        <a href="/contact/sales" class="btn-primary">Praat over een pilot →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 border-t border-white/[0.04] bg-ink-900/40">
+    <div class="container-narrow text-center">
+      <p class="text-sm text-ink-500 max-w-xl mx-auto">
+        Waarom is deze pagina leeg? Omdat een casestudy met echte cijfers tijd kost om eerlijk te verzamelen — en «casestudies» van marketingkwaliteit op basis van door de leverancier gekozen anekdotes zijn precies het genre content dat we niet willen maken. Een lege pagina is de versie van deze pagina die we kunnen verdedigen.
+      </p>
+    </div>
+  </section>
+
+</BaseLayout>

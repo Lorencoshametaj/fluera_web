@@ -3,50 +3,50 @@ lang: "en"
 slug: "terms"
 title: "Terms of Service"
 versione: "1.6"
-aggiornato: "December 17, 2026"
-sommario: "These Terms of Service (the \"**Terms**\") govern access to and use of the Stilera application and related services. Using the service implies full acceptance of these Terms."
+aggiornato: "October 25, 2026"
+sommario: "These Terms of Service (the \"**Terms**\") govern access to and use of the Fluera application and related services. Using the service implies full acceptance of these Terms."
 fonte: "Fluera/assets/legal/terms_en.md"
 ---
-<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
+<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è Fluera/assets/legal/terms_en.md, il testo che l'app mostra. -->
 
 
 ## 1. Service provider
 
-Stilera is provided by:
+Fluera is provided by:
 
-- **Provider:** Lorenco Shametaj (natural person; "Stilera" is the product/brand — a company is being incorporated)
+- **Provider:** Lorenco Shametaj (natural person; "Fluera" is the product/brand — a company is being incorporated)
 - **Address:** `Via Boccaccio 44, 35128 Padova (PD), Italia`
 - **VAT / Tax ID:** not yet assigned (to be added upon incorporation)
 - **Contact email:** support@fluera.dev
 
 ## 2. Acceptance of Terms
 
-Using the Stilera app and the site stilera.app implies full and unconditional acceptance of these Terms. If you do not accept them, please do not use the service.
+Using the Fluera app and the site fluera.dev implies full and unconditional acceptance of these Terms. If you do not accept them, please do not use the service.
 
 These Terms, together with the Privacy Policy, constitute the complete agreement between you and the Provider.
 
 ## 3. Service description
 
-Stilera is a multi-platform app for note-taking on an infinite canvas with AI features (Socratic Mode, Ghost Map, LaTeX OCR, Exam Session) based on cognitive science of learning (spaced repetition, retrieval practice, productive failure).
+Fluera is a multi-platform app for note-taking on an infinite canvas with AI features (Socratic Mode, Ghost Map, LaTeX OCR, Exam Session) based on cognitive science of learning (spaced repetition, retrieval practice, productive failure).
 
 Available for Android, iOS, macOS, Windows, Linux, and Web. Some features require Internet; others (drawing, local canvas) work offline.
 
 ## 4. User account
 
 ### 4.1 Creation
-You can use Stilera without an account ("anonymous session") with data stored only on the device. For Cloud Sync and paid plans you need an account or authentication via Google / Apple.
+You can use Fluera without an account ("anonymous session") with data stored only on the device. For Cloud Sync and paid plans you need an account or authentication via Google / Apple.
 
 ### 4.2 Credential security
 You are responsible for keeping your credentials confidential and for all activity via your account. You must promptly report any unauthorized use.
 
 ### 4.3 Minimum age
-**By using Stilera you represent that you are at least 16 years old.** If you are under 16, you may not create an account or use the Service. For users between 16 and 18, use may require consent from a parent or guardian where required by applicable law (e.g. Italian Legislative Decree 196/2003 Art. 2-quinquies; minimum digital consent ages in other EU jurisdictions).
+**By using Fluera you represent that you are at least 16 years old.** If you are under 16, you may not create an account or use the Service. For users between 16 and 18, use may require consent from a parent or guardian where required by applicable law (e.g. Italian Legislative Decree 196/2003 Art. 2-quinquies; minimum digital consent ages in other EU jurisdictions).
 
 If we become aware of an account created by a user under 16, we will suspend and delete the account within 30 days. To report non-compliant use, contact `support@fluera.dev`.
 
 ## 5. License
 
-The Provider grants a personal, non-exclusive, non-transferable, revocable, and limited license to use Stilera for personal or internal professional use.
+The Provider grants a personal, non-exclusive, non-transferable, revocable, and limited license to use Fluera for personal or internal professional use.
 
 The license **does not include**:
 - Reselling, sublicensing, or distributing the application
@@ -54,11 +54,11 @@ The license **does not include**:
 - Removing or altering copyright notices or trademarks
 - Using the app for unlawful activities
 
-This does not limit the channels chosen by the Provider: Stilera is distributed through app stores and through Flathub (flathub.org), which the Provider authorizes to host and redistribute the application packages unmodified.
+This does not limit the channels chosen by the Provider: Fluera is distributed through app stores and through Flathub (flathub.org), which the Provider authorizes to host and redistribute the application packages unmodified.
 
 ## 6. User content
 
-You retain all intellectual property rights to content created with Stilera. This section grants a licence, not a transfer of ownership.
+You retain all intellectual property rights to content created with Fluera. This section grants a licence, not a transfer of ownership.
 
 The licence applies **only to content you choose to upload**, and for as long as it stays uploaded (plus a short technical period afterwards for caches, backups and copies already delivered to recipients). That happens in three cases:
 
@@ -118,9 +118,7 @@ AI features use Google Gemini models, served via Google Vertex AI with processin
 ## 8. Subscriptions and payments
 
 ### 8.1 Plans
-Stilera has a Free plan and three subscriptions: **Stilera Anywhere** (more space for canvases synced across your devices; annual only), **Stilera Mentor** (the AI features in §7; monthly or annual) and **Stilera Anywhere + Mentor** (both together; annual). The Free plan does not include AI features. With Mentor, outside the trial, you can add quota with **Spark** packs: one-time purchases that do not renew and stay until you use them, even after you cancel Mentor. Details (price, features, limits) are shown in-app on the plans screen. Prices may vary by region per app store rules. You subscribe in the app on a phone or tablet; with the same account the plan also works on your computer. On the Free plan, and on Stilera Anywhere without Mentor, you can make 4 new lecture notes every calendar month; with Mentor, trial included, they are unlimited. Recording and transcribing a lecture are not counted, and making lecture notes again for a lecture already counted does not count again (see Privacy Policy §2.7).
-
-**Mentor trial.** Stilera Mentor can be tried free for 14 days, only if the store (App Store or Google Play) offers the trial to your account. At the end of the trial the subscription renews as paid, at the price shown before you confirm, unless you cancel in the store before the trial ends (see 8.2 and 8.3).
+Fluera has a Free plan and paid plans (Essential, Plus, Pro). Details (price, features, limits) are shown in-app on the upgrade screen. Prices may vary by region per app store rules.
 
 ### 8.2 Billing and renewal
 Subscriptions are managed via Apple App Store, Google Play Store, or RevenueCat. Payment is charged upon purchase confirmation; renewal is automatic unless cancelled at least 24 hours before the period ends.

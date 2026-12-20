@@ -1,15 +1,6 @@
 ---
-// The plan comparison page (queue 248, 16/12/2026). Until then /it/pricing/ was a
-// retired path that sent visitors to the home's pricing section.
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import ComparePlans from "@/components/ComparePlans.astro";
+import PricingPage from "@/components/PricingPage.astro";
 import pricing from "@/data/pricing/it";
-import home from "@/data/twoActHome/it";
-import copy from "@/data/comparePlans/it";
 ---
 
-<BaseLayout title={copy.meta.title} description={copy.meta.description} locale="it" bodyClass="th-body" alternates={{ en: "/pricing/", it: "/it/pricing/" }}>
-  <main id="main-content" tabindex="-1">
-    <ComparePlans locale="it" copy={copy} home={home} pricing={pricing} />
-  </main>
-</BaseLayout>
+<PricingPage locale="it" pricing={pricing} />

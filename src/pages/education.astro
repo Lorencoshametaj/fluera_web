@@ -1,0 +1,196 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+
+const useCases = [
+  {
+    title: "Lecture capture",
+    body: "Students take handwritten notes on infinite canvas during lectures, with optional audio sync via Time Travel. Your handwriting doesn't just sit there after the lecture — Fluera reads it and studies you back on it all semester.",
+  },
+  {
+    title: "Exam preparation at scale",
+    body: "Fog of War turns the student's own notes into a retrieval-practice engine — FSRS spaced reviews, Socratic questions and Exam Sessions generated from what they actually wrote.",
+  },
+  {
+    title: "STEM lab notebooks",
+    body: "LaTeX rendering, pressure-sensitive diagrams, audio-synced experiment logs. Fluera reads the handwriting — including the math, via LaTeX OCR — and organizes it into a living map students can be re-tested on, not just a paper notebook on screen.",
+  },
+];
+
+const deployment = [
+  { label: "MDM-friendly",   body: "Standard App Store / Play enterprise distribution. Windows and macOS as signed installers. No sideloading required." },
+  { label: "Data residency", body: "EU-hosted by default. Data processing agreement available on request." },
+  { label: "Accessibility",  body: "Working toward WCAG 2.1 AA across all platforms. Screen reader support and high-contrast modes are on the roadmap; adjustable brush fidelity for motor differences is available today." },
+  { label: "On-prem",        body: "Coming on the Enterprise roadmap. Currently: cloud-only with strong encryption and regional controls." },
+];
+---
+
+<BaseLayout
+  title="Fluera for Universities"
+  description="Bring evidence-based study tools to your faculty. Multi-seat licensing, faculty training on the 12-step learning cycle. Pilot programs available."
+>
+
+  <PageHero
+    kicker={"For universities & high schools"}
+    title={"Cognitive infrastructure<br />for the modern university."}
+    titleSize="2xl"
+    description={"Evidence-based study tools for your students. Faculty training on the cognitive science of learning. Pilots start with one class, one semester, no charge."}
+  >
+    <div slot="copy" class="mt-9 flex flex-wrap gap-4">
+      <a href="/contact" class="btn-primary">Book a faculty conversation →</a>
+      <a href="/science" class="btn-secondary">Read the underlying science</a>
+    </div>
+  </PageHero>
+
+  <!-- USE CASES -->
+  <section class="py-20 md:py-28 border-b border-white/[0.04]">
+    <div class="container-site">
+      <div class="max-w-3xl mb-14">
+        <p class="eyebrow mb-6 text-accent-glow">Why faculty are choosing Fluera</p>
+        <h2 class="font-serif text-display-xl text-paper-50">Three concrete patterns.</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        {useCases.map((u, i) => (
+          <article class="card p-7">
+            <div class="eyebrow text-accent-glow mb-4">{String(i + 1).padStart(2, "0")}</div>
+            <h3 class="font-serif text-xl text-paper-50 mb-3">{u.title}</h3>
+            <p class="text-sm text-paper-300 leading-relaxed">{u.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LICENSE MODEL -->
+  <section class="py-20 md:py-28 border-b border-white/[0.04] bg-ink-900/40">
+    <div class="container-site">
+      <div class="max-w-3xl mb-10">
+        <p class="eyebrow mb-6 text-accent-glow">License model</p>
+        <h2 class="font-serif text-display-xl text-paper-50 mb-4">Three tiers. One call away.</h2>
+        <p class="prose-ink text-lg max-w-prose">
+          We don't publish per-seat pricing for Education: the right shape depends on the perimeter you're licensing — a course, a department, or a campus. One call and we leave with a concrete proposal.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4 max-w-5xl">
+        <article class="card p-7">
+          <h3 class="font-serif text-xl text-paper-50 mb-3">Class</h3>
+          <p class="text-sm text-paper-300 mb-4 leading-relaxed">
+            One course, one semester, up to 200 students. Pro-level access for every student and one training session.
+          </p>
+          <p class="text-xs font-mono uppercase tracking-widest text-ink-500">Typical adoption: pilot</p>
+        </article>
+        <article class="card p-7 border-accent-ink/40 bg-accent-ink/[0.05]">
+          <h3 class="font-serif text-xl text-paper-50 mb-3">Faculty</h3>
+          <p class="text-sm text-paper-300 mb-4 leading-relaxed">
+            Whole department. Multi-year contract. Custom support SLA. Faculty training for every course that opts in.
+          </p>
+          <p class="text-xs font-mono uppercase tracking-widest text-accent-glow">Typical adoption: year 2</p>
+        </article>
+        <article class="card p-7">
+          <h3 class="font-serif text-xl text-paper-50 mb-3">Campus</h3>
+          <p class="text-sm text-paper-300 mb-4 leading-relaxed">
+            University-wide. Dedicated deployment support, named engineering contact, joint research opportunities around the 12-step cycle.
+          </p>
+          <p class="text-xs font-mono uppercase tracking-widest text-ink-500">Typical adoption: year 3+</p>
+        </article>
+      </div>
+
+      <div class="mt-10">
+        <a href="/contact" class="btn-primary">Request pricing brief →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACULTY TRAINING -->
+  <section class="py-20 md:py-28 border-b border-white/[0.04]">
+    <div class="container-site">
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <p class="eyebrow mb-6 text-accent-glow">Faculty training</p>
+          <h2 class="font-serif text-display-lg text-paper-50 mb-6">Two hours. The cognitive science, applied.</h2>
+          <p class="prose-ink mb-4">
+            The workshop covers the 12-step learning cycle, the principles behind each step, and concrete patterns for integrating Fluera into existing coursework. It is not a product demo.
+          </p>
+          <p class="prose-ink">
+            Delivered on-site or remote, capped at fifteen participants per session so that every instructor leaves with a plan for their own course.
+          </p>
+        </div>
+        <div class="card p-7">
+          <h3 class="eyebrow text-accent-glow mb-4">What's covered</h3>
+          <ul class="space-y-3 text-sm text-paper-200 list-none p-0">
+            <li class="flex gap-3"><span class="text-ink-500 font-mono">01</span><span>Spacing, retrieval, generation, desirable difficulties — the four pillars</span></li>
+            <li class="flex gap-3"><span class="text-ink-500 font-mono">02</span><span>The 12-step cycle mapped to your specific course structure</span></li>
+            <li class="flex gap-3"><span class="text-ink-500 font-mono">03</span><span>When to use Socratic Mode, when to use Fog of War, when to stay out of the way</span></li>
+            <li class="flex gap-3"><span class="text-ink-500 font-mono">04</span><span>Designing exam prep that uses Fog of War without replacing your assessments</span></li>
+            <li class="flex gap-3"><span class="text-ink-500 font-mono">05</span><span>The research, the evidence strength, and the edges of what the evidence supports</span></li>
+            <li class="flex gap-3"><span class="text-ink-500 font-mono">06</span><span>Hands-on: every instructor builds one lesson in Fluera before they leave</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPLOYMENT -->
+  <section class="py-20 md:py-28 border-b border-white/[0.04] bg-ink-900/40">
+    <div class="container-site">
+      <div class="max-w-3xl mb-10">
+        <p class="eyebrow mb-6 text-accent-glow">Deployment</p>
+        <h2 class="font-serif text-display-xl text-paper-50">Your IT should love us too.</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 max-w-5xl">
+        {deployment.map((d) => (
+          <article class="card p-6">
+            <h3 class="font-serif text-base font-medium text-paper-50 mb-2">{d.label}</h3>
+            <p class="text-sm text-paper-300 leading-relaxed">{d.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PILOT PROGRAM -->
+  <section class="py-20 md:py-28 border-b border-white/[0.04]">
+    <div class="container-site">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="eyebrow mb-6 text-accent-glow">Pilot program</p>
+          <h2 class="font-serif text-display-lg text-paper-50 mb-6">One class. One semester. No charge.</h2>
+          <p class="prose-ink mb-4">
+            The fastest path to knowing whether Fluera works for your students is to try it with thirty of them, for a semester, free. In exchange we ask for structured feedback — a mid-term check-in, an end-of-term survey, and the option to share anonymised outcome data.
+          </p>
+          <p class="prose-ink">
+            If it works, we talk about a multi-year contract. If it doesn't, you keep the data and we take the lesson. Either way, we both come out ahead.
+          </p>
+        </div>
+        <div class="card p-8 bg-accent-ink/[0.08] border-accent-ink/30">
+          <h3 class="eyebrow text-accent-glow mb-4">What you get</h3>
+          <ul class="space-y-3 text-sm text-paper-200 list-none p-0 mb-6">
+            <li class="flex items-start gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent-glow shrink-0"></span><span>Pro access for up to 30 students</span></li>
+            <li class="flex items-start gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent-glow shrink-0"></span><span>Two-hour faculty training session</span></li>
+            <li class="flex items-start gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent-glow shrink-0"></span><span>Direct founder channel for the semester</span></li>
+            <li class="flex items-start gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent-glow shrink-0"></span><span>Anonymised aggregate analytics for your reporting</span></li>
+          </ul>
+          <a href="/contact" class="btn-primary w-full">Start a pilot conversation →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section class="py-20 bg-ink-900/40">
+    <div class="container-narrow text-center">
+      <h2 class="font-serif text-display-lg text-paper-50 mb-4">GDPR-native. FERPA-aware. WCAG 2.1 AA target.</h2>
+      <p class="prose-ink mb-8 max-w-2xl mx-auto">
+        The details live on the security page — sub-processor list, data processing agreement and encryption architecture.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/security" class="btn-secondary">Read security architecture →</a>
+        <a href="/contact" class="btn-primary">Talk to us</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

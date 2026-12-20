@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: "Sora Stilera";
+  font-family: "Sora Fluera";
   src: url("/fonts/Sora-Bold.woff2") format("woff2"),
        url("/fonts/Sora-Bold.ttf") format("truetype");
   font-display: optional;
@@ -12,7 +12,7 @@
 }
 
 @font-face {
-  font-family: "Playfair Stilera";
+  font-family: "Playfair Fluera";
   src: url("/fonts/PlayfairDisplay-SemiBoldItalic.woff2") format("woff2"),
        url("/fonts/PlayfairDisplay-SemiBoldItalic.ttf") format("truetype");
   font-display: optional;
@@ -385,7 +385,7 @@ h1, h2 { text-wrap: balance; }
   gap: clamp(3rem, 7vw, 6rem);
 }
 .homepage-hero h1 {
-  font-family: "Sora Stilera", "Sora Fallback", theme("fontFamily.sans");
+  font-family: "Sora Fluera", "Sora Fallback", theme("fontFamily.sans");
   font-weight: 700;
   letter-spacing: -0.055em;
 }
@@ -401,7 +401,7 @@ h1, h2 { text-wrap: balance; }
   font-size: clamp(2.5rem, 10.5cqw, 5.25rem);
 }
 .homepage-hero h1 .text-gradient {
-  font-family: "Playfair Stilera", "Playfair Fallback", Georgia, serif;
+  font-family: "Playfair Fluera", "Playfair Fallback", Georgia, serif;
   font-weight: 600;
   font-style: italic;
   letter-spacing: -0.045em;
@@ -577,7 +577,7 @@ html.light .theme-icon-moon { display: none; }
   max-width: 20ch;
   margin: 0;
   color: var(--body-fg);
-  font: 700 clamp(2.3rem, 4.6vw, 4.2rem)/1 "Sora Stilera", "Sora Fallback", system-ui, sans-serif;
+  font: 700 clamp(2.3rem, 4.6vw, 4.2rem)/1 "Sora Fluera", "Sora Fallback", system-ui, sans-serif;
   letter-spacing: -0.05em;
 }
 :lang(ar) .entry-title,

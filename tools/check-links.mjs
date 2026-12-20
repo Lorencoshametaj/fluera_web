@@ -176,11 +176,9 @@ if (slashless.size > 0) {
     }
   }
 
-  // Since 14/12/2026 the site is the two homes (the legal texts are noindex,
-  // so they stay out): fewer than two means a home fell out of the sitemap.
-  if (sitemapUrls.length < 2) {
+  if (sitemapUrls.length < 100) {
     failed = true;
-    console.error(`\n✗ sitemap holds only ${sitemapUrls.length} URLs — expected the English and the Italian home.`);
+    console.error(`\n✗ sitemap holds only ${sitemapUrls.length} URLs — expected the full site.`);
   } else if (!blocked.length && !noindexed.length) {
     console.log(`Sitemap: ${sitemapUrls.length} URLs, none blocked or noindexed.`);
   }
@@ -193,7 +191,7 @@ if (slashless.size > 0) {
 // nothing wrong — the target exists. Only the language is wrong.
 {
   const SRC = resolve(__dirname, "..", "src", "content");
-  const LOC = new Set(["it"]); // the site speaks en (unprefixed) and it, since 14/12/2026
+  const LOC = new Set(["it","es","pt-br","fr","de","ja","ko","hi","pl","ar","nl","sv","da","no","fi"]);
   const offenders = [];
   const walk = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true })) {
@@ -240,8 +238,7 @@ if (process.env.CHECK_EXTERNAL !== "0") {
     for (const m of html.matchAll(/<a\b[^>]*>/g)) {
       if (HINT.test(m[0])) continue;
       const href = m[0].match(/href="(https?:\/\/[^"]+)"/);
-      // Our own origins: stilera.app (the site), fluera.dev (redirects there).
-      if (!href || /(^|\/\/|\.)(stilera\.app|fluera\.dev)\b/.test(href[1])) continue;
+      if (!href || href[1].includes("fluera.dev")) continue;
       targets.set(href[1], (targets.get(href[1]) ?? 0) + 1);
     }
   }

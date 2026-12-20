@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import TwoActHome from "@/components/TwoActHome.astro";
+import PremiumHome from "@/components/PremiumHome.astro";
 import { SITE } from "@/lib/site";
+import home from "@/data/home/en";
 import pricing from "@/data/pricing/en";
-import copy from "@/data/twoActHome/en";
+import copy from "@/data/homeCopy/en";
 
 const jsonLd = [{
   "@context": "https://schema.org",
@@ -11,7 +12,7 @@ const jsonLd = [{
   name: SITE.name,
   applicationCategory: ["EducationalApplication", "ProductivityApplication"],
   operatingSystem: "iOS, iPadOS, Android, macOS, Windows, Linux, Web",
-  description: copy.meta.description,
+  description: SITE.description,
   url: SITE.url,
   audience: [
     { "@type": "EducationalAudience", educationalRole: "student" },
@@ -23,23 +24,19 @@ const jsonLd = [{
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Stilera",
-    url: `${SITE.url}/`,
+    name: "Fluera",
+    url: "https://fluera.dev/",
   },
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Stilera",
-    url: `${SITE.url}/`,
-    logo: `${SITE.url}/press/logo-full.png`,
+    name: "Fluera",
+    url: "https://fluera.dev/",
+    logo: "https://fluera.dev/press/logo-full.png",
   },
 ];
 ---
 
-<BaseLayout title={copy.meta.title} description={copy.meta.description} jsonLd={jsonLd} bodyClass="th-body" alternates={{ en: "/", it: "/it/" }}>
-  {/* The same landmark the page always had: the home brings its own header
-      and footer, inside it. */}
-  <main id="main-content" tabindex="-1">
-    <TwoActHome locale="en" pricing={pricing} copy={copy} />
-  </main>
+<BaseLayout title="Fluera — the digital notebook that studies you back" description={SITE.description} jsonLd={jsonLd}>
+  <PremiumHome locale="en" home={home} pricing={pricing} copy={copy} />
 </BaseLayout>

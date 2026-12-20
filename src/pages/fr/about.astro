@@ -1,0 +1,82 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import { SITE } from "@/lib/site";
+---
+
+<BaseLayout
+  title="À propos"
+  description="Fluera est construit par une petite équipe en Italie. Notre histoire, nos convictions, la ligne qu'on ne franchira pas."
+  locale="fr"
+>
+  <PageHero
+    kicker={"À propos"}
+    title={"On a construit l'app d'étude<br />qu'on aurait aimé avoir<br />quand on était étudiants."}
+    titleSize="xl"
+  >
+    <div slot="copy" class="mt-8">
+      <div class="prose-ink text-lg">
+        <p>
+          Fluera est né d'une frustration. L'un de nous, dev full-stack avec dix ans de métier ; l'autre, étudiant qui voyait ses camarades tomber dans le même piège — des apps qui semblaient productives mais n'aidaient personne à se souvenir de quoi que ce soit.
+        </p>
+        <p>
+          On a lu la recherche. <em>Beaucoup</em> de recherche. Bjork, Flanigan, Roediger, van der Meer, O'Keefe. Trois choses sont claires depuis un demi-siècle : récupérer bat relire, espacer bat bachoter, la friction est une ressource. La quatrième est plus petite et plus récente : écrire à la main bat taper d'une marge modeste, et cette marge grandit quand on revient à ses notes pour réviser. C'est autour de ce retour que Fluera est construite. On n'a trouvé aucune app qui prenait sérieusement tout ça. Alors on en a construit une.
+        </p>
+        <p>
+          En chemin, on a écrit de zéro un moteur de rendu 2D — parce qu'aucun stack tout fait ne nous donnait l’expérience d’encre sensible à la pression voulue sur chaque plateforme prise en charge. Le moteur est le substrat sur lequel les fonctions cognitives vivent.
+        </p>
+      </div>
+    </div>
+  </PageHero>
+
+  <section class="py-20 md:py-28 border-b border-white/[0.04] bg-ink-900/40">
+    <div class="container-site">
+      <div class="max-w-3xl">
+        <p class="eyebrow mb-6 text-accent-glow">La ligne</p>
+        <h2 class="font-serif text-display-lg text-paper-50 mb-8">Là où on trace la ligne.</h2>
+        <ul class="space-y-5 text-paper-200">
+          <li class="flex items-start gap-4">
+            <span class="mt-2 h-1.5 w-1.5 rounded-full bg-accent-glow shrink-0"></span>
+            <div>
+              <strong class="text-paper-50 font-serif">On n'aura pas d'IA qui répond aux examens à ta place.</strong>
+              <p class="text-sm mt-1 text-paper-300">L'IA de Fluera questionne, étaye, fait réfléchir. Elle ne ferme jamais ta pensée. Utiliser l'IA pour faire le travail cognitif, c'est l'utiliser pour atrophier le muscle qu'on devrait être en train d'entraîner.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="mt-2 h-1.5 w-1.5 rounded-full bg-accent-glow shrink-0"></span>
+            <div>
+              <strong class="text-paper-50 font-serif">On ne vendra pas les données de tes cahiers.</strong>
+              <p class="text-sm mt-1 text-paper-300">Tes notes sont chiffrées au repos sur ton appareil. Lors de la synchronisation, elles sont chiffrées en transit (TLS) et au repos sur une infrastructure européenne ; le sync n’est pas chiffré de bout en bout, donc Fluera peut techniquement y accéder comme responsable du traitement. Nous ne les vendons pas et ne les utilisons pas pour la publicité. Nous n’entraînons pas de modèles sur ton contenu sauf si tu le choisis : les Données d’entraînement de l’IA sont désactivées tant que tu ne les actives pas.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="mt-2 h-1.5 w-1.5 rounded-full bg-accent-glow shrink-0"></span>
+            <div>
+              <strong class="text-paper-50 font-serif">Pas de pub, d'engagement loop, de streak.</strong>
+              <p class="text-sm mt-1 text-paper-300">Ta relation à l'étude ne devrait pas dépendre d'une push notification. On préfère que tu utilises Fluera moins et que tu apprennes plus.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="mt-2 h-1.5 w-1.5 rounded-full bg-accent-glow shrink-0"></span>
+            <div>
+              <strong class="text-paper-50 font-serif">On ne sortira pas de fonctionnalités qu'on ne peut pas défendre par une citation.</strong>
+              <p class="text-sm mt-1 text-paper-300">Si une fonctionnalité ne renvoie pas à un résultat publié, ou à un feedback consistant de notre bêta, elle ne va pas en production. L'effet wow n'est pas une fonctionnalité. La nouveauté n'est pas une fonctionnalité.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 border-t border-white/[0.04]">
+    <div class="container-narrow text-center">
+      <p class="text-sm text-ink-500 max-w-xl mx-auto leading-relaxed mb-6">
+        Siège à {SITE.company.city}. Une déclaration plus longue de ce qu'on refuse et pourquoi vit dans le <a href="/fr/manifesto" class="text-paper-300 underline underline-offset-4">manifeste</a>.
+      </p>
+      <div class="flex items-center justify-center gap-4 flex-wrap">
+        <a href="/fr/contact" class="btn-secondary">Parle-nous</a>
+        <a href="/beta" class="btn-primary">Rejoins la bêta</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

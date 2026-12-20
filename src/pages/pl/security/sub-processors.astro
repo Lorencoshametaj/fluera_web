@@ -1,0 +1,113 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import { SITE } from "@/lib/site";
+
+const processors = [
+  {
+    name: "Supabase Inc.",
+    purpose: "Baza danych, uwierzytelnianie, przechowywanie w chmurze, współpraca w czasie rzeczywistym, funkcje Edge pośredniczące w zapytaniach AI.",
+    dataTypes: "E-mail konta, hashowane ID użytkownika, dane kanwy synchronizowane do chmury (szyfrowane w tranzycie przez TLS oraz w spoczynku na infrastrukturze UE — nie jest to szyfrowanie end-to-end; Fluera jako administrator danych ma do nich techniczny dostęp, nigdy ich nie sprzedaje ani nie wykorzystuje do reklam), metadane synchronizacji.",
+    region: "Sztokholm, UE (eu-north-1) — produkcja. Dublin, UE (eu-west-1) — środowisko testowe.",
+    privacy: "https://supabase.com/privacy",
+  },
+  {
+    name: "Google Cloud (Google Ireland Ltd.)",
+    purpose: "Vertex AI (modele Gemini) dla Socratic Mode, Ghost Map, LaTeX OCR i generowania sesji egzaminacyjnych.",
+    dataTypes: "Wybrane treści kanwy przesyłane wyłącznie wtedy, gdy funkcje AI są objęte zgodą i są używane — fragmenty tekstu oraz wyrenderowane obrazy PNG poszczególnych obszarów klastrów pisma odręcznego. Nigdy całe notatniki. Osobno, do automatycznej kontroli treści nielegalnych i bez zgody na funkcje AI: miniatura, obrazy, tytuł i opis karty, którą przesyłasz do katalogu lub udostępniasz prywatnie, oraz zdjęcie profilowe twórcy.",
+    region: "Wyłącznie Unia Europejska — punkty końcowe Vertex AI w UE: regiony europe-west4 (Holandia) i europe-west1 (Belgia) albo wieloregionowy punkt końcowy UE, który Google ogranicza do państw członkowskich UE. Treści kanwy nie są przekazywane poza UE na potrzeby wnioskowania AI.",
+    privacy: "https://cloud.google.com/terms/data-processing-addendum",
+  },
+  {
+    name: "RevenueCat Inc.",
+    purpose: "Zarządzanie subskrypcjami i walidacja paragonów zakupów dokonanych w App Store i Google Play (iOS, macOS, Android).",
+    dataTypes: "Pseudonimowe ID konta (ID użytkownika konta Fluera lub, przed zalogowaniem, anonimowe ID RevenueCat), status subskrypcji, metadane paragonów. Przesyłane od uruchomienia aplikacji na iOS, macOS i Androidzie, aby zarządzać subskrypcją. Brak danych kart płatniczych.",
+    region: "USA; SCC.",
+    privacy: "https://www.revenuecat.com/privacy",
+  },
+  {
+    name: "Functional Software Inc. (Sentry)",
+    purpose: "Raportowanie crashów i monitorowanie błędów.",
+    dataTypes: "Stack trace, wersja OS, model urządzenia, wersja aplikacji. sendDefaultPii jest jawnie wyłączone, a adresy IP nie są przechowywane — brak treści użytkownika.",
+    region: "Unia Europejska (Frankfurt) — produkcyjny DSN kieruje dane do europejskiego regionu danych Sentry. Podmiot przetwarzający jest zarejestrowany w USA; SCC.",
+    privacy: "https://sentry.io/privacy/",
+  },
+  {
+    name: "Deno Land Inc.",
+    purpose: "Hosting share.fluera.dev: katalog internetowy, strony kart, formularz zgłoszeń i łącznik asystenta AI.",
+    dataTypes: "Adres IP i dane żądań odwiedzających (logi techniczne). Zgłoszenia wysłane przez formularz przechodzą tędy do Supabase. Bez plików cookie.",
+    region: "Globalny edge; spółka z siedzibą w USA. DPA włączona do warunków Deno Deploy; SCC.",
+    privacy: "https://docs.deno.com/deploy/privacy_policy/",
+  },
+];
+
+const lastUpdated = "2026-10-15";
+// fluera.dev e' su GitHub Pages: GitHub non e' un sub-processor (titolare
+// autonomo dei log delle visite, nessun DPA con un account gratuito).
+const notaGithub = "Sam fluera.dev jest hostowany w GitHub Pages. GitHub Inc. nie jest podwykonawcą: rejestruje dane techniczne odwiedzin (adres IP, godzinę, stronę), aby chronić własną usługę, jako niezależny administrator, zgodnie z własną polityką prywatności. To samo dotyczy krojów pisma, które share.fluera.dev pobiera z fluera.dev.";
+// Apple e Google non sono sub-processor (informativa 1.8.6 §4,
+// docs/processor_agreements.md): titolari autonomi per accesso e acquisti.
+const notaAppleGoogle = "Apple i Google również nie są podwykonawcami. Przy Sign in with Apple, Sign in with Google oraz zakupach w App Store i Google Play działają jako niezależni administratorzy danych swoich własnych platform, zgodnie z własnymi warunkami i politykami prywatności.";
+---
+
+<BaseLayout
+  title="Podwykonawcy"
+  description="Strony trzecie, na których polega Fluera, by dostarczać produkt. Cel, dane udostępniane, region i link do polityki prywatności dla każdego podwykonawcy."
+  locale="pl"
+>
+  <PageHero
+    kicker="Podwykonawcy"
+    title="Każda strona trzecia, na której polegamy."
+    description="Zgodnie z artykułem 28 GDPR każdy podwykonawca przetwarzający dane osobowe w naszym imieniu jest tu wymieniony — co udostępniamy, dlaczego i gdzie się znajduje. Powiadamiamy klientów przed każdą zmianą."
+    breadcrumb={{ label: "Bezpieczeństwo", href: "/pl/security" }}
+  >
+    <p slot="copy" class="mt-6 text-sm text-ink-500 font-mono">Ostatnia aktualizacja: {lastUpdated}</p>
+  </PageHero>
+
+  <section class="py-12 md:py-16">
+    <div class="container-site">
+      <ul class="space-y-4 list-none p-0 max-w-5xl">
+        {processors.map((p) => (
+          <li class="card p-6 md:p-7">
+            <div class="grid md:grid-cols-4 gap-6">
+              <div class="md:col-span-1">
+                <h2 class="font-serif text-xl text-paper-50 mb-2">{p.name}</h2>
+                <a href={p.privacy} class="text-xs text-accent-glow underline underline-offset-4 font-mono" rel="noopener">
+                  Polityka prywatności ↗
+                </a>
+              </div>
+              <dl class="md:col-span-3 grid gap-3 text-sm">
+                <div>
+                  <dt class="eyebrow text-ink-500 mb-1">Cel</dt>
+                  <dd class="text-paper-200">{p.purpose}</dd>
+                </div>
+                <div>
+                  <dt class="eyebrow text-ink-500 mb-1">Udostępniane dane</dt>
+                  <dd class="text-paper-200">{p.dataTypes}</dd>
+                </div>
+                <div>
+                  <dt class="eyebrow text-ink-500 mb-1">Region</dt>
+                  <dd class="text-paper-200">{p.region}</dd>
+                </div>
+              </dl>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="prose-ink text-sm mt-8 max-w-5xl">{notaGithub} <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Polityka prywatności GitHuba ↗</a></p>
+      <p class="prose-ink text-sm mt-4 max-w-5xl">{notaAppleGoogle} <a href="https://www.apple.com/legal/privacy/" rel="noopener">Polityka prywatności Apple ↗</a> · <a href="https://policies.google.com/privacy" rel="noopener">Polityka prywatności Google ↗</a></p>
+    </div>
+  </section>
+
+  <section class="py-16 border-t border-white/[0.04] bg-ink-900/40">
+    <div class="container-narrow">
+      <h2 class="font-serif text-xl text-paper-50 mb-4">Zmiany i powiadomienia</h2>
+      <p class="prose-ink text-sm mb-4">
+        Aktualizujemy tę listę za każdym razem, gdy podwykonawca jest dodawany, zmieniany lub usuwany. Zgodnie z artykułem 28(2) GDPR klienci instytucjonalni i Enterprise otrzymują powiadomienie e-mailem co najmniej 30 dni przed zmianą.
+      </p>
+      <p class="prose-ink text-sm">
+        Aby zasubskrybować powiadomienia o zmianach podwykonawców, napisz z adresu konta na <a href={`mailto:${SITE.company.privacyEmail}`}>{SITE.company.privacyEmail}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

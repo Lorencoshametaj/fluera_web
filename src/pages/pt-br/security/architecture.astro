@@ -1,0 +1,107 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import { SITE } from "@/lib/site";
+---
+
+<BaseLayout
+  title="Arquitetura de segurança"
+  description="Como o Fluera criptografa seus canvas em repouso e em trânsito, e como funciona o cloud sync. sqlite3mc, TLS, sync em infraestrutura da UE, telemetria opt-in."
+  locale="pt-br"
+>
+  <PageHero
+    kicker="Arquitetura"
+    title="Como o Fluera protege os seus canvas."
+    description={`Esta página descreve o modelo de segurança no nível que um leitor técnico — security officer, CISO de universidade, dev curioso — espera. Para o resumo não-técnico, comece em <a href="/pt-br/security">/pt-br/security</a>.`}
+    breadcrumb={{ label: "Segurança", href: "/pt-br/security" }}
+  />
+
+  <article class="py-16 md:py-20 border-b border-white/[0.04]">
+    <div class="container-prose prose-v2">
+
+      <h2>Threat model</h2>
+      <p>
+        Assumimos roubo do dispositivo, interceptação de rede e exposição acidental via backup ou cloud sync. Assumimos que as credenciais do usuário podem ser comprometidas. <em>Não</em> assumimos adversários de nível estatal com acesso físico a dispositivos desbloqueados — Fluera não é uma ferramenta de sigilo, é uma ferramenta de estudo.
+      </p>
+      <p>Dentro desse modelo, três garantias:</p>
+      <ul>
+        <li><strong>O banco de dados local é ilegível sem a chave.</strong> Um dispositivo roubado entrega um banco criptografado. Fotos, PDFs e áudio das aulas são protegidos pelo sistema operacional, não por essa chave.</li>
+        <li><strong>Os dados sincronizados são protegidos em trânsito e em repouso.</strong> A sincronização na nuvem é criptografada em trânsito (TLS) e em repouso na infraestrutura da UE (Supabase, eu-north-1). Ela <em>não</em> é ponta a ponta: o Fluera, como controlador de dados, pode tecnicamente acessar o conteúdo sincronizado — mas nunca o vende nem o usa para publicidade.</li>
+        <li><strong>A telemetria depende de consentimento e nunca leva conteúdo.</strong> Ela fica ligada ao identificador da sua conta para que você possa vê-la e apagá-la: não é anônima.</li>
+      </ul>
+
+      <h2>Em repouso: sqlite3mc, chave de 256 bits</h2>
+      <p>
+        O banco SQLite local que guarda seus canvas — traços, texto, fórmulas, seu estudo — é criptografado com SQLite3 Multiple Ciphers (sqlite3mc) no esquema ChaCha20-Poly1305: cada página do banco é criptografada e autenticada. Fotos, PDFs e áudio das aulas são arquivos na pasta privada do app: quem os protege é o sistema operacional, não esta chave.
+      </p>
+      <p>
+        A chave tem 256 bits aleatórios, gerados no seu dispositivo e guardados no armazenamento seguro de chaves da plataforma — Keychain no iOS/macOS, Keystore no Android, DPAPI no Windows, libsecret no Linux. É uma chave bruta, não derivada da senha da sua conta, e nunca é enviada aos servidores do Fluera. Para que um celular novo não custe seus canvas, ela tem uma cópia no backup criptografado do sistema: no Android no Block Store, salva na sua conta Google só quando esse backup tem criptografia de ponta a ponta com o bloqueio de tela; no iOS no backup criptografado do iCloud ou do Finder.
+      </p>
+
+      <h2>Em trânsito: TLS</h2>
+      <p>
+        O tráfego entre o app e os nossos serviços — login, sync, proxy de IA — viaja por HTTPS (TLS).
+      </p>
+
+      <h2>Sync entre dispositivos: uma chave para a conta</h2>
+      <p>
+        <em>Sincronizar entre seus dispositivos</em> é uma única chave para a conta inteira (Configurações → Dados e sincronização), desligada até você ligá-la, e precisa do plano Cloud. Seus canvas ficam no Supabase (região UE, eu-north-1), criptografados em trânsito com TLS e em repouso no nível da infraestrutura. O sync <em>não</em> tem criptografia de ponta a ponta: o Fluera, como controlador dos dados, pode tecnicamente acessar o conteúdo sincronizado. Nunca o vendemos nem o usamos para publicidade. A exceção são as dobras do navegador: elas viajam com criptografia de ponta a ponta.
+      </p>
+      <p>
+        Um canvas é escrito em um dispositivo por vez: nos outros ele abre só para leitura até você tocar em <em>Escrever aqui</em>. Se o mesmo canvas mudou em dois dispositivos sem rede, nada é sobrescrito: o trabalho que falta fica como um canvas à parte na galeria, para você juntar à mão. O guia completo: <a href="/pt-br/docs/cloud-sync">Sincronizar entre seus dispositivos</a>.
+      </p>
+      <p>
+        Um arquivo <code>.fluera</code> exportado não é criptografado: trate-o como qualquer outro arquivo. O comando <em>Backup criptografado</em> grava um arquivo <code>.fluerabackup</code> selado com AES-256-GCM com uma chave guardada no armazenamento de chaves deste dispositivo; ele só abre em um dispositivo que tenha essa chave.
+      </p>
+
+      <h2>Colaboração em tempo real: passa pelo servidor, sem ponta a ponta</h2>
+      <p>
+        A colaboração em tempo real passa pelo Supabase Realtime. Ela é criptografada em trânsito com TLS, mas <em>não</em> tem criptografia de ponta a ponta: os traços trocados em uma sessão passam pelo servidor, que pode lê-los.
+      </p>
+
+      <h2>Chamadas de IA: via proxy, processadas na UE</h2>
+      <p>
+        As chamadas de IA (Socratic Mode, Ghost Map, LaTeX OCR, Exam Session) usam modelos Google Gemini servidos pelo Google Vertex AI, processados na UE (europe-west4 NL / europe-west1 BE). Passam por um proxy que guarda a credencial no servidor — os dispositivos cliente nunca a veem. O proxy aplica rate limit por plano e loga as durações das chamadas para contabilidade — nunca o conteúdo do canvas.
+      </p>
+      <p>
+        Se você desativa as funções de IA em <em>Configurações → Privacidade</em>, nenhum conteúdo do canvas é enviado ao serviço de IA, nem mesmo para fallback de OCR on-device.
+      </p>
+
+      <h2>Telemetria: com consentimento, allowlist, sem conteúdo</h2>
+      <p>
+        Os analytics de produto ficam desligados até você consentir. Quando ligados, os eventos se limitam a uma allowlist no servidor (início e fim da sessão, uso de recursos, chamadas de IA com duração e tokens — nunca conteúdo). Eles levam um ID de sessão aleatório e o identificador da sua conta, para que você possa ver e apagar a sua telemetria. Os relatórios de falhas (Sentry, um consentimento à parte) recebem só um hash SHA-256 desse identificador. Revogar o consentimento apaga a telemetria coletada com a sua conta; de qualquer forma, os eventos ficam no máximo 180 dias.
+      </p>
+
+      <h2>Recuperação de dados</h2>
+      <p>
+        Se você troca de celular ou reinstala e restaura um backup do sistema, o banco de dados e a chave voltam juntos e seus canvas reabrem como estavam no último backup do sistema. Eles não voltam se o backup do sistema estiver desligado, no Android sem os serviços do Google Play ou com dados do app acima do limite de 25 MB do backup, se você limpar os dados do app ou desinstalar sem restaurar. Aí o banco local fica ilegível — para você e para nós — e o caminho de recuperação é Sincronizar entre seus dispositivos: entre no dispositivo novo e seus canvas sincronizados voltam. Não existe uma senha do sync para lembrar ou perder.
+      </p>
+
+      <h2>Responsible disclosure</h2>
+      <p>
+        Pesquisadores de segurança são bem-vindos. Reporte vulnerabilidades para <a href={`mailto:${SITE.company.securityEmail}`}>{SITE.company.securityEmail}</a>. Respondemos em até 5 dias úteis. Não há programa de recompensas.
+      </p>
+      <p>
+        Escopo: o app Fluera (todas as plataformas), o serviço de sincronização, o proxy de IA e este site de marketing. Fora de escopo: serviços de terceiros (Supabase, Google, Apple, Sentry, RevenueCat) — reporte aos vendors correspondentes.
+      </p>
+
+      <h2>Avaliações externas</h2>
+      <p>
+        Fluera não tem, no momento, certificações SOC 2 nem ISO 27001. Estão no roadmap enterprise e serão anunciadas publicamente quando concluídas. Preferimos não declarar controles que não verificamos de forma independente.
+      </p>
+      <p>
+        A <a href="/pt-br/security/sub-processors">lista de suboperadores</a> é pública e está atualizada. O Data Processing Agreement está disponível sob solicitação em <a href={`mailto:${SITE.company.privacyEmail}`}>{SITE.company.privacyEmail}</a>.
+      </p>
+
+    </div>
+  </article>
+
+  <section class="py-16 border-t border-white/[0.04] bg-ink-900/40">
+    <div class="container-narrow text-center">
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/pt-br/security/sub-processors" class="btn-secondary">Suboperadores →</a>
+        <a href="/pt-br/contact" class="btn-primary">Conversar sobre implantação</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

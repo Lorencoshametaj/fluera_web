@@ -1,0 +1,107 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import { SITE } from "@/lib/site";
+---
+
+<BaseLayout
+  title="Sicherheitsarchitektur"
+  description="Wie Fluera deine Canvas im Ruhezustand und beim Transport verschlüsselt und wie Cloud-Sync funktioniert. sqlite3mc, TLS, Sync auf EU-Infrastruktur, Opt-in-Telemetrie."
+  locale="de"
+>
+  <PageHero
+    kicker="Architektur"
+    title="Wie Fluera deine Canvas schützt."
+    description={`Diese Seite beschreibt das Sicherheitsmodell auf jenem Niveau, das ein technischer Leser — Security Officer, CISO einer Universität, neugieriger Entwickler — erwartet. Für die nicht-technische Zusammenfassung beginne unter <a href="/de/security">/de/security</a>.`}
+    breadcrumb={{ label: "Sicherheit", href: "/de/security" }}
+  />
+
+  <article class="py-16 md:py-20 border-b border-white/[0.04]">
+    <div class="container-prose prose-v2">
+
+      <h2>Threat Model</h2>
+      <p>
+        Wir nehmen Diebstahl des Geräts, Abfangen im Netzwerk und versehentliche Offenlegung über Backup oder Cloud-Sync an. Wir nehmen an, dass die Anmeldedaten der Nutzer/innen kompromittiert werden können. <em>Nicht</em> annehmen wir staatliche Akteure mit physischem Zugriff auf entsperrte Geräte — Fluera ist kein Geheimhaltungswerkzeug, es ist ein Lernwerkzeug.
+      </p>
+      <p>Innerhalb dieses Modells drei Garantien:</p>
+      <ul>
+        <li><strong>Die lokale Datenbank ist ohne den Schlüssel unlesbar.</strong> Ein gestohlenes Gerät liefert eine verschlüsselte Datenbank. Fotos, PDFs und Vorlesungsaudio schützt das Betriebssystem, nicht dieser Schlüssel.</li>
+        <li><strong>Synchronisierte Daten sind im Transit (TLS) und im Ruhezustand auf EU-Infrastruktur verschlüsselt.</strong> Cloud-Sync ist nicht Ende-zu-Ende-verschlüsselt; als Verantwortlicher kann Fluera technisch auf synchronisierte Inhalte zugreifen — wir verkaufen sie nie und nutzen sie nicht für Werbung.</li>
+        <li><strong>Telemetrie gibt es nur mit Einwilligung und nie mit Inhalten.</strong> Sie ist an die Kennung deines Kontos gebunden, damit du sie sehen und löschen kannst: Sie ist nicht anonym.</li>
+      </ul>
+
+      <h2>Im Ruhezustand: sqlite3mc, 256-Bit-Schlüssel</h2>
+      <p>
+        Die lokale SQLite-Datenbank mit deinen Canvas — Striche, Text, Formeln, dein Lernen — ist mit SQLite3 Multiple Ciphers (sqlite3mc) in dessen Schema ChaCha20-Poly1305 verschlüsselt: Jede Seite der Datenbank ist verschlüsselt und authentifiziert. Fotos, PDFs und Vorlesungsaudio liegen als Dateien im privaten Ordner der App: Sie schützt das Betriebssystem, nicht dieser Schlüssel.
+      </p>
+      <p>
+        Der Schlüssel besteht aus 256 zufälligen Bits, wird auf deinem Gerät erzeugt und im sicheren Schlüsselspeicher der Plattform aufbewahrt — Keychain auf iOS/macOS, Keystore auf Android, DPAPI auf Windows, libsecret auf Linux. Er ist ein roher Schlüssel, nicht aus deinem Kontopasswort abgeleitet, und wird nie an die Server von Fluera gesendet. Damit ein neues Handy dich nicht deine Canvas kostet, hat er eine Kopie im verschlüsselten System-Backup: auf Android im Block Store, in deinem Google-Konto nur gespeichert, wenn dieses Backup mit deiner Displaysperre Ende-zu-Ende-verschlüsselt ist; auf iOS im verschlüsselten iCloud- oder Finder-Backup.
+      </p>
+
+      <h2>Beim Transport: TLS</h2>
+      <p>
+        Der Verkehr zwischen der App und unseren Diensten — Anmeldung, Sync, KI-Proxy — läuft über HTTPS (TLS).
+      </p>
+
+      <h2>Sync zwischen Geräten: ein Schalter für das Konto</h2>
+      <p>
+        <em>Zwischen deinen Geräten synchronisieren</em> ist ein einziger Schalter für das ganze Konto (Einstellungen → Daten und Synchronisierung), aus, bis du ihn einschaltest, und braucht den Cloud-Tarif. Deine Canvas liegen auf Supabase (EU-Region, eu-north-1), beim Transport mit TLS und im Ruhezustand auf Infrastrukturebene verschlüsselt. Der Sync ist <em>nicht</em> Ende-zu-Ende-verschlüsselt: Fluera kann als Verantwortlicher technisch auf synchronisierte Inhalte zugreifen. Wir verkaufen sie nie und nutzen sie nie für Werbung. Ausnahme sind die Browser-Falten: Sie reisen Ende-zu-Ende-verschlüsselt.
+      </p>
+      <p>
+        Ein Canvas wird auf einem Gerät nach dem anderen beschrieben: Auf den anderen öffnet er sich schreibgeschützt, bis du auf <em>Hier schreiben</em> tippst. Wurde derselbe Canvas offline auf zwei Geräten geändert, wird nichts überschrieben: Die fehlende Arbeit bleibt als eigener Canvas in der Galerie, zum Zusammenführen von Hand. Der vollständige Leitfaden: <a href="/de/docs/cloud-sync">Zwischen deinen Geräten synchronisieren</a>.
+      </p>
+      <p>
+        Eine exportierte <code>.fluera</code>-Datei ist nicht verschlüsselt: Behandle sie wie jede andere Datei. Der Befehl <em>Verschlüsseltes Backup</em> schreibt eine <code>.fluerabackup</code>-Datei, mit AES-256-GCM versiegelt, mit einem Schlüssel im Schlüsselspeicher dieses Geräts; sie öffnet sich nur auf einem Gerät, das diesen Schlüssel hat.
+      </p>
+
+      <h2>Echtzeit-Zusammenarbeit: über den Server, nicht Ende-zu-Ende</h2>
+      <p>
+        Die Echtzeit-Zusammenarbeit läuft über Supabase Realtime. Sie ist beim Transport mit TLS verschlüsselt, aber <em>nicht</em> Ende-zu-Ende-verschlüsselt: Die in einer Sitzung ausgetauschten Striche laufen über den Server, der sie lesen kann.
+      </p>
+
+      <h2>KI-Aufrufe: über Proxy, niemals direkt</h2>
+      <p>
+        Die KI-Funktionen (Socratic Mode, Ghost Map, LaTeX OCR, Exam Session) nutzen Google-Gemini-Modelle, die über Google Vertex AI bereitgestellt und in der EU verarbeitet werden (europe-west4 NL / europe-west1 BE). Die Aufrufe laufen über einen Proxy, der den API-Schlüssel auf dem Server hält. Die Client-Geräte sehen den Schlüssel nie. Der Proxy erzwingt Rate-Limits pro Plan und protokolliert die Aufrufdauern zu Abrechnungszwecken — niemals den Canvas-Inhalt.
+      </p>
+      <p>
+        Wenn du die KI-Funktionen unter <em>Einstellungen → Datenschutz</em> deaktivierst, wird kein Canvas-Inhalt an die KI gesendet, auch nicht als Fallback für On-Device-OCR.
+      </p>
+
+      <h2>Telemetrie: mit Einwilligung, Allowlist, ohne Inhalte</h2>
+      <p>
+        Produkt-Analytics sind aus, bis du einwilligst. Wenn sie an sind, beschränken sich die Ereignisse auf eine serverseitige Allowlist (Beginn und Ende der Sitzung, Nutzung von Funktionen, KI-Aufrufe mit Dauer und Tokens — nie Inhalte). Sie tragen eine zufällige Sitzungs-ID und die Kennung deines Kontos, damit du deine Telemetrie sehen und löschen kannst. Absturzberichte (Sentry, eine eigene Einwilligung) erhalten nur einen SHA-256-Hash dieser Kennung. Ein Widerruf löscht die mit deinem Konto erhobene Telemetrie; in jedem Fall bleiben Ereignisse höchstens 180 Tage.
+      </p>
+
+      <h2>Datenwiederherstellung</h2>
+      <p>
+        Wechselst du das Handy oder installierst neu und stellst ein System-Backup wieder her, kommen die Datenbank und ihr Schlüssel zusammen zurück, und deine Canvas öffnen sich so, wie sie beim letzten System-Backup waren. Sie kommen nicht zurück, wenn das System-Backup aus ist, auf Android ohne Google Play-Dienste oder mit App-Daten über der 25-MB-Grenze des Backups, wenn du die App-Daten löschst oder ohne Wiederherstellung deinstallierst. Dann bleibt die lokale Datenbank unlesbar — für dich wie für uns — und der Weg zur Wiederherstellung ist Zwischen deinen Geräten synchronisieren: Melde dich auf dem neuen Gerät an, und deine synchronisierten Canvas kommen zurück. Es gibt keine eigene Sync-Passphrase, die du dir merken oder verlieren könntest.
+      </p>
+
+      <h2>Responsible Disclosure</h2>
+      <p>
+        Sicherheitsforscher sind willkommen. Melde Schwachstellen an <a href={`mailto:${SITE.company.securityEmail}`}>{SITE.company.securityEmail}</a>. Wir antworten innerhalb von 5 Werktagen. Es gibt kein Bug-Bounty-Programm.
+      </p>
+      <p>
+        Scope: die Fluera-App (alle Plattformen), der Sync-Dienst, der KI-Proxy und diese Marketing-Website. Außerhalb des Scopes: Drittanbieter (Supabase, Google, Apple, Sentry, RevenueCat) — melde dort den jeweiligen Anbietern.
+      </p>
+
+      <h2>Externe Audits</h2>
+      <p>
+        Fluera hat derzeit weder SOC-2- noch ISO-27001-Zertifizierungen. Sie stehen auf der Enterprise-Roadmap und werden bei Abschluss öffentlich angekündigt. Wir ziehen es vor, keine Kontrollen zu deklarieren, die wir nicht unabhängig verifizieren.
+      </p>
+      <p>
+        Die <a href="/de/security/sub-processors">Liste der Auftragsverarbeiter</a> ist öffentlich und aktuell. Das Data Processing Agreement ist auf Anfrage unter <a href={`mailto:${SITE.company.privacyEmail}`}>{SITE.company.privacyEmail}</a> verfügbar.
+      </p>
+
+    </div>
+  </article>
+
+  <section class="py-16 border-t border-white/[0.04] bg-ink-900/40">
+    <div class="container-narrow text-center">
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/de/security/sub-processors" class="btn-secondary">Auftragsverarbeiter →</a>
+        <a href="/de/contact" class="btn-primary">Über die Einführung sprechen</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

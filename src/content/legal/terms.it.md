@@ -3,44 +3,44 @@ lang: "it"
 slug: "terms"
 title: "Termini e Condizioni d'uso"
 versione: "1.6"
-aggiornato: "17 dicembre 2026"
-sommario: "I presenti Termini e Condizioni d'uso (i \"**Termini**\") disciplinano l'accesso e l'utilizzo dell'applicazione Stilera e dei servizi correlati. L'utilizzo del servizio implica l'accettazione integrale dei presenti Termini."
+aggiornato: "25 ottobre 2026"
+sommario: "I presenti Termini e Condizioni d'uso (i \"**Termini**\") disciplinano l'accesso e l'utilizzo dell'applicazione Fluera e dei servizi correlati. L'utilizzo del servizio implica l'accettazione integrale dei presenti Termini."
 fonte: "Fluera/assets/legal/terms_it.md"
 ---
-<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
+<!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è Fluera/assets/legal/terms_it.md, il testo che l'app mostra. -->
 
 
 ## 1. Fornitore del servizio
 
-Stilera è un servizio fornito da:
+Fluera è un servizio fornito da:
 
-- **Fornitore:** Lorenco Shametaj (persona fisica; "Stilera" è il marchio/prodotto — società in corso di costituzione)
+- **Fornitore:** Lorenco Shametaj (persona fisica; "Fluera" è il marchio/prodotto — società in corso di costituzione)
 - **Indirizzo:** `Via Boccaccio 44, 35128 Padova (PD), Italia`
 - **P.IVA / C.F.:** non ancora attribuita (da inserire alla costituzione)
 - **Email di contatto:** support@fluera.dev
 
 ## 2. Accettazione dei Termini
 
-L'utilizzo dell'applicazione Stilera e del sito stilera.app implica l'accettazione integrale e senza riserve dei presenti Termini. Qualora l'utente non intenda accettarli, è pregato di non utilizzare il servizio.
+L'utilizzo dell'applicazione Fluera e del sito fluera.dev implica l'accettazione integrale e senza riserve dei presenti Termini. Qualora l'utente non intenda accettarli, è pregato di non utilizzare il servizio.
 
 I presenti Termini costituiscono, unitamente alla Privacy Policy, l'accordo completo tra l'utente e il Fornitore.
 
 ## 3. Descrizione del servizio
 
-Stilera è un'applicazione multipiattaforma per prendere appunti su canvas infinito, con funzioni di intelligenza artificiale (Socratic Mode, Ghost Map, LaTeX OCR, Exam Session) basate sui principi della scienza cognitiva dell'apprendimento (spaced repetition, retrieval practice, productive failure).
+Fluera è un'applicazione multipiattaforma per prendere appunti su canvas infinito, con funzioni di intelligenza artificiale (Socratic Mode, Ghost Map, LaTeX OCR, Exam Session) basate sui principi della scienza cognitiva dell'apprendimento (spaced repetition, retrieval practice, productive failure).
 
 Disponibile per Android, iOS, macOS, Windows, Linux e Web. Alcune funzioni richiedono Internet; altre (disegno, canvas locale) sono offline.
 
 ## 4. Account utente
 
 ### 4.1 Creazione
-È possibile usare Stilera senza account ("sessione anonima") con dati solo locali. Per Cloud Sync e piani a pagamento serve un account o autenticazione via Google / Apple.
+È possibile usare Fluera senza account ("sessione anonima") con dati solo locali. Per Cloud Sync e piani a pagamento serve un account o autenticazione via Google / Apple.
 
 ### 4.2 Sicurezza delle credenziali
 L'utente è responsabile della riservatezza delle credenziali e di tutte le attività via account. Deve comunicare tempestivamente qualsiasi uso non autorizzato.
 
 ### 4.3 Età minima
-**Utilizzando Stilera dichiari di avere almeno 16 anni.** Se hai meno di 16 anni, non puoi creare un account né utilizzare il Servizio. Per gli utenti tra 16 e 18 anni, l'uso può richiedere il consenso del genitore o tutore secondo la legge applicabile (DLgs 196/2003 art. 2-quinquies in Italia; età minima di consenso digitale in altri ordinamenti UE).
+**Utilizzando Fluera dichiari di avere almeno 16 anni.** Se hai meno di 16 anni, non puoi creare un account né utilizzare il Servizio. Per gli utenti tra 16 e 18 anni, l'uso può richiedere il consenso del genitore o tutore secondo la legge applicabile (DLgs 196/2003 art. 2-quinquies in Italia; età minima di consenso digitale in altri ordinamenti UE).
 
 Se veniamo a conoscenza di un account creato da un minore di 16 anni, l'account viene sospeso e cancellato entro 30 giorni. Per segnalare un uso non conforme, scrivici a `support@fluera.dev`.
 
@@ -54,11 +54,11 @@ La licenza **non comprende**:
 - Rimuovere o alterare avvisi di copyright o marchi
 - Utilizzare l'app per attività illecite
 
-Questo non riguarda i canali scelti dal Fornitore: Stilera è distribuita dagli store e da Flathub (flathub.org), che il Fornitore autorizza a ospitare e redistribuire i pacchetti dell'applicazione senza modifiche.
+Questo non riguarda i canali scelti dal Fornitore: Fluera è distribuita dagli store e da Flathub (flathub.org), che il Fornitore autorizza a ospitare e redistribuire i pacchetti dell'applicazione senza modifiche.
 
 ## 6. Contenuti dell'utente
 
-L'utente mantiene ogni diritto di proprietà intellettuale sui contenuti creati con Stilera. Questa sezione concede una licenza, non un trasferimento della titolarità.
+L'utente mantiene ogni diritto di proprietà intellettuale sui contenuti creati con Fluera. Questa sezione concede una licenza, non un trasferimento della titolarità.
 
 La licenza si attiva **solo per i contenuti che l'utente sceglie di caricare**, e per il tempo in cui restano caricati (più un breve periodo tecnico successivo per cache, backup e copie già consegnate a chi le ha ricevute). Ciò avviene in tre casi:
 
@@ -119,9 +119,7 @@ Le funzioni AI usano modelli di Google Gemini, erogati tramite Google Vertex AI 
 ## 8. Abbonamenti e pagamenti
 
 ### 8.1 Piani
-Stilera ha un piano Free e tre abbonamenti: **Stilera Ovunque** (più spazio per i canvas sincronizzati fra i dispositivi; solo annuale), **Stilera Mentore** (le funzioni AI del §7; mensile o annuale) e **Stilera Ovunque + Mentore** (i due insieme; annuale). Il piano Free non include le funzioni AI. Chi ha Mentore, fuori dalla prova, può aggiungere quota con i pacchetti **Spark**: acquisti singoli, senza rinnovo, che restano finché non sono usati, anche dopo la disdetta di Mentore. Dettagli (prezzo, funzioni, limiti) sono visibili in-app nella schermata dei piani. I prezzi variano per regione secondo le regole degli app store. Ci si abbona dall'app su telefono o tablet; con lo stesso account il piano vale anche sul computer. Con il piano Free, e con Stilera Ovunque senza Mentore, si possono fare 4 sbobine nuove ogni mese di calendario; con Mentore, anche nella prova, sono illimitate. Registrare e trascrivere una lezione non si contano, e rifare la sbobina di una lezione già contata non conta di nuovo (cfr. Privacy Policy §2.7).
-
-**Prova di Mentore.** Stilera Mentore si può provare gratis per 14 giorni, solo se lo store (App Store o Google Play) offre la prova all'account dell'utente. Alla fine della prova l'abbonamento si rinnova a pagamento, al prezzo mostrato prima della conferma, salvo disdetta nello store prima della fine della prova (cfr. 8.2 e 8.3).
+Fluera ha un piano Free e piani a pagamento (Essential, Plus, Pro). Dettagli (prezzo, funzioni, limiti) sono visibili in-app nella schermata di upgrade. I prezzi variano per regione secondo le regole degli app store.
 
 ### 8.2 Addebito e rinnovo
 Gli abbonamenti sono gestiti via Apple App Store, Google Play Store o RevenueCat. Pagamento al momento della conferma; rinnovo automatico salvo disdetta almeno 24 ore prima della fine del periodo.

@@ -1,0 +1,107 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import { SITE } from "@/lib/site";
+---
+
+<BaseLayout
+  title="Beveiligingsarchitectuur"
+  description="Hoe Fluera je canvassen in rust en tijdens transport versleutelt, en hoe cloud sync werkt. sqlite3mc, TLS, sync op EU-infrastructuur, opt-in telemetrie."
+  locale="nl"
+>
+  <PageHero
+    kicker="Architectuur"
+    title="Hoe Fluera je canvassen beschermt."
+    description={`Deze pagina beschrijft het beveiligingsmodel op het niveau dat een technisch lezer — security officer, CISO van een universiteit, nieuwsgierige dev — verwacht. Voor de niet-technische samenvatting: begin op <a href="/nl/security">/nl/security</a>.`}
+    breadcrumb={{ label: "Beveiliging", href: "/nl/security" }}
+  />
+
+  <article class="py-16 md:py-20 border-b border-white/[0.04]">
+    <div class="container-prose prose-v2">
+
+      <h2>Threat model</h2>
+      <p>
+        We gaan uit van diefstal van het apparaat, netwerkonderschepping en accidentele blootstelling via backup of cloud sync. We gaan ervan uit dat gebruikersgegevens gecompromitteerd kunnen raken. We gaan <em>niet</em> uit van statelijke tegenstanders met fysieke toegang tot ontgrendelde apparaten — Fluera is geen geheimhoudingstool, het is een studietool.
+      </p>
+      <p>Binnen dat model gelden drie garanties:</p>
+      <ul>
+        <li><strong>De lokale database is onleesbaar zonder de sleutel.</strong> Een gestolen apparaat levert een versleutelde database op. Foto's, pdf's en audio van colleges beschermt het besturingssysteem, niet die sleutel.</li>
+        <li><strong>Gesynchroniseerde data zijn versleuteld in transit en in rust op EU-infrastructuur.</strong> Cloud sync is niet end-to-end versleuteld: als verwerkingsverantwoordelijke kan Fluera de gesynchroniseerde inhoud benaderen. We verkopen je inhoud nooit en gebruiken die nooit voor advertenties.</li>
+        <li><strong>Telemetrie alleen met toestemming en nooit met inhoud.</strong> Ze is gekoppeld aan de ID van je account, zodat je haar kunt zien en wissen: ze is niet anoniem.</li>
+      </ul>
+
+      <h2>In rust: sqlite3mc, sleutel van 256 bits</h2>
+      <p>
+        De lokale SQLite-database met je canvassen — streken, tekst, formules, je studie — is versleuteld met SQLite3 Multiple Ciphers (sqlite3mc) in het schema ChaCha20-Poly1305: elke pagina van de database is versleuteld en geauthenticeerd. Foto's, pdf's en audio van colleges staan als bestanden in de privémap van de app: het besturingssysteem beschermt ze, niet deze sleutel.
+      </p>
+      <p>
+        De sleutel bestaat uit 256 willekeurige bits, gemaakt op je apparaat en bewaard in de beveiligde sleutelopslag van het platform — Keychain op iOS/macOS, Keystore op Android, DPAPI op Windows, libsecret op Linux. Het is een ruwe sleutel, niet afgeleid van het wachtwoord van je account, en hij wordt nooit naar de servers van Fluera gestuurd. Zodat een nieuwe telefoon je je canvassen niet kost, staat er een kopie in de versleutelde systeemback-up: op Android in Block Store, in je Google-account bewaard alleen als die back-up end-to-end versleuteld is met je schermvergrendeling; op iOS in de versleutelde back-up van iCloud of de Finder.
+      </p>
+
+      <h2>Tijdens transport: TLS</h2>
+      <p>
+        Het verkeer tussen de app en onze diensten — inloggen, sync, de AI-proxy — gaat via HTTPS (TLS).
+      </p>
+
+      <h2>Sync tussen apparaten: één schakelaar voor het account</h2>
+      <p>
+        <em>Synchroniseren tussen je apparaten</em> is één schakelaar voor het hele account (Instellingen → Gegevens en synchronisatie), uit tot je hem aanzet, en vraagt het Cloud-abonnement. Je canvassen staan op Supabase (EU-regio, eu-north-1), versleuteld tijdens transport met TLS en in rust op infrastructuurniveau. De sync is <em>niet</em> end-to-end versleuteld: Fluera kan als verwerkingsverantwoordelijke technisch bij gesynchroniseerde inhoud. We verkopen die nooit en gebruiken die nooit voor advertenties. De uitzondering zijn de browservouwen: die reizen end-to-end versleuteld.
+      </p>
+      <p>
+        Een canvas wordt op één apparaat tegelijk beschreven: op de andere opent hij alleen-lezen tot je op <em>Hier schrijven</em> tikt. Is hetzelfde canvas offline op twee apparaten veranderd, dan wordt niets overschreven: het ontbrekende werk blijft als apart canvas in de galerij staan, om met de hand samen te voegen. De volledige gids: <a href="/nl/docs/cloud-sync">Synchroniseren tussen je apparaten</a>.
+      </p>
+      <p>
+        Een geëxporteerd <code>.fluera</code>-bestand is niet versleuteld: behandel het als elk ander bestand. De opdracht <em>Versleutelde back-up</em> schrijft een <code>.fluerabackup</code>-bestand, verzegeld met AES-256-GCM met een sleutel in de sleutelopslag van dit apparaat; het opent alleen op een apparaat dat die sleutel heeft.
+      </p>
+
+      <h2>Realtime samenwerking: via de server, niet end-to-end</h2>
+      <p>
+        Realtime samenwerking loopt via Supabase Realtime. Ze is tijdens transport versleuteld met TLS, maar <em>niet</em> end-to-end versleuteld: de streken die in een sessie worden uitgewisseld, gaan via de server, die ze kan lezen.
+      </p>
+
+      <h2>AI-aanroepen: via proxy, nooit direct</h2>
+      <p>
+        Aanroepen naar Google Gemini-modellen (Socratic Mode, Ghost Map, LaTeX OCR, Exam Session) worden geserveerd via Google Vertex AI en verwerkt in de EU (europe-west4 NL / europe-west1 BE). Ze lopen via een proxy die de inloggegevens op de server bewaart. Cliënt-apparaten zien de sleutel nooit. De proxy past rate limiting toe per plan en logt de duur van de calls voor accounting — nooit de inhoud van het canvas.
+      </p>
+      <p>
+        Als je de AI-functies uitschakelt in <em>Instellingen → Privacy</em>, wordt geen canvasinhoud naar de AI gestuurd, ook niet als fallback voor on-device OCR.
+      </p>
+
+      <h2>Telemetrie: met toestemming, allowlist, zonder inhoud</h2>
+      <p>
+        Productanalytics staan uit tot je toestemming geeft. Staan ze aan, dan blijven de events beperkt tot een allowlist op de server (begin en einde van de sessie, gebruik van functies, AI-aanroepen met duur en tokens — nooit inhoud). Ze dragen een willekeurige sessie-ID en de ID van je account, zodat je je eigen telemetrie kunt zien en wissen. Crashrapporten (Sentry, een aparte toestemming) krijgen alleen een SHA-256-hash van die ID. Intrekken van de toestemming wist de telemetrie die met je account is verzameld; events blijven hoe dan ook maximaal 180 dagen.
+      </p>
+
+      <h2>Gegevensherstel</h2>
+      <p>
+        Als je van telefoon wisselt of opnieuw installeert en een systeemback-up terugzet, komen de database en de sleutel samen terug en openen je canvassen zoals ze bij de laatste systeemback-up waren. Ze komen niet terug als de systeemback-up uit staat, op Android zonder Google Play-services of met appdata boven de grens van 25 MB van de back-up, als je de appgegevens wist of zonder terugzetten verwijdert. Dan blijft de lokale database onleesbaar — voor jou en voor ons — en is Synchroniseren tussen je apparaten de weg terug: log in op het nieuwe apparaat en je gesynchroniseerde canvassen komen terug. Er is geen aparte sync-wachtwoordzin om te onthouden of te verliezen.
+      </p>
+
+      <h2>Responsible disclosure</h2>
+      <p>
+        Beveiligingsonderzoekers zijn welkom. Meld kwetsbaarheden bij <a href={`mailto:${SITE.company.securityEmail}`}>{SITE.company.securityEmail}</a>. We antwoorden binnen 5 werkdagen. Er is geen bug-bountyprogramma.
+      </p>
+      <p>
+        Scope: de Fluera-app (alle platformen), de sync-service, de AI-proxy en deze marketingsite. Buiten scope: third-party services (Supabase, Google, Apple, Sentry, RevenueCat) — meld die bij de betreffende vendors.
+      </p>
+
+      <h2>Externe audits</h2>
+      <p>
+        Fluera heeft op dit moment geen SOC 2- of ISO 27001-certificering. Beide staan op de enterprise roadmap en worden publiekelijk aangekondigd zodra ze afgerond zijn. We verklaren liever geen controles die we niet onafhankelijk hebben geverifieerd.
+      </p>
+      <p>
+        De <a href="/nl/security/sub-processors">lijst met subverwerkers</a> is openbaar en up-to-date. De Data Processing Agreement is op aanvraag beschikbaar via <a href={`mailto:${SITE.company.privacyEmail}`}>{SITE.company.privacyEmail}</a>.
+      </p>
+
+    </div>
+  </article>
+
+  <section class="py-16 border-t border-white/[0.04] bg-ink-900/40">
+    <div class="container-narrow text-center">
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/nl/security/sub-processors" class="btn-secondary">Subverwerkers →</a>
+        <a href="/nl/contact" class="btn-primary">Praat over implementatie</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

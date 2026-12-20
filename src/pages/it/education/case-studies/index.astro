@@ -1,0 +1,60 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+---
+
+<BaseLayout
+  title="Case study istituzionali"
+  description="Non abbiamo ancora fatto un pilota. Questa pagina resta vuota finché uno non supera tre condizioni che abbiamo scritto in anticipo."
+  locale="it"
+>
+
+  <PageHero
+    kicker="Case study"
+    title="Nessun case study.<br />È la risposta onesta."
+    description="Non abbiamo ancora fatto un pilota. Invece di riempire questa pagina con qualcosa che sembra una prova e non lo è, ecco le tre condizioni che un pilota deve superare prima che qui compaia qualsiasi cosa — scritte prima, così potete chiedercene conto."
+    breadcrumb={{ label: "Istituzioni", href: "/it/education" }}
+  />
+
+  <section class="py-20 md:py-24 border-b border-white/[0.04]">
+    <div class="container-site max-w-4xl">
+      <div class="grid md:grid-cols-3 gap-4">
+        <article class="card p-7">
+          <h2 class="font-serif text-xl text-paper-100 mb-2">Un semestre intero</h2>
+          <p class="text-sm text-paper-300">
+            Non una demo, non due settimane di prova. Una classe usa Fluera per un semestre completo, esami inclusi, prima che ne scriviamo una riga.
+          </p>
+        </article>
+        <article class="card p-7">
+          <h2 class="font-serif text-xl text-paper-100 mb-2">La firma del docente</h2>
+          <p class="text-sm text-paper-300">
+            Il professore legge quello che abbiamo scritto e lo approva prima che vada online. Se non è d'accordo con la nostra lettura del suo corso, non si pubblica.
+          </p>
+        </article>
+        <article class="card p-7">
+          <h2 class="font-serif text-xl text-paper-100 mb-2">Numeri anonimi e verificati</h2>
+          <p class="text-sm text-paper-300">
+            Aggregati, anonimizzati e controllati. Nessun aneddoto scelto da noi, nessuna citazione senza il contesto intero.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-12 p-6 rounded-2xl border border-accent-ink/30 bg-accent-ink/[0.05] max-w-3xl">
+        <h2 class="font-serif text-xl text-paper-50 mb-2">Vuoi essere il primo?</h2>
+        <p class="text-sm text-paper-200 mb-4 leading-relaxed">
+          Facciamo un pilota per semestre — una classe, un semestre, gratis. In cambio chiediamo un riscontro strutturato e la possibilità di pubblicare un case study anonimo alla fine, alle tre condizioni qui sopra.
+        </p>
+        <a href="/contact/sales" class="btn-primary">Parliamo di un pilota →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 border-t border-white/[0.04] bg-ink-900/40">
+    <div class="container-narrow text-center">
+      <p class="text-sm text-ink-500 max-w-xl mx-auto">
+        Perché questa pagina è vuota? Perché un case study con numeri veri richiede tempo per essere raccolto onestamente — e pubblicare «case study» da aneddoti scelti dal fornitore è esattamente il genere di contenuto che non vogliamo produrre. Una pagina vuota è la versione di questa pagina che possiamo difendere.
+      </p>
+    </div>
+  </section>
+
+</BaseLayout>

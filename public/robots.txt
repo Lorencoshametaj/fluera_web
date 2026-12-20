@@ -8,7 +8,7 @@
 #
 # /_astro/ is NOT disallowed either (2026-09-27). Every page loads its CSS
 # and its images from there (/it/: 2 .css + 2 .webp): blocking it meant
-# Google rendered the site without styles and could not index the images
+# Google rendered fluera.dev without styles and could not index the images
 # — Google's own guidance is never to block CSS/JS. The file names carry a
 # content hash, so crawling them costs nothing.
 User-agent: *
@@ -16,4 +16,4 @@ Allow: /
 Disallow: /api/
 Disallow: /*?*utm_
 
-Sitemap: https://stilera.app/sitemap-index.xml
+Sitemap: https://fluera.dev/sitemap-index.xml

@@ -1,0 +1,43 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PremiumHome from "@/components/PremiumHome.astro";
+import { SITE } from "@/lib/site";
+import home from "@/data/home/ja";
+import pricing from "@/data/pricing/ja";
+import copy from "@/data/homeCopy/ja";
+
+const description = "学ぶためのキャンバス。ノートアプリではありません。Fluera は手書きのノートを学びの生きた地図に変え、記憶が薄れる前にあなたを問い直します。";
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: SITE.name,
+  applicationCategory: ["EducationalApplication", "ProductivityApplication"],
+  operatingSystem: "iOS, iPadOS, Android, macOS, Windows, Linux, Web",
+  description,
+  url: `${SITE.url}/ja/`,
+  audience: [
+    { "@type": "EducationalAudience", educationalRole: "student" },
+    { "@type": "Audience", audienceType: "knowledge worker" },
+    { "@type": "EducationalAudience", educationalRole: "teacher" },
+  ],
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+},
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Fluera",
+    url: "https://fluera.dev/",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Fluera",
+    url: "https://fluera.dev/",
+    logo: "https://fluera.dev/press/logo-full.png",
+  },
+];
+---
+
+<BaseLayout title="Fluera — あなたを問い直すデジタルノート" description={description} jsonLd={jsonLd} locale="ja">
+  <PremiumHome locale="ja" home={home} pricing={pricing} copy={copy} />
+</BaseLayout>

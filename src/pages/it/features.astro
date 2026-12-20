@@ -1,14 +1,4 @@
 ---
-// «Cosa puoi fare» (queue 300, 18/12/2026): every feature switched on today,
-// with its plan. Until then /it/features/ was a retired path to the home.
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import FeaturesPage from "@/components/FeaturesPage.astro";
-import home from "@/data/twoActHome/it";
-import copy from "@/data/features/it";
+import FeatureIndexPage from "@/components/FeatureIndexPage.astro";
 ---
-
-<BaseLayout title={copy.meta.title} description={copy.meta.description} locale="it" bodyClass="th-body" alternates={{ en: "/features/", it: "/it/features/" }}>
-  <main id="main-content" tabindex="-1">
-    <FeaturesPage locale="it" copy={copy} home={home} />
-  </main>
-</BaseLayout>
+<FeatureIndexPage locale="it" />

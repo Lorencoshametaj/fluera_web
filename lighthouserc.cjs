@@ -21,11 +21,27 @@ module.exports = {
       numberOfRuns: 3,
       // Trailing slashes: the built pages live at /path/index.html, so the
       // slashless form is a 301 — auditing it fails the `redirects` assertion
-      // for a defect the page doesn't have. Since 14/12/2026 the site is the two
-      // homes; the legal texts are noindex by design (they would fail the SEO
-      // category for the noindex they are meant to carry) and every other
-      // address is a redirect stub to a home.
-      url: ["/", "/it/"],
+      // for a defect the page doesn't have. (/engine IS a redirect to /, so
+      // auditing it as a page only measures the redirect stub — dropped.)
+      url: [
+        "/",
+        "/pricing/",
+        "/beta/",
+        "/security/",
+        "/security/architecture/",
+        "/science/",
+        "/features/",
+        "/features/ghost-map/",
+        "/education/",
+        "/about/",
+        "/docs/",
+        "/docs/welcome/",
+        "/blog/",
+        "/blog/case-against-highlighters/",
+        "/changelog/",
+        "/manifesto/",
+        "/research/",
+      ],
       settings: {
         // Emulated throttling that matches Lighthouse defaults (mobile 4G).
         // Swap to "simulate" if you want the legacy engine.
@@ -54,7 +70,7 @@ module.exports = {
         "categories:seo":             ["error", { minScore: 0.95 }],
 
         // ─── Relax audits that are environment-dependent ────────────────
-        // Static build on GitHub Pages: no CSP/HSTS headers to set here.
+        // Static build + Vercel headers means real CSP/HSTS lives there, not here.
         "csp-xss":                    "off",
         "uses-http2":                 "off",
         "uses-long-cache-ttl":        "off",

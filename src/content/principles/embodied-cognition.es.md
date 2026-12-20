@@ -1,0 +1,15 @@
+---
+lang: "es"
+title: "Cognición encarnada"
+shortDescription: "El pensamiento no es un fenómeno puramente cerebral. Cuerpo, gesto, acción motora e interacción con el entorno son constituyentes de los procesos cognitivos, no accesorios."
+keyYear: "1999"
+fieldOfStudy: embodiment
+primaryAuthors: [van-der-meer, flanigan]
+appliedInFeatures: [memory-palace, ghost-map]
+evidenceStrength: strong
+order: 21
+---
+
+Lawrence Barsalou (1999), Margaret Wilson (2002) y Susan Goldin-Meadow (2003) construyeron el caso moderno: la cognición está encarnada. Quien gesticula mientras resuelve un problema rinde mejor. Los conceptos abstractos están anclados en la experiencia sensoriomotora. La mano no es periférica al cerebro — es parte del sistema.
+
+La insistencia de Fluera en la pluma — doce brush engines, tracking de presión e inclinación, tinta de baja latencia en hardware compatible — es la tesis de la cognición encarnada tomada en serio. La mano se queda en el loop porque la mano es parte del pensamiento.

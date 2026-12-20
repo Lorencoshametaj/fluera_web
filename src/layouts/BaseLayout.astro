@@ -1,13 +1,10 @@
 ---
-/**
- * The document shell of every page: <html>, <head> and the body. It brings
- * no navigation of its own — the home (TwoActHome) and the other pages
- * (PaperFrame: legal pages, 404) each bring their header and footer. The old
- * site's Nav, Footer and locale banner left with it on 14/12/2026.
- */
 import "@/styles/global.css";
 import Head from "@/components/Head.astro";
-import type { Locale } from "@/lib/i18n";
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import LocaleBanner from "@/components/LocaleBanner.astro";
+import { localeFromPathname, t, type Locale } from "@/lib/i18n";
 
 export interface Props {
   title: string;
@@ -16,21 +13,77 @@ export interface Props {
   noIndex?: boolean;
   canonical?: string;
   locale?: Locale;
+  hideChrome?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   bodyClass?: string;
-  /** Per-locale URLs of this page's real translations (hreflang). */
+  /** Per-locale URLs of this page's real translations. Shared by Head (hreflang)
+   *  and Nav (language switcher) so neither invents a URL that doesn't exist. */
   alternates?: Partial<Record<Locale, string>>;
 }
 
-const { locale = "en", bodyClass = "", alternates, ...headProps } = Astro.props;
+const detectedLocale = localeFromPathname(Astro.url.pathname);
+const { locale = detectedLocale, hideChrome = false, bodyClass = "", alternates, ...headProps } = Astro.props;
+
+// RTL locales — set on <html dir="rtl"> so logical properties flip the layout.
+// Logical Tailwind classes (ps-*, pe-*, ms-*, me-*, start-*, end-*, text-start,
+// text-end, border-s-*, border-e-*, rounded-s-*, rounded-e-*) automatically
+// mirror under dir="rtl". Physical classes (pl-*, mr-*, left-*, etc.) do NOT.
+const RTL_LOCALES = new Set<Locale>(["ar" as Locale, "he" as Locale, "fa" as Locale, "ur" as Locale]);
+const dir = RTL_LOCALES.has(locale) ? "rtl" : "ltr";
 ---
 
 <!doctype html>
-<html lang={locale} dir="ltr" class="scroll-smooth">
+<html lang={locale} dir={dir} class="scroll-smooth">
   <head>
-    <Head {...headProps} alternates={alternates} locale={locale} />
+    <Head {...headProps} alternates={alternates} locale={locale} localeBannerBoot={!hideChrome} />
+    {locale === "ar" && (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+      </>
+    )}
   </head>
   <body class={`min-h-screen bg-ink-950 text-paper-100 antialiased overflow-x-hidden ${bodyClass}`}>
-    <slot />
+    {!hideChrome && (
+      <a href="#main-content" class="skip-link">{t("nav.skipToContent", locale)}</a>
+    )}
+    {!hideChrome && <Nav alternates={alternates} />}
+    {!hideChrome && <LocaleBanner alternates={alternates} />}
+    <main id="main-content" class={hideChrome ? "" : "pt-16"} tabindex="-1">
+      <slot />
+    </main>
+    {!hideChrome && <Footer />}
+
+    <style is:global>
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        inset-inline-start: 1rem;
+        z-index: 100;
+        padding: 0.75rem 1.25rem;
+        background: theme("colors.accent.ink");
+        color: theme("colors.paper.50");
+        border-radius: 0.5rem;
+        font-family: theme("fontFamily.sans");
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: top 0.15s ease-out;
+      }
+      .skip-link:focus-visible {
+        top: 1rem;
+        outline: 2px solid theme("colors.accent.glow");
+        outline-offset: 2px;
+      }
+      main:focus-visible {
+        outline: none;
+      }
+
+      /* ── Light-theme overrides for scoped layout styles ──────────────────── */
+      html.light .skip-link:focus-visible {
+        outline-color: #2563eb;
+      }
+    </style>
   </body>
 </html>

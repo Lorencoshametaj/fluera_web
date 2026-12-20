@@ -9,31 +9,83 @@ import { fileURLToPath } from "node:url";
 // ── i18n configuration ───────────────────────────────────────────────────
 // Locales must match the JSON files in src/locales/ and the Locale union
 // in src/lib/i18n.ts. Default locale is served at root (no prefix).
-// Italian is served at /it/.
+// Other locales are served at /{locale}/.
+//
+// Target rollout (per memory/project_i18n_target_languages.md):
+//   Tier 1: en, it (live), es, pt-br, fr, de, ja, ko, hi, ar
+//   Tier 2: nl, pl, sv, da, no, fi
 const DEFAULT_LOCALE = "en";
-// 14/12/2026: the site is the two-act home in English and Italian and
-// nothing else. The old multi-page site (16 languages) is gone.
-const LOCALES = ["en", "it"];
+const LOCALES = ["en", "it", "es", "pt-br", "fr", "de", "ja", "ko", "hi", "pl", "ar", "nl", "sv", "da", "no", "fi"];
 
-/**
- * Every address the old site served (measured on its last build, 14/12/2026)
- * lands on the new home: /it/… on the Italian one, everything else on the
- * English one. Three go to the section that answers them: beta and download
- * to the download section, pricing to the plans.
- */
-const RETIRED_PATHS = JSON.parse(readFileSync("./src/data/retired-paths.json", "utf8"));
-const SECTION = {
-  en: { beta: "download", download: "download", pricing: "pricing" },
-  it: { beta: "scarica", download: "scarica", pricing: "prezzi" },
+// ── Build URL → lastmod map for sitemap.serialize() ──────────────────────
+// Walk content collections at config-time, extract publishedAt/updatedAt from
+// frontmatter, and map them to their public URLs so the sitemap emits
+// <lastmod> tags. Used downstream by integrations.sitemap.serialize().
+const COLLECTION_TO_ROUTE = {
+  blog: "blog",
+  features: "features",
+  principles: "science/principles",
+  authors: "science/authors",
+  docs: "docs",
 };
-function homeFor(path) {
-  const lang = path === "/it" || path.startsWith("/it/") ? "it" : "en";
-  const home = lang === "it" ? "/it/" : "/";
-  const last = path.replace(/\/$/, "").split("/").pop();
-  const section = SECTION[lang][last];
-  return section ? `${home}#${section}` : home;
+
+function parseFrontmatterDate(raw) {
+  // Pull updatedAt first, else publishedAt. Frontmatter lines look like:
+  //   updatedAt: 2026-05-12
+  //   publishedAt: 2026-04-16
+  const fmEnd = raw.indexOf("---", 4);
+  if (fmEnd === -1) return null;
+  const fm = raw.slice(0, fmEnd);
+  const updatedMatch = fm.match(/^updatedAt:\s*["']?([0-9T:\-.Z+]+)["']?$/m);
+  if (updatedMatch) return new Date(updatedMatch[1]);
+  const publishedMatch = fm.match(/^publishedAt:\s*["']?([0-9T:\-.Z+]+)["']?$/m);
+  if (publishedMatch) return new Date(publishedMatch[1]);
+  return null;
 }
 
+function buildLastmodMap() {
+  const map = new Map();
+  for (const [collection, route] of Object.entries(COLLECTION_TO_ROUTE)) {
+    const dir = `./src/content/${collection}`;
+    let entries;
+    try {
+      entries = readdirSync(dir);
+    } catch {
+      continue;
+    }
+    for (const file of entries) {
+      if (!/\.(md|mdx)$/.test(file)) continue;
+      const fullPath = join(dir, file);
+      try {
+        if (!statSync(fullPath).isFile()) continue;
+      } catch {
+        continue;
+      }
+      const raw = readFileSync(fullPath, "utf8");
+      const date = parseFrontmatterDate(raw);
+      if (!date || isNaN(date.getTime())) continue;
+      // file.id e.g. "case-against-highlighters.it" or "ghost-map"
+      const id = file.replace(/\.(md|mdx)$/, "");
+      const localeMatch = id.match(/\.([a-z-]+)$/);
+      const baseSlug = localeMatch ? id.slice(0, -1 - localeMatch[1].length) : id;
+      const locale = localeMatch ? localeMatch[1] : DEFAULT_LOCALE;
+      if (!LOCALES.includes(locale)) continue;
+      const prefix = locale === DEFAULT_LOCALE ? "" : `/${locale}`;
+      const url = `https://fluera.dev${prefix}/${route}/${baseSlug}/`;
+      const urlNoSlash = url.slice(0, -1);
+      map.set(url, date);
+      map.set(urlNoSlash, date);
+    }
+  }
+  return map;
+}
+
+// Static .astro pages have no frontmatter, so buildLastmodMap() above cannot
+// date them — 84% of the sitemap shipped with no <lastmod> at all, including
+// the home pages and /pricing/. tools/build-lastmod.mjs derives those dates
+// from the monorepo's real git history and writes .lastmod.json; the deploy
+// script carries it into the publish repo, where git history is only sync
+// commits and would date every file identically.
 function withStaticPageDates(map) {
   let raw;
   try {
@@ -44,7 +96,7 @@ function withStaticPageDates(map) {
   for (const [route, iso] of Object.entries(JSON.parse(raw))) {
     const date = new Date(iso);
     if (isNaN(date.getTime())) continue;
-    const url = `https://stilera.app${route}`;
+    const url = `https://fluera.dev${route}`;
     // Content dates win: an article's honest date is its frontmatter, not the
     // day someone restyled the template that renders it.
     if (!map.has(url)) map.set(url, date);
@@ -54,8 +106,16 @@ function withStaticPageDates(map) {
   return map;
 }
 
-const LASTMOD_MAP = withStaticPageDates(new Map());
+const LASTMOD_MAP = withStaticPageDates(buildLastmodMap());
 
+// ── Trailing-slash normalizer ────────────────────────────────────────────
+// The built site is directory-style (`/pricing/index.html`), but most source
+// hrefs are written without the slash (`/pricing`). GitHub Pages answers those
+// with a 301 to the slashed URL — one extra round-trip on every internal click
+// and a redirect flag on every audit. Rather than chase ~1.400 distinct hrefs
+// in 16 locales, rewrite them once at build time: an internal, extensionless
+// href/src gains its slash (before any #fragment or ?query). Files with an
+// extension, external URLs, mailto:, and lone "#" anchors are untouched.
 function trailingSlashNormalizer() {
   const ATTR = /(href|src)="(\/[^"]*)"/g;
   return {
@@ -95,20 +155,53 @@ function trailingSlashNormalizer() {
 }
 
 export default defineConfig({
-  // Same origin as SITE.url in src/lib/site.ts (queue 220: stilera.app).
-  site: "https://stilera.app",
+  site: "https://fluera.dev",
   output: "static",
   trailingSlash: "ignore",
   i18n: {
     defaultLocale: DEFAULT_LOCALE,
     locales: LOCALES,
     routing: {
+      // EN at root (/) without prefix; other locales under /{locale}/.
+      // When ready to flip to symmetric /{locale}/ for ALL locales, set
+      // prefixDefaultLocale: true and add a redirect from / to /en/.
       prefixDefaultLocale: false,
+      // If a localized page is missing, fall back to the default locale.
+      fallbackType: "rewrite",
     },
+    fallback: LOCALES
+      .filter((l) => l !== DEFAULT_LOCALE)
+      .reduce((acc, l) => ({ ...acc, [l]: DEFAULT_LOCALE }), {}),
   },
-  redirects: Object.fromEntries(
-    RETIRED_PATHS.map((path) => [path.replace(/\/$/, ""), homeFor(path)]),
-  ),
+  redirects: {
+    // /marketplace was renamed to /catalogue (the old name promised commerce
+    // that does not exist here). Keep the old paths resolving in every locale.
+    "/marketplace": "/catalogue",
+    ...Object.fromEntries(
+      LOCALES.filter((l) => l !== DEFAULT_LOCALE)
+        .map((l) => [`/${l}/marketplace`, `/${l}/catalogue`]),
+    ),
+    // The Mueller & Oppenheimer author page was replaced by Flanigan et al.
+    // (the 2014 study failed replication; the 2024 meta-analysis is the honest
+    // citation). The old URL is live and indexed — send it to the successor
+    // instead of letting Google and any inbound link hit a 404.
+    "/science/authors/mueller-oppenheimer": "/science/authors/flanigan",
+    ...Object.fromEntries(
+      LOCALES.filter((l) => l !== DEFAULT_LOCALE)
+        .map((l) => [
+          `/${l}/science/authors/mueller-oppenheimer`,
+          `/${l}/science/authors/flanigan`,
+        ]),
+    ),
+    "/engine": "/",
+    "/sdk": "/",
+    "/engine/docs": "/",
+    "/engine/docs/quickstart": "/",
+    "/engine/docs/cloud-adapter": "/",
+    "/engine/docs/storage-adapter": "/",
+    "/engine/docs/custom-brushes": "/",
+    "/engine/docs/fluera-canvas-config": "/",
+  },
   integrations: [
     tailwind({ applyBaseStyles: false }),
     sitemap({

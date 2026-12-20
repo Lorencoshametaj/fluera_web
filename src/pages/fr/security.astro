@@ -1,0 +1,93 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import { SITE } from "@/lib/site";
+
+const pillars = [
+  {
+    title: "Chiffrement",
+    body: "Sur ton appareil, la base de données qui contient tes canvas est chiffrée au repos avec sqlite3mc (ChaCha20-Poly1305, clé de 256 bits) ; les photos, les PDF et l'audio des cours sont des fichiers dans le dossier privé de l'app, protégés par le système d'exploitation. Un fichier .fluera exporté n'est pas chiffré ; la Sauvegarde chiffrée est scellée en AES-256-GCM. Le trafic passe en TLS. Le cloud sync n'est pas chiffré de bout en bout : les canvas synchronisés sont stockés sur une infrastructure UE (Supabase, eu-north-1), chiffrés en transit et au repos au niveau de l'infrastructure. En tant que responsable du traitement, nous pouvons techniquement accéder au contenu synchronisé — mais nous ne le vendons jamais et ne l'utilisons jamais pour la publicité.",
+  },
+  {
+    title: "Propriété des données",
+    body: "Chaque octet que tu écris est exportable en un clic : PNG, JPEG, WebP, SVG, PDF et notre format .fluera. Tes canvas vivent d'abord sur tes appareils. Le cloud est une commodité, pas une prison — le lock-in est un modèle économique que nous avons choisi de refuser.",
+  },
+  {
+    title: "RGPD par défaut",
+    body: "Fluera est hébergé sur des serveurs en Europe et conçu sur les principes du RGPD. Un Data Processing Agreement est disponible sur demande pour toute institution éducative. Export complet des données et droit à l'oubli traités sous 30 jours (généralement sous 48 heures).",
+  },
+  {
+    title: "Local-first, toujours",
+    body: "Tu peux utiliser Fluera entièrement hors ligne. La synchronisation entre tes appareils est désactivée tant que tu ne l'actives pas, et elle vaut pour tout ton compte. Sync désactivée, tes canvas restent sur l'appareil. Le reste n'en sort que comme le décrit, interrupteur par interrupteur, le guide Confidentialité et consentement IA : la télémétrie, par exemple, seulement avec ton consentement, liée à ton compte et jamais avec du contenu.",
+  },
+  {
+    title: "Ce qu'on ne fait pas",
+    body: "Nous ne diffuserons pas de publicité. Nous ne vendrons pas tes données. Nous n'entraînons pas de modèles sur tes canvas sauf si tu le choisis : les Données d'entraînement de l'IA sont désactivées tant que tu ne les actives pas. Nous ne te pisterons pas sur le web. Nous ne transmettrons pas de données à des tiers au-delà des sous-traitants nommés (listés sur la page Sous-traitants) — tous sous DPA.",
+  },
+];
+---
+
+<BaseLayout
+  title="Sécurité et confidentialité"
+  description="Base de données locale chiffrée, RGPD par défaut, serveurs en Europe, zéro ad-tech. L'architecture de sécurité de Fluera et son engagement sur la propriété des données."
+  locale="fr"
+>
+  <PageHero
+    kicker="Sécurité et confidentialité"
+    title="Chiffré en local.<br />Un cloud sync expliqué sans détour."
+    titleSize="2xl"
+    description="Chiffrement par défaut. Pas d'ad-tech. Serveurs en Europe. Export complet. La confidentialité est une contrainte de design, pas une tâche de conformité."
+    orbs
+    noise
+  />
+
+  <section class="py-20 md:py-28">
+    <div class="container-site">
+      <div class="grid md:grid-cols-2 gap-6 max-w-5xl">
+        {pillars.map((p, i) => (
+          <article class:list={["card p-8", { "md:col-span-2": pillars.length % 2 === 1 && i === pillars.length - 1 }]}>
+            <div class="eyebrow text-accent-glow mb-4">{String(i + 1).padStart(2, "0")}</div>
+            <h2 class="font-serif text-xl text-paper-50 mb-3">{p.title}</h2>
+            <p class="text-sm text-paper-200 leading-relaxed">{p.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 border-t border-white/[0.04] bg-ink-900/40">
+    <div class="container-site">
+      <div class="grid md:grid-cols-2 gap-12 max-w-5xl">
+        <div>
+          <p class="eyebrow mb-4 text-accent-glow">Responsible disclosure</p>
+          <h2 class="font-serif text-display-lg text-paper-50 mb-4">Tu as trouvé quelque chose ?</h2>
+          <p class="prose-ink mb-6">
+            Les chercheurs en sécurité sont les bienvenus. Signale les vulnérabilités à <a href={`mailto:${SITE.company.securityEmail}`}>{SITE.company.securityEmail}</a>. Nous répondons sous 5 jours ouvrés. Il n'y a pas de programme de bug bounty.
+          </p>
+          <p class="text-sm text-ink-500 italic">
+            Les règles de signalement sont aussi publiées dans /.well-known/security.txt (RFC 9116).
+          </p>
+        </div>
+        <div>
+          <p class="eyebrow mb-4 text-accent-glow">Conformité et déploiement</p>
+          <h2 class="font-serif text-display-lg text-paper-50 mb-4">Tu vas adopter Fluera dans une institution ?</h2>
+          <p class="prose-ink mb-6">
+            Universités, écoles, laboratoires de recherche : on peut te guider sur le DPA et la liste des sous-traitants. Les pilotes commencent généralement par une classe, un semestre, sans frais.
+          </p>
+          <a href="/fr/contact" class="btn-primary">Parler du déploiement →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 border-t border-white/[0.04]">
+    <div class="container-narrow text-center">
+      <p class="text-xs text-ink-500 max-w-xl mx-auto leading-relaxed">
+        Cette page couvre l'essentiel. L'architecture complète et le registre des sous-traitants vivent sur
+        <a href="/fr/security/architecture" class="text-paper-300 underline">/fr/security/architecture</a> et
+        <a href="/fr/security/sub-processors" class="text-paper-300 underline">/fr/security/sub-processors</a>. Des questions précises de conformité ? Écris à
+        <a href={`mailto:${SITE.company.securityEmail}`} class="text-paper-300 underline">{SITE.company.securityEmail}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
