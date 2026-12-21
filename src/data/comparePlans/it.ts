@@ -109,6 +109,16 @@ const copy: ComparePlansCopy = {
           values: { free: false, cloud: false, ia: true, cloud_ia: true },
         },
         {
+          label: "Il lavoro di Mentore su tutti i tuoi dispositivi",
+          note: "Sbobine, esami, titoli e ripasso: quello che fa su un dispositivo lo ritrovi sugli altri.",
+          values: {
+            free: false,
+            cloud: false,
+            ia: "Entro 500 MB, senza la voce delle lezioni",
+            cloud_ia: "Sì, con 20 o 60 GB e la voce delle lezioni",
+          },
+        },
+        {
           label: "Quota del mese",
           note: "Si ricarica il 1° del mese.",
           values: {

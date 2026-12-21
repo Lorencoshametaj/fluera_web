@@ -21,7 +21,7 @@ const legal = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/legal", generateId: preserveDotsId }),
   schema: z.object({
     lang: z.enum(["it", "en"]),
-    slug: z.enum(["privacy", "terms", "creator-terms", "content-policy"]),
+    slug: z.enum(["privacy", "terms", "creator-terms", "content-policy", "delete-account"]),
     title: z.string(),
     versione: z.string().optional(),
     aggiornato: z.string().optional(),

@@ -10,6 +10,9 @@
  *     same prices and plan names, linked from the home's pricing section
  *   - the 4 public plans, and nothing v1 doesn't ship
  *   - the two acts, clips, stills, credits, store buttons, computer download
+ *   - «What you can do» (/features/, /it/features/, queue 300): one card per
+ *     row of src/data/features/catalog.ts, each with a real picture and its
+ *     plan, linked from the home, the plans page and the menus
  *
  * Exits 0 on success, 1 on any failure (with a list of failures).
  */
@@ -190,6 +193,16 @@ console.log("\nThe English and Italian homepages are the two-act home");
     const missingClips = [...new Set(clips)].filter((src) => !fileExists(src.slice(1)));
     check(`/${page.label} home: every clip it names is shipped`, clips.length >= 22 && missingClips.length === 0,
       missingClips.join(", ") || `${clips.length} clips`);
+    // Queue 310: the demo video. The button is a link to a file that exists and
+    // every address of the video waits in a data-* attribute; what the browser
+    // really fetches is measured by check-tour-video.mjs.
+    const tourFiles = [...new Set([...markup.matchAll(/"(\/video\/home\/whole-round\.[a-z0-9.]+)"/g)].map((m) => m[1]))];
+    const tourLost = tourFiles.filter((src) => !fileExists(src.slice(1)));
+    check(`/${page.label} home: the demo video, its poster and the ${page.label} subtitles are shipped`,
+      tourFiles.length === 4 && tourFiles.includes(`/video/home/whole-round.${page.label}.vtt`) && tourLost.length === 0, tourLost.join(", ") || tourFiles.join(", "));
+    const tourEager = [...html.matchAll(/([a-z-]+)="[^"]*\/whole-round\.[^"]*"/g)].map((m) => m[1]).filter((name) => !name.startsWith("data-"));
+    check(`/${page.label} home: the demo video is named only by the button's link and by data-* attributes`,
+      tourEager.length === 1 && tourEager[0] === "href" && html.includes('<a class="tour-btn" href="/video/home/whole-round.mp4"'), tourEager.join(", "));
     // 17/12: the header's pen became the S of the «firma» logo (/img/brand/), so the brand mark counts too.
     const stills = [...markup.matchAll(/<img[^>]*src="(\/img\/(?:home|brand)\/[a-z-]+\.(?:webp|png|svg))"/g)].map((m) => m[1]);
     const missingStills = stills.filter((src) => !fileExists(src.slice(1)));
@@ -295,11 +308,70 @@ console.log("\nThe page that compares the plans (queue 248)");
   check("/en/pricing price check read the app's prices", appPrices.length === 6 && appPrices.every(([, v]) => v !== null));
 }
 
+console.log("\n«What you can do» (queue 300)");
+{
+  // Lorenco, 18/12/2026: «la pagina "Cosa puoi fare" con tutte le funzioni».
+  // Which features and plans is bound to the app by public_truth_gate.dart
+  // (P4); here: the built page shows every row, with a picture and a plan.
+  const CATALOG = resolve(__dirname, "..", "src", "data", "features", "catalog.ts");
+  const catalog = existsSync(CATALOG) ? readFileSync(CATALOG, "utf8") : "";
+  const rowIds = [...catalog.matchAll(/\{\s*id:\s*"([a-z0-9-]+)"/g)].map((m) => m[1]);
+  check("the features catalog has rows", rowIds.length >= 20, `${rowIds.length} rows`);
+  const PAGES = [
+    { route: "features/index.html", home: "index.html", pricing: "pricing/index.html", href: "/features/", priceHref: "/pricing/", label: "en", lang: 'lang="en"', ai: null },
+    { route: "it/features/index.html", home: "it/index.html", pricing: "it/pricing/index.html", href: "/it/features/", priceHref: "/it/pricing/", label: "it", lang: 'lang="it"', ai: /\bAI\b/ },
+  ];
+  for (const page of PAGES) {
+    const ok = fileExists(page.route);
+    check(`/${page.label}/features is a page in its language`, ok && read(page.route).includes(page.lang) && read(page.route).includes("<h1"));
+    if (!ok) continue;
+    const markup = read(page.route).replace(/<script[\s\S]*?<\/script>/g, "");
+    const cards = [...markup.matchAll(/<li class="ft-card"[^>]*id="[^"]*?-([a-z0-9-]+)"[\s\S]*?<\/li>/g)];
+    const lost = rowIds.filter((id) => !cards.some((m) => m[0].match(/id="([^"]+)"/)[1].endsWith(`-${id}`)));
+    check(`/${page.label}/features shows one card per catalog row`, cards.length === rowIds.length && lost.length === 0,
+      `${cards.length} cards, ${rowIds.length} rows, missing ${lost.join(", ")}`);
+    const noPicture = cards.filter((m) => {
+      const img = m[0].match(/<img[^>]*src="([^"]+)"[^>]*alt="([^"]+)"/) || m[0].match(/<img[^>]*alt="([^"]+)"[^>]*src="([^"]+)"/);
+      if (!img) return true;
+      const src = img[0].match(/src="([^"]+)"/)[1];
+      return !fileExists(src.replace(/^\//, ""));
+    });
+    check(`/${page.label}/features: every card has a picture that exists, with words for it`, cards.length > 0 && noPicture.length === 0, `${noPicture.length} without`);
+    const noPlan = cards.filter((m) => !new RegExp(`<a class="ft-pill ft-pill-(free|mentor|anywhere)" href="${page.priceHref}"`).test(m[0]));
+    check(`/${page.label}/features: every card names its plan, linked to the plans page`, cards.length > 0 && noPlan.length === 0, `${noPlan.length} without`);
+    const shown = markup.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]*>/g, " ");
+    const said = [...markup.matchAll(/\s(?:alt|title|aria-label|content|placeholder)="([^"]*)"/g)].map((m) => m[1]).join(" ");
+    const words = `${shown} ${said}`;
+    const oldName = words.match(/Fluer\w*/g) || [];
+    check(`/${page.label}/features says Stilera and never «Fluera»`, oldName.length === 0, oldName.slice(0, 4).join(", "));
+    // Queue 299 (the grade in the scale of the student's country) is not on
+    // main: the oral says «an estimated grade», never out of thirty.
+    const thirty = words.match(/\/\s?30\b|trentesim\w*|out of thirty/gi) || [];
+    check(`/${page.label}/features: no grade out of 30`, thirty.length === 0, thirty.join(", "));
+    if (page.ai) {
+      const ai = words.match(page.ai) || [];
+      check(`/${page.label}/features: «IA», never «AI»`, ai.length === 0, `${ai.length}×`);
+    }
+    const anchors = [...markup.matchAll(/<ol class="ft-index-list">([\s\S]*?)<\/ol>/g)].flatMap((m) => [...m[1].matchAll(/href="#([^"]+)"/g)].map((h) => h[1]));
+    const dead = anchors.filter((a) => !markup.includes(`<section id="${a}"`));
+    check(`/${page.label}/features: the index jumps to its 10 sections`, anchors.length === 10 && dead.length === 0, `${anchors.length} links, dead ${dead.join(", ")}`);
+    const homeHtml = read(page.home);
+    // Astro adds `data-astro-cid-…` to every tag, and the act links also carry `th-wrap`.
+    const fromHome = (homeHtml.match(new RegExp(`class="[^"]*\\bth-all\\b"[^>]*><a href="${page.href}"`, "g")) || []).length;
+    check(`/${page.label} home links «What you can do» after act 1, act 2 and «and then»`, fromHome === 3, `${fromHome}×`);
+    const navAndFoot = (homeHtml.match(new RegExp(`<a href="${page.href}"[\\s>]`, "g")) || []).length - fromHome;
+    check(`/${page.label} home has «What you can do» in the menu and the footer`, navAndFoot >= 2, `${navAndFoot}×`);
+    check(`/${page.label}/pricing links «What you can do»`, fileExists(page.pricing) && read(page.pricing).includes(`href="${page.href}"`));
+  }
+}
+
 console.log("\nThe legal texts the app and the stores link to");
 {
   // The app, the store listings and the emails link these addresses. They are
   // the copies of the app's own texts (tools/testi_legali_sul_sito.py).
-  for (const doc of ["privacy", "terms", "creator-terms", "content-policy"]) {
+  // delete-account (21/12/2026) is the address Google Play's «Data safety»
+  // links: deleting the account without the app.
+  for (const doc of ["privacy", "terms", "creator-terms", "content-policy", "delete-account"]) {
     for (const [route, lang] of [[`legal/${doc}/index.html`, 'lang="it"'], [`legal/${doc}/en/index.html`, 'lang="en"']]) {
       const ok = fileExists(route);
       const html = ok ? read(route) : "";

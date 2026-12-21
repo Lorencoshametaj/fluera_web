@@ -15,6 +15,11 @@
  *   comparison `piani_cf*` in the engine ARB files;
  * - sharing: migration 323 (the owner's Cloud line pays for a shared canvas,
  *   whoever is invited can be on any plan);
+ * - Mentor's work on every device: migration 298 (review, study, memory and
+ *   canvases travel for every real account; the Cloud line adds the space
+ *   and the lectures' audio) and `trattiDellEsameNelCloud`, wired for every
+ *   plan (`canUseCloudSync`, `Fluera/lib/main.dart`). Asked by Lorenco on
+ *   18/12/2026: the bundle has to say what the two do together;
  * - Mentor rows: `piani_ctxFuoriTesto`, `piani_meQuota`, `piani_meProva`;
  *   the free plan has no AI at all (migration 386).
  */

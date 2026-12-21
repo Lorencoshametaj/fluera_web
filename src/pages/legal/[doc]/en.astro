@@ -3,9 +3,9 @@
 import LegalPage from "@/components/LegalPage.astro";
 
 export function getStaticPaths() {
-  return ["privacy", "terms", "creator-terms", "content-policy"].map((doc) => ({ params: { doc } }));
+  return ["privacy", "terms", "creator-terms", "content-policy", "delete-account"].map((doc) => ({ params: { doc } }));
 }
-const { doc } = Astro.params as { doc: "privacy" | "terms" | "creator-terms" | "content-policy" };
+const { doc } = Astro.params as { doc: "privacy" | "terms" | "creator-terms" | "content-policy" | "delete-account" };
 ---
 
 <LegalPage slug={doc} lang="en" />

@@ -66,6 +66,7 @@ const year = new Date().getFullYear();
       <nav class="cp-nav" aria-label={home.header.navLabel}>
         <a href={onHome(ids.act1)}>{home.header.nav.act1}</a>
         <a href={onHome(ids.act2)}>{home.header.nav.act2}</a>
+        <a href={locale === "en" ? "/features/" : `/${locale}/features/`}>{home.header.nav.features}</a>
         <a href={onHome(ids.pricing)} aria-current="page">{home.header.nav.pricing}</a>
         <a href={onHome(ids.privacy)}>{home.header.nav.privacy}</a>
       </nav>
@@ -182,6 +183,7 @@ const year = new Date().getFullYear();
     <div class="cp-wrap cp-foot">
       <span class="cp-foot-copy">© {year} {home.footer.name} · {home.footer.place}</span>
       <nav class="cp-foot-nav" aria-label={home.footer.navLabel}>
+        <a href={locale === "en" ? "/features/" : `/${locale}/features/`}>{home.header.nav.features}</a>
         <a href={legal("privacy")}>{home.footer.privacyPolicy}</a>
         <a href={legal("terms")}>{home.footer.terms}</a>
         <a href={SITE.community.discord} rel="noopener">Discord</a>

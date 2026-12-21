@@ -71,6 +71,7 @@ const data: PricingData = {
       tagline:
         "All of Stilera, on every device, with the tutor. The recommended plan.",
       features: [
+        "What Mentor does on one device is on all of them, without the 500 MB limit and with your lectures’ audio",
         "All of Anywhere: 20 GB and lectures with audio",
         "All of Mentor: questions, exam, titles and formulas",
         "A monthly allowance, always shown as a percentage",

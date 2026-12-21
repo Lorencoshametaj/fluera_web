@@ -1,12 +1,13 @@
 ---
 // /legal/<doc>/ — the Italian text (the company is Italian; the app and
-// share.fluera.dev link here).
+// share.fluera.dev link here). `delete-account` is the page Google Play's
+// «Data safety» links: how to delete the account without the app.
 import LegalPage from "@/components/LegalPage.astro";
 
 export function getStaticPaths() {
-  return ["privacy", "terms", "creator-terms", "content-policy"].map((doc) => ({ params: { doc } }));
+  return ["privacy", "terms", "creator-terms", "content-policy", "delete-account"].map((doc) => ({ params: { doc } }));
 }
-const { doc } = Astro.params as { doc: "privacy" | "terms" | "creator-terms" | "content-policy" };
+const { doc } = Astro.params as { doc: "privacy" | "terms" | "creator-terms" | "content-policy" | "delete-account" };
 ---
 
 <LegalPage slug={doc} lang="it" />

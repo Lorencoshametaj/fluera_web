@@ -70,7 +70,7 @@ html:has(> body.th-body) { color-scheme: light; scrollbar-color: #cfc6b4 #faf8f2
 /* the logo's S is the initial of the name: one drawing, S + «tilera» (17/12/2026) */
 .cp-firma { display: block; width: auto; height: 36px; flex: none; }
 .cp-nav { display: flex; gap: 28px; font-size: 15px; margin-left: 12px; color: var(--muted); }
-.cp-nav a { text-decoration: none; }
+.cp-nav a { text-decoration: none; white-space: nowrap; }
 .cp-nav a:hover, .cp-nav a[aria-current] { color: var(--ink); }
 .cp-cta {
   margin-left: auto; text-decoration: none; background: var(--ink); color: var(--bg) !important;
@@ -175,10 +175,17 @@ html:has(> body.th-body) { color-scheme: light; scrollbar-color: #cfc6b4 #faf8f2
   padding: 8px 10px; min-height: 40px;
 }
 
-/* ── tablet: a little less room around the table ── */
+/* ── narrower computer: the header keeps one row (queue 331, 21/12/2026) ── */
+@container cp (max-width: 1120px) {
+  .cp-nav { gap: 18px; font-size: 14px; margin-left: 0; }
+  .cp-header-row { gap: 22px; }
+}
+
+/* ── tablet: a little less room around the table; the menu wrapped at
+   820-900 px, so only the logo and the button, like the features page ── */
 @container cp (max-width: 1000px) {
   .cp-wrap { padding-left: 32px; padding-right: 32px; }
-  .cp-nav { gap: 20px; }
+  .cp-nav { display: none; }
   .cp-corner { width: 24%; }
   .cp-plan { padding: 18px 10px 14px; }
   .cp-plan-price { font-size: 32px; }

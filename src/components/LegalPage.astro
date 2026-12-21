@@ -6,7 +6,7 @@ import { getEntry, render } from "astro:content";
 import LegalLayout from "@/layouts/LegalLayout.astro";
 
 export interface Props {
-  slug: "privacy" | "terms" | "creator-terms" | "content-policy";
+  slug: "privacy" | "terms" | "creator-terms" | "content-policy" | "delete-account";
   lang: "it" | "en";
 }
 const { slug, lang } = Astro.props;

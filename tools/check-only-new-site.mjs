@@ -3,8 +3,11 @@
  * "Only the new site is online" — run after `npm run build`.
  *
  * Since 14/12/2026 the public site is ONLY the two-act home (EN at /, IT at
- * /it/) plus what it links to (the eight legal pages, and since 16/12/2026 —
- * queue 248 — the page that compares the plans, /pricing/ and /it/pricing/)
+ * /it/) plus what it links to (the ten legal pages — since 21/12/2026 the
+ * fifth document is «delete your account», the page Google Play's «Data
+ * safety» links — and since 16/12/2026 —
+ * queue 248 — the page that compares the plans, /pricing/ and /it/pricing/;
+ * since 18/12/2026 — queue 300 — «What you can do», /features/ and /it/features/)
  * and the 404 page that rescues old share links. The old multi-page site (16 languages, science,
  * blog, docs…) carried the name «Fluera», a mark registered in the EU by
  * someone else, and is gone from the tracked tree. Every address it used to
@@ -61,17 +64,27 @@ if (!existsSync(DIST)) {
   process.exit(1);
 }
 
-const LEGAL_DOCS = ["privacy", "terms", "creator-terms", "content-policy"];
+const LEGAL_DOCS = ["privacy", "terms", "creator-terms", "content-policy", "delete-account"];
 
 /** The page that compares the plans, EN and IT (queue 248, 16/12/2026). */
 const PRICING_PAGES = ["pricing/index.html", "it/pricing/index.html"];
 const PRICING_PATHS = ["/pricing/", "/it/pricing/"];
+/** «What you can do», EN and IT (queue 300, 18/12/2026). */
+const FEATURES_PAGES = ["features/index.html", "it/features/index.html"];
+const FEATURES_PATHS = ["/features/", "/it/features/"];
+/** The pages besides the homes, each with its own language menu. */
+const SUBPAGES = [
+  { pages: PRICING_PAGES, paths: PRICING_PATHS, menu: "data-cp-lang", what: "the page that compares the plans (queue 248)" },
+  { pages: FEATURES_PAGES, paths: FEATURES_PATHS, menu: "data-ft-lang", what: "«What you can do» (queue 300)" },
+];
+const SUB_PAGES = SUBPAGES.flatMap((s) => s.pages);
+const SUB_PATHS = SUBPAGES.flatMap((s) => s.paths);
 
 /** The only real pages of the site (paths of their HTML file in dist). */
 const REAL_PAGES = new Set([
   "index.html",
   "it/index.html",
-  ...PRICING_PAGES,
+  ...SUB_PAGES,
   "404.html",
   ...LEGAL_DOCS.flatMap((d) => [`legal/${d}/index.html`, `legal/${d}/en/index.html`]),
 ]);
@@ -87,7 +100,7 @@ const REAL_PAGES = new Set([
 const MUST_RESPOND = [
   "index.html",
   "it/index.html",
-  ...PRICING_PAGES,
+  ...SUB_PAGES,
   "beta/index.html",
   "it/beta/index.html",
   "docs/index.html",
@@ -198,20 +211,23 @@ for (const home of ["index.html", "it/index.html"]) {
   }
 }
 
-// The plans page has its own menu: each language points at its plans page.
-for (const page of PRICING_PAGES) {
-  if (!existsSync(join(DIST, page))) continue; // reported by 5
-  const sel = read(page).match(/<select[^>]*data-cp-lang[^>]*>([\s\S]*?)<\/select>/);
-  if (!sel) {
-    fail(`${page}: no language menu (<select data-cp-lang>)`);
-    continue;
-  }
-  const options = [...sel[1].matchAll(/<option[^>]*value="([^"]*)"[^>]*>([^<]*)<\/option>/g)]
-    .map(([, value, name]) => `${name.trim()}→${value}`)
-    .sort();
-  const want = ["English→/pricing/", "Italiano→/it/pricing/"];
-  if (options.join("|") !== want.join("|")) {
-    fail(`${page}: language menu offers ${options.length} entries (${options.join(", ")}), want only ${want.join(", ")}`);
+// The plans page and «What you can do» have their own menu: each language
+// points at the same page in that language.
+for (const sub of SUBPAGES) {
+  for (const page of sub.pages) {
+    if (!existsSync(join(DIST, page))) continue; // reported by 5
+    const sel = read(page).match(new RegExp(`<select[^>]*${sub.menu}[^>]*>([\\s\\S]*?)<\\/select>`));
+    if (!sel) {
+      fail(`${page}: no language menu (<select ${sub.menu}>)`);
+      continue;
+    }
+    const options = [...sel[1].matchAll(/<option[^>]*value="([^"]*)"[^>]*>([^<]*)<\/option>/g)]
+      .map(([, value, name]) => `${name.trim()}→${value}`)
+      .sort();
+    const want = [`English→${sub.paths[0]}`, `Italiano→${sub.paths[1]}`];
+    if (options.join("|") !== want.join("|")) {
+      fail(`${page}: language menu offers ${options.length} entries (${options.join(", ")}), want only ${want.join(", ")}`);
+    }
   }
 }
 
@@ -224,11 +240,13 @@ for (const rel of htmlFiles) {
 if (strayPages.length) {
   fail(`${strayPages.length} page(s) of the old site are still built, e.g. ${strayPages.slice(0, 5).join(", ")}`);
 }
-// The plans page is a real page, not a stub: a redirect left in
-// retired-paths.json (or added back) would win over it.
-for (const page of PRICING_PAGES) {
-  if (existsSync(join(DIST, page)) && redirectTarget(read(page)) !== null) {
-    fail(`${page} is a redirect, not the page that compares the plans`);
+// The plans page and «What you can do» are real pages, not stubs: a redirect
+// left in retired-paths.json (or added back) would win over them.
+for (const sub of SUBPAGES) {
+  for (const page of sub.pages) {
+    if (existsSync(join(DIST, page)) && redirectTarget(read(page)) !== null) {
+      fail(`${page} is a redirect, not ${sub.what}`);
+    }
   }
 }
 
@@ -243,9 +261,9 @@ if (!existsSync(RETIRED)) {
   fail(`retired address list not found: ${RETIRED}`);
 } else {
   retired = JSON.parse(readFileSync(RETIRED, "utf8"));
-  const reused = PRICING_PATHS.filter((path) => retired.includes(path));
-  if (reused.length) {
-    fail(`${reused.join(", ")} are in the retired list, but they are the page that compares the plans (queue 248)`);
+  for (const sub of SUBPAGES) {
+    const reused = sub.paths.filter((path) => retired.includes(path));
+    if (reused.length) fail(`${reused.join(", ")} are in the retired list, but they are ${sub.what}`);
   }
   const wrong = [];
   for (const path of retired) {
@@ -291,9 +309,9 @@ const sitemaps = existsSync(DIST)
   ? readdirSync(DIST).filter((f) => /^sitemap-\d+\.xml$/.test(f))
   : [];
 const locs = sitemaps.flatMap((f) => [...read(f).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
-const extraLocs = locs.filter((l) => !/^https:\/\/[^/]+\/(it\/)?(pricing\/)?$/.test(l));
-if (extraLocs.length) fail(`sitemap lists ${extraLocs.length} address(es) besides the two homes and the two plans pages, e.g. ${extraLocs.slice(0, 3).join(", ")}`);
-const missingLocs = ["/", "/it/", ...PRICING_PATHS].filter((p) => !locs.some((l) => l.endsWith(p) && new URL(l).pathname === p));
+const extraLocs = locs.filter((l) => !/^https:\/\/[^/]+\/(it\/)?((pricing|features)\/)?$/.test(l));
+if (extraLocs.length) fail(`sitemap lists ${extraLocs.length} address(es) besides the two homes, the two plans pages and the two «What you can do» pages, e.g. ${extraLocs.slice(0, 3).join(", ")}`);
+const missingLocs = ["/", "/it/", ...SUB_PATHS].filter((p) => !locs.some((l) => l.endsWith(p) && new URL(l).pathname === p));
 if (locs.length && missingLocs.length) fail(`sitemap does not list ${missingLocs.join(", ")}`);
 
 // ── 8 · the site lives on stilera.app ────────────────────────────────────────
@@ -302,7 +320,7 @@ const cname = existsSync(join(DIST, "CNAME")) ? read("CNAME").trim() : "";
 if (cname !== "stilera.app") fail(`CNAME says «${cname}», not stilera.app`);
 const badLocs = locs.filter((l) => !l.startsWith(`${HOME}/`));
 if (!locs.length || badLocs.length) fail(`sitemap addresses not on ${HOME}: ${badLocs.slice(0, 3).join(", ") || "(none listed)"}`);
-for (const rel of ["index.html", "it/index.html", ...PRICING_PAGES]) {
+for (const rel of ["index.html", "it/index.html", ...SUB_PAGES]) {
   if (!existsSync(join(DIST, rel))) continue;
   const html = read(rel);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? "";
@@ -347,4 +365,4 @@ if (defects.length) {
   for (const d of defects) console.error(`✗ ${d}`);
   process.exit(1);
 }
-console.log("✓ only the new site is online: two homes, the plans page EN/IT, eight legal pages, the 404; old addresses land on the home; it lives on https://stilera.app");
+console.log("✓ only the new site is online: two homes, the plans page EN/IT, ten legal pages, the 404; old addresses land on the home; it lives on https://stilera.app");

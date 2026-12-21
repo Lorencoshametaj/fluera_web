@@ -109,6 +109,16 @@ const copy: ComparePlansCopy = {
           values: { free: false, cloud: false, ia: true, cloud_ia: true },
         },
         {
+          label: "Mentor’s work on all your devices",
+          note: "Lecture notes, exams, titles and review: what it does on one device is on the others.",
+          values: {
+            free: false,
+            cloud: false,
+            ia: "Within 500 MB, without lecture audio",
+            cloud_ia: "Yes, with 20 or 60 GB and lecture audio",
+          },
+        },
+        {
           label: "Monthly allowance",
           note: "It refills on the 1st of the month.",
           values: {
