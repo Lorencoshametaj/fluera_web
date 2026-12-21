@@ -4,7 +4,7 @@ slug: "delete-account"
 title: "Cancellare l'account Stilera"
 versione: "1.0"
 aggiornato: "21 dicembre 2026"
-sommario: "Puoi cancellare il tuo account Stilera, e i dati che ha sui nostri server, in due modi: dall'app, oppure senza l'app, con un'email. Qui trovi i passi, cosa si cancella, cosa resta e per quanto."
+sommario: "Puoi cancellare il tuo account Stilera, e i dati che ha sui nostri server, in due modi: dall'app, oppure senza l'app, con un'email. Qui trovi i passi, cosa si cancella, cosa resta e per quanto. Se vuoi cancellare solo alcuni dati e tenere l'account, vai al punto 5."
 fonte: "Fluera/assets/legal/delete_account_it.md"
 ---
 <!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
@@ -60,5 +60,13 @@ Ti rispondiamo entro 30 giorni dalla ricezione (art. 12.3 GDPR), salvo proroga m
 - **Un'installazione da un link d'invito di un autore:** la riga resta sul server senza il legame con il tuo account (codice casuale d'installazione, codice dell'autore, canale e ore).
 - **Le schede che altre persone hanno già installato:** restano sui loro dispositivi; non le raggiungiamo né noi né tu.
 - **I report dei crash** (solo se li avevi permessi): 30 giorni in Sentry.
+
+## 5. Solo alcuni dati
+
+Puoi cancellare dati dal cloud e tenere l'account:
+
+- **Tutti i tuoi dati dal cloud:** *Impostazioni → Privacy* → **Cancella i miei dati dal cloud**, poi conferma «Cancellare tutti i dati dal cloud?». Si tolgono dal cloud tutti i canvas con tratti, foto, PDF e lezioni, le carte del ripasso con le risposte, i concetti, i titoli, lo studio, il testo riconosciuto, l'inchiostro degli esami, le impostazioni che viaggiano e le cartelle, e la sincronizzazione si spegne su tutti i tuoi dispositivi. Restano l'account, le copie sui tuoi dispositivi (finché non le elimini lì) e la registrazione dell'interruttore della sincronizzazione (quando l'hai acceso e spento, con la versione dell'informativa), che è la prova del consenso.
+- **Un canvas solo:** dalla galleria mettilo nel **Cestino**, poi nel Cestino tocca **Elimina definitivamente**. Si toglie dal cloud insieme a ciò che gli appartiene: tratti, foto, PDF, lezioni, carte del ripasso con le risposte, concetti, titoli, studio, testo riconosciuto e l'inchiostro dei suoi esami.
+- **Altri dati, o senza l'app:** scrivi a **lorenco@fluera.dev** dall'indirizzo email del tuo account e dicci quali dati vuoi cancellare. Ti rispondiamo entro 30 giorni (art. 12.3 GDPR).
 
 Per una domanda sulla cancellazione scrivi a lorenco@fluera.dev.

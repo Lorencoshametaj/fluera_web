@@ -4,7 +4,7 @@ slug: "delete-account"
 title: "Delete your Stilera account"
 versione: "1.0"
 aggiornato: "December 21, 2026"
-sommario: "You can delete your Stilera account, and the data it has on our servers, in two ways: from the app, or without the app, by email. Here are the steps, what is deleted, what stays and for how long."
+sommario: "You can delete your Stilera account, and the data it has on our servers, in two ways: from the app, or without the app, by email. Here are the steps, what is deleted, what stays and for how long. To delete only some data and keep the account, see point 5."
 fonte: "Fluera/assets/legal/delete_account_en.md"
 ---
 <!-- GENERATO da tools/testi_legali_sul_sito.py: NON modificare qui. La sorgente è il testo che l'app mostra (assets/legal/ dell'app). -->
@@ -60,5 +60,13 @@ We answer within 30 days of receipt (Art. 12.3 GDPR), barring justified extensio
 - **An install from an author's invite link:** the row stays on the server without the link to your account (random install code, author's code, channel and times).
 - **Cards other people have already installed:** they stay on their devices; neither we nor you can reach them.
 - **Crash reports** (only if you had allowed them): 30 days in Sentry.
+
+## 5. Only some data
+
+You can delete data from the cloud and keep the account:
+
+- **All your data in the cloud:** *Settings → Privacy* → **Delete my data from the cloud**, then confirm "Delete all cloud data?". This removes from the cloud all canvases with their strokes, photos, PDFs and lectures, the review cards with your answers, the concepts, the titles, the study data, the recognised text, the ink of your exams, the settings that travel and the folders, and turns sync off on all your devices. What stays: the account, the copies on your devices (until you delete them there) and the record of the sync switch (when you turned it on and off, with the privacy policy version), which is the proof of consent.
+- **A single canvas:** from the gallery move it to the **Trash**, then in the Trash tap **Delete forever**. It leaves the cloud with everything that belongs to it: strokes, photos, PDFs, lectures, review cards with their answers, concepts, titles, study data, recognised text and the ink of its exams.
+- **Other data, or without the app:** email **lorenco@fluera.dev** from your account's email address and tell us which data you want deleted. We answer within 30 days (art. 12.3 GDPR).
 
 For a question about deletion, email lorenco@fluera.dev.
