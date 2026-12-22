@@ -117,7 +117,7 @@ const data: PricingData = {
     },
     {
       q: "C'è una politica di rimborso?",
-      a: "I termini di rimborso e recesso dipendono dallo store e dal canale di acquisto. La policy applicabile viene mostrata prima della conferma; per assistenza scrivi a support@fluera.dev dall'indirizzo con cui ti sei iscritto.",
+      a: "I termini di rimborso e recesso dipendono dallo store e dal canale di acquisto. La policy applicabile viene mostrata prima della conferma; per assistenza scrivi a support@stilera.app dall'indirizzo con cui ti sei iscritto.",
     },
   ],
 };

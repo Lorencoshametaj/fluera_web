@@ -109,7 +109,7 @@ const data: PricingData = {
     },
     {
       q: "Refund policy?",
-      a: "Refund and withdrawal terms depend on the store and purchase channel. The applicable policy is shown before you confirm; for help, email support@fluera.dev from the address you signed up with.",
+      a: "Refund and withdrawal terms depend on the store and purchase channel. The applicable policy is shown before you confirm; for help, email support@stilera.app from the address you signed up with.",
     },
   ],
 };

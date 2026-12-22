@@ -3,7 +3,7 @@ export const SITE = {
   // Since queue 220 (2026-12-14) the site lives on stilera.app; fluera.dev
   // redirects to the same path there (registrar forward, see
   // tools/dominio_stilera/verifica_dominio_stilera.sh rimando). The
-  // @fluera.dev mailboxes below move with kStileraEmailLive, not with the site.
+  // support@ mailbox moved to stilera.app on 2026-12-22 (it receives since 12-20).
   domain: "stilera.app",
   url: "https://stilera.app",
   description:
@@ -12,10 +12,10 @@ export const SITE = {
   company: {
     legalName: "Lorenco Shametaj",
     city: "Padova, Italy",
-    contactEmail: "support@fluera.dev",
+    contactEmail: "support@stilera.app",
     privacyEmail: "lorenco@fluera.dev",
-    securityEmail: "support@fluera.dev",
-    supportEmail: "support@fluera.dev",
+    securityEmail: "support@stilera.app",
+    supportEmail: "support@stilera.app",
   },
   community: {
     // Permanent invite to the official Stilera Discord server (opened for v1).
