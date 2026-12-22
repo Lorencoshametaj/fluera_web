@@ -17,8 +17,8 @@ The data controller is:
 - **Data controller:** Lorenco Shametaj (natural person; "Stilera" is the product/brand — a company is being incorporated and will assume this role)
 - **Address:** `Via Boccaccio 44, 35128 Padova (PD), Italia`
 - **VAT / Tax ID:** not yet assigned (to be added upon incorporation)
-- **Privacy email:** lorenco@fluera.dev
-- **Support email:** support@fluera.dev
+- **Privacy email:** lorenco@stilera.app
+- **Support email:** support@stilera.app
 
 A Data Protection Officer (DPO) has not been appointed since the conditions under Art. 37 GDPR do not apply. For any matter related to your data, contact the controller at the addresses above.
 
@@ -306,11 +306,11 @@ initiative.
 
 ### 2.13 Visitors to the website and the web catalogue
 
-This section is about anyone who visits **stilera.app** or **share.fluera.dev**
+This section is about anyone who visits **stilera.app** or **share.stilera.app**
 in a browser, even without a Stilera account.
 
 - **Technical logs of the hosting providers.** stilera.app is served by GitHub
-  (GitHub Pages), share.fluera.dev by Deno (Deno Deploy). Like any web server,
+  (GitHub Pages), share.stilera.app by Deno (Deno Deploy). Like any web server,
   they record for each request the IP address, the time, the page requested
   and the browser's identifier, to run and protect the service. The providers
   keep them under their own rules (§4); Stilera does not use them to identify
@@ -324,10 +324,10 @@ in a browser, even without a Stilera account.
   protection, 30 minutes). It is a technical cookie of the provider, needed by
   the service and not used to profile you.
 - **Invite links.** When someone opens an author's invite link
-  (share.fluera.dev/i/…), we count the click for that code, with the platform
+  (share.stilera.app/i/…), we count the click for that code, with the platform
   (for example "Android") and the time: no data about who clicked. If you
   then open or install the app from that link, §2.17 applies.
-- **Report form** (share.fluera.dev/report). If you report content we process
+- **Report form** (share.stilera.app/report). If you report content we process
   what you write in the form — the content reported, the reason, the
   description, the good-faith statement and, if you give them, name and email
   (required for copyright reports, optional for the others) — to handle the
@@ -465,7 +465,7 @@ We run a public Discord server: that is where you find news, help and the test (
 
 ### 2.17 Installs from an invite link
 
-An author can share an invite link (share.fluera.dev/i/…) or the link of a card with their code (share.fluera.dev/s/…). If you open Stilera from one of these links, or install it after opening one:
+An author can share an invite link (share.stilera.app/i/…) or the link of a card with their code (share.stilera.app/s/…). If you open Stilera from one of these links, or install it after opening one:
 - **What reaches the server:** the author's code, the channel (the link or its QR code, or Google Play), the time and a **random install code**. The app creates the random code the first time it needs it and keeps it in its preferences on the device: it does not come from the device and does not identify it. The server ties the row to your account, guest sessions included. When you first share a video of your canvas, the server records that time too.
 - **The Google Play referrer (Android only):** if you installed Stilera from Google Play after one of these links, on the first launch the app reads the "install referrer" (Install Referrer) once: the part of the link that Google Play hands to the freshly installed app. It uses only the author's code and, if the link carried a card, which card to open on the first launch. If there is no author's code, we record nothing.
 - **Why:** to know how many installs each author brought and to credit them. We do not use it for advertising or to profile you.
@@ -507,9 +507,9 @@ Our processors, bound by contract under Art. 28 GDPR, are:
 - **Google Cloud (Google Ireland Ltd.)** — Vertex AI (Gemini), processed in the EU (europe-west4 Netherlands and europe-west1 Belgium regions, or the EU multi-region endpoint) — https://cloud.google.com/terms/data-processing-addendum
 - **RevenueCat Inc.** — subscriptions — https://www.revenuecat.com/privacy
 - **Functional Software Inc. (Sentry)** — crash reporting — https://sentry.io/privacy/
-- **Deno Land Inc.** — hosting of share.fluera.dev (web catalogue, card pages, report form, assistant connector): IP address and request data of visitors, and the text of reports, which the form forwards to Supabase (§2.13) — https://docs.deno.com/deploy/privacy_policy/
+- **Deno Land Inc.** — hosting of share.stilera.app (web catalogue, card pages, report form, assistant connector): IP address and request data of visitors, and the text of reports, which the form forwards to Supabase (§2.13) — https://docs.deno.com/deploy/privacy_policy/
 
-**Providers acting as independent controllers.** stilera.app is hosted on GitHub Pages: GitHub Inc. records the technical data of visits (IP address, time, page requested) to secure its own service, as an independent controller and under its own privacy statement — https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement. The same applies to the typefaces that share.fluera.dev loads from stilera.app (§2.13).
+**Providers acting as independent controllers.** stilera.app is hosted on GitHub Pages: GitHub Inc. records the technical data of visits (IP address, time, page requested) to secure its own service, as an independent controller and under its own privacy statement — https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement. The same applies to the typefaces that share.stilera.app loads from stilera.app (§2.13).
 
 **Apple and Google, for sign-in and in-app purchases.** If you use Sign in with Apple or Sign in with Google, or subscribe through the App Store or Google Play, Apple and Google are not processors of Stilera's data: they act as independent controllers for their own platform-level data, and their platform terms and privacy policies govern that relationship — https://www.apple.com/legal/privacy/ and https://policies.google.com/privacy. From them we receive only what is described in §2.1, §2.7 and §2.17 (the Google Play install referrer).
 
@@ -534,7 +534,7 @@ controllers, under their own policies (§2.14). They are:
 
 Apart from this, we do not sell, transfer, or communicate personal data to parties other than those listed. No advertising profiling is performed.
 
-Each processor's Art. 28 data processing terms apply to us, either through a separately executed DPA or through the DPA incorporated by reference into their terms of service. Counter-signed copies are kept on file where the processor issues one; the current status for each processor is available on written request to `lorenco@fluera.dev`. The up-to-date sub-processor list for each processor is published at the privacy policy links above.
+Each processor's Art. 28 data processing terms apply to us, either through a separately executed DPA or through the DPA incorporated by reference into their terms of service. Counter-signed copies are kept on file where the processor issues one; the current status for each processor is available on written request to `lorenco@stilera.app`. The up-to-date sub-processor list for each processor is published at the privacy policy links above.
 
 ## 5. Transfers outside the EU
 
@@ -586,8 +586,8 @@ You may exercise the following rights under Art. 15-22 GDPR:
 - *Download all my data* in *Settings → Privacy* (Art. 20 GDPR)
 - For a copy that includes your canvas contents (Art. 15): use *Export* on each canvas — the `.fluera` format preserves everything. The in-app data export covers server-side data and canvas metadata; stroke bodies are a proprietary binary format and are listed under `excluded` in its `manifest.json`, with this same instruction.
 - *Delete account* in *Settings → Account* (the card at the top, with your email address): deletes the account and its data in the cloud (§6)
-- **Deleting your account without the app:** email lorenco@fluera.dev from your account's email address, with the subject "Account deletion request". We delete the account as the app does, within the period below. The steps, what is deleted and what stays: https://stilera.app/legal/delete-account/en/
-- Email lorenco@fluera.dev for manual rectification, or if deleting the account from the app fails
+- **Deleting your account without the app:** email lorenco@stilera.app from your account's email address, with the subject "Account deletion request". We delete the account as the app does, within the period below. The steps, what is deleted and what stays: https://stilera.app/legal/delete-account/en/
+- Email lorenco@stilera.app for manual rectification, or if deleting the account from the app fails
 
 The controller responds within 30 days of receipt (Art. 12.3 GDPR), barring justified extension.
 
@@ -609,7 +609,7 @@ In the event of a personal-data breach, Stilera will notify the competent superv
 
 For ages 16-18, processing is permitted under Italian Legislative Decree 196/2003 Art. 2-quinquies, potentially subject to parental consent where required by the applicable national law. For users under 16, account creation is not permitted.
 
-If we become aware of data collected from a user under 16, we will suspend the account and delete associated data within 30 days. Report non-compliant use to `support@fluera.dev` or `lorenco@fluera.dev`.
+If we become aware of data collected from a user under 16, we will suspend the account and delete associated data within 30 days. Report non-compliant use to `support@stilera.app` or `lorenco@stilera.app`.
 
 ## 11. Changes to this policy
 
@@ -617,7 +617,7 @@ This policy may be updated to reflect service evolution or regulatory changes. F
 
 ## 12. Rights for specific jurisdictions (non-EU)
 
-For users residing outside the European Union, in addition to the GDPR-equivalent rights described in sections 7-8, the following local protections apply. To exercise them, write to `lorenco@fluera.dev` indicating your country of residence — response within 30 days.
+For users residing outside the European Union, in addition to the GDPR-equivalent rights described in sections 7-8, the following local protections apply. To exercise them, write to `lorenco@stilera.app` indicating your country of residence — response within 30 days.
 
 ### 12.1 United States — California (CCPA/CPRA) and other states
 
@@ -634,7 +634,7 @@ California residents benefit from rights under the *California Consumer Privacy 
 
 **Categories of information collected** (Cal. Civ. Code §1798.130): identifiers (pseudonymous user_id; the random device code the marketplace signal used before, §2.11; the random install code of invite links, §2.17), commercial information (subscription tier), internet activity (product telemetry if consented), inferred information (usage preferences). No sensitive data under CCPA.
 
-Equivalent rights apply in **Virginia (CDPA)**, **Colorado (CPA)**, **Connecticut (CTDPA)**, **Utah (UCPA)** and the new 2024-2025 laws (Texas, Oregon, Delaware, Iowa, New Hampshire, Montana). Use the same channel `lorenco@fluera.dev` to exercise them.
+Equivalent rights apply in **Virginia (CDPA)**, **Colorado (CPA)**, **Connecticut (CTDPA)**, **Utah (UCPA)** and the new 2024-2025 laws (Texas, Oregon, Delaware, Iowa, New Hampshire, Montana). Use the same channel `lorenco@stilera.app` to exercise them.
 
 ### 12.2 Brazil (LGPD)
 
@@ -658,17 +658,17 @@ Japanese residents are protected by the *Act on the Protection of Personal Infor
 
 **Cross-border transfer consent**: when you enable `AI features`, your data is processed by Google Ireland Ltd. (Vertex AI) in the European Union and is not transferred to the United States (§5); when you enable `Crash reports`, your data is transferred to Functional Software Inc./Sentry (United States). By confirming consents in the consent screen you explicitly authorize such transfers under Art. 28 APPI. You can revoke consent at any time from Settings → Privacy.
 
-**Rights**: disclosure of retained data, correction, addition, deletion, cessation of use, cessation of third-party transfer. Contact: `lorenco@fluera.dev`.
+**Rights**: disclosure of retained data, correction, addition, deletion, cessation of use, cessation of third-party transfer. Contact: `lorenco@stilera.app`.
 
 ### 12.4 South Korea (PIPA)
 
 South Korean residents are protected by the *Personal Information Protection Act* (PIPA).
 
-**Personal Information Processing Notice**: Stilera processes your personal data for the purposes described in section 3, retaining it for the periods indicated in section 6. Three processors based in the United States receive data (§5): Sentry, only after your explicit consent to `Crash reports` in the consent screen; RevenueCat, from app launch on iOS, macOS and Android, without a separate consent, because it manages your subscription (§2.7; performance of the contract, §3): it receives your account's pseudonymous identifier, or an anonymous identifier if you have not signed in, your subscription data and the technical data of the connection (such as the IP address), never your content; Deno, when you use share.fluera.dev (§2.13). AI features are processed by Vertex AI in the EU and are not transferred to the US.
+**Personal Information Processing Notice**: Stilera processes your personal data for the purposes described in section 3, retaining it for the periods indicated in section 6. Three processors based in the United States receive data (§5): Sentry, only after your explicit consent to `Crash reports` in the consent screen; RevenueCat, from app launch on iOS, macOS and Android, without a separate consent, because it manages your subscription (§2.7; performance of the contract, §3): it receives your account's pseudonymous identifier, or an anonymous identifier if you have not signed in, your subscription data and the technical data of the connection (such as the IP address), never your content; Deno, when you use share.stilera.app (§2.13). AI features are processed by Vertex AI in the EU and are not transferred to the US.
 
-**Rights**: access, correction, deletion, suspension of processing. To exercise them: `lorenco@fluera.dev`. For complaints, the competent authority is the **Personal Information Protection Commission (PIPC)** — <https://www.pipc.go.kr>.
+**Rights**: access, correction, deletion, suspension of processing. To exercise them: `lorenco@stilera.app`. For complaints, the competent authority is the **Personal Information Protection Commission (PIPC)** — <https://www.pipc.go.kr>.
 
-**Chief Privacy Officer (CPO)**: Lorenco Shametaj (founder, Stilera). Operational contact: `lorenco@fluera.dev`. Designated pursuant to Art. 31 PIPA, which requires the appointment of a CPO for every personal information controller, regardless of the volume of users processed. For complaints not resolved via the CPO channel, Korean users can directly contact the Personal Information Protection Commission (PIPC) at the link above.
+**Chief Privacy Officer (CPO)**: Lorenco Shametaj (founder, Stilera). Operational contact: `lorenco@stilera.app`. Designated pursuant to Art. 31 PIPA, which requires the appointment of a CPO for every personal information controller, regardless of the volume of users processed. For complaints not resolved via the CPO channel, Korean users can directly contact the Personal Information Protection Commission (PIPC) at the link above.
 
 ### 12.5 India (DPDP Act 2023)
 
@@ -680,17 +680,17 @@ Indian residents are protected by the *Digital Personal Data Protection Act 2023
 - Grievance redressal within 30 days (Sec. 14)
 - Nomination of a Consent Manager (Sec. 6)
 
-**Minors**: the DPDP Act requires **parental consent for users under 18**, a stricter threshold than GDPR (14 in Italy). Stilera applies the minimum age declared in ToS §4.3 (≥16) and, for Indian residents, requires users aged 16-18 to obtain parental consent before use. Non-compliance reports are handled via `support@fluera.dev` with deletion within 30 days per global policy.
+**Minors**: the DPDP Act requires **parental consent for users under 18**, a stricter threshold than GDPR (14 in Italy). Stilera applies the minimum age declared in ToS §4.3 (≥16) and, for Indian residents, requires users aged 16-18 to obtain parental consent before use. Non-compliance reports are handled via `support@stilera.app` with deletion within 30 days per global policy.
 
-Data Protection Officer / Grievance Officer contact: `lorenco@fluera.dev`.
+Data Protection Officer / Grievance Officer contact: `lorenco@stilera.app`.
 
 ### 12.6 Saudi Arabia (PDPL)
 
 Saudi Arabian residents are protected by the *Personal Data Protection Law* (in force since September 14, 2024), regulated by the **Saudi Data and AI Authority (SDAIA)**.
 
-**Cross-border transfer**: data collected from KSA users is transferred to EEA servers (Supabase Stockholm; Vertex AI in the EU, for AI features only if you enable `AI features`, and for the automated check of the cards and profile photos you upload, §2.11) and to processors based in the United States (Sentry, RevenueCat, Deno). The transfer to Sentry occurs only after your explicit consent to `Crash reports` in the consent screen, under Art. 29 PDPL. The transfer to RevenueCat occurs from app launch on iOS, macOS and Android, without a separate consent, because it manages your subscription (§2.7; performance of the contract, §3): it receives your account's pseudonymous identifier, or an anonymous identifier if you have not signed in, your subscription data and the technical data of the connection (such as the IP address), never your content. The transfer to Deno occurs when you use share.fluera.dev (§2.13). Transfers to the United States rely on the Standard Contractual Clauses in the processors' DPAs (§5).
+**Cross-border transfer**: data collected from KSA users is transferred to EEA servers (Supabase Stockholm; Vertex AI in the EU, for AI features only if you enable `AI features`, and for the automated check of the cards and profile photos you upload, §2.11) and to processors based in the United States (Sentry, RevenueCat, Deno). The transfer to Sentry occurs only after your explicit consent to `Crash reports` in the consent screen, under Art. 29 PDPL. The transfer to RevenueCat occurs from app launch on iOS, macOS and Android, without a separate consent, because it manages your subscription (§2.7; performance of the contract, §3): it receives your account's pseudonymous identifier, or an anonymous identifier if you have not signed in, your subscription data and the technical data of the connection (such as the IP address), never your content. The transfer to Deno occurs when you use share.stilera.app (§2.13). Transfers to the United States rely on the Standard Contractual Clauses in the processors' DPAs (§5).
 
-**Rights**: to be informed about processing, access, correction, deletion, objection to processing. To exercise them: `lorenco@fluera.dev`. Formal complaints can be addressed to SDAIA — <https://sdaia.gov.sa>.
+**Rights**: to be informed about processing, access, correction, deletion, objection to processing. To exercise them: `lorenco@stilera.app`. Formal complaints can be addressed to SDAIA — <https://sdaia.gov.sa>.
 
 ### 12.7 Canada (PIPEDA + Quebec Law 25)
 
@@ -705,7 +705,7 @@ Canadian residents are protected by the *Personal Information Protection and Ele
 
 **Cross-border transfer**: Quebec Law 25 Art. 17 requires a privacy impact assessment before transferring personal information outside Quebec. Stilera data transits to EEA servers (Supabase Stockholm; AI inference on Vertex AI in the EU) and processors based in the United States (Sentry, RevenueCat, Deno) — coverage provided by the SCCs in the processors' DPAs and, for Sentry, by your explicit consent to `Crash reports` in the consent screen.
 
-**Designated Privacy Officer**: Lorenco Shametaj (founder, Stilera). Operational contact: `lorenco@fluera.dev`. Designated pursuant to Art. 8 Quebec Law 25.
+**Designated Privacy Officer**: Lorenco Shametaj (founder, Stilera). Operational contact: `lorenco@stilera.app`. Designated pursuant to Art. 8 Quebec Law 25.
 
 **Supervisory authorities**:
 - Federal: Office of the Privacy Commissioner of Canada (OPC) — <https://www.priv.gc.ca>
@@ -750,10 +750,10 @@ For residents of any other jurisdiction not specifically listed above, we respec
 
 If the local law of your country of residence requires more specific protections than those described here, those local protections will prevail to the extent applicable.
 
-**How to exercise them**: write to `lorenco@fluera.dev` indicating your country of residence — response within 30 days (compatible with the maximum response times of the laws cited above).
+**How to exercise them**: write to `lorenco@stilera.app` indicating your country of residence — response within 30 days (compatible with the maximum response times of the laws cited above).
 
 **Self-service**: the most common operations (data export under "right to portability" equivalent, cloud data deletion under "right to erasure" equivalent, consent revocation) are already available in **Settings → Privacy** and work identically regardless of jurisdiction.
 
 ---
 
-**General note for all jurisdictions**: the practical operations (data export, cloud deletion, consent revocation) are already implemented in the app: go to **Settings → Privacy** to exercise them independently, without having to write to `lorenco@fluera.dev`. The email channel is available for requests not covered by self-service tiles or for clarifications.
+**General note for all jurisdictions**: the practical operations (data export, cloud deletion, consent revocation) are already implemented in the app: go to **Settings → Privacy** to exercise them independently, without having to write to `lorenco@stilera.app`. The email channel is available for requests not covered by self-service tiles or for clarifications.

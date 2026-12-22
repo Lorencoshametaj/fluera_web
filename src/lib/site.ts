@@ -19,7 +19,7 @@ export const SITE = {
   },
   community: {
     // Permanent invite to the official Stilera Discord server (opened for v1).
-    discord: "https://discord.gg/FGKRbCU37",
+    discord: "https://discord.gg/xxp9XjX2Ed",
   },
 };
 

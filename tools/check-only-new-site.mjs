@@ -7,7 +7,8 @@
  * fifth document is «delete your account», the page Google Play's «Data
  * safety» links — and since 16/12/2026 —
  * queue 248 — the page that compares the plans, /pricing/ and /it/pricing/;
- * since 18/12/2026 — queue 300 — «What you can do», /features/ and /it/features/)
+ * since 18/12/2026 — queue 300 — «What you can do», /features/ and /it/features/;
+ * since 22/12/2026 — queue 376 — /apri/, the page the account emails open)
  * and the 404 page that rescues old share links. The old multi-page site (16 languages, science,
  * blog, docs…) carried the name «Fluera», a mark registered in the EU by
  * someone else, and is gone from the tracked tree. Every address it used to
@@ -22,7 +23,7 @@
  *   2. the language menu of the home or of the plans page offers anything
  *      but Italiano and English (each pointing at its own page);
  *   3. a real page exists outside the new site (anything that is not the
- *      home, the plans page, a legal page or the 404 must be a redirect
+ *      home, the plans page, /apri/, a legal page or the 404 must be a redirect
  *      stub) — and the plans page itself is a redirect again, or its two
  *      addresses are back in the retired list (they were retired on
  *      14/12/2026 and reused on purpose by queue 248);
@@ -41,12 +42,19 @@
  *      move with the kStileraEmailLive / kStileraSiteLive switches
  *      (tools/dominio_stilera/accendi.sh), not here. fluera.dev itself
  *      redirects to the same path on stilera.app (see
- *      tools/dominio_stilera/verifica_dominio_stilera.sh rimando).
+ *      tools/dominio_stilera/verifica_dominio_stilera.sh rimando);
+ *   9. /apri/ (queue 376), which holds the key of a student's account after
+ *      «#», could leak it or be turned against them: it must stay out of
+ *      search engines, send no referrer, load nothing but its own icon, run
+ *      only its own script (the CSP hash must match it), hold the verify
+ *      address nowhere a scanner can follow it, and go only to the production
+ *      auth server and back to the app. All 16 languages complete.
  *
  * Usage: node tools/check-only-new-site.mjs [--dist <dir>] [--retired <json>]
  * Exits 0 when clean, 1 with a defect list otherwise.
  */
 import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join, relative, sep } from "node:path";
 
@@ -80,18 +88,23 @@ const SUBPAGES = [
 const SUB_PAGES = SUBPAGES.flatMap((s) => s.pages);
 const SUB_PATHS = SUBPAGES.flatMap((s) => s.paths);
 
+/** The page the account emails open before the app (queue 376, 22/12/2026). */
+const OPEN_APP_PAGE = "apri/index.html";
+
 /** The only real pages of the site (paths of their HTML file in dist). */
 const REAL_PAGES = new Set([
   "index.html",
   "it/index.html",
   ...SUB_PAGES,
   "404.html",
+  OPEN_APP_PAGE,
   ...LEGAL_DOCS.flatMap((d) => [`legal/${d}/index.html`, `legal/${d}/en/index.html`]),
 ]);
 
 /**
  * Addresses that must keep responding (a file in dist). Who uses them:
- * the app (legal pages, the site root), the share pages of share.fluera.dev
+ * the app (legal pages, the site root), the account emails (/apri/, queue
+ * 376: without it the button of every email is dead), the share pages of share.fluera.dev
  * (/beta/, /it/beta/ while the stores are closed), Flathub's metainfo
  * (/docs, /contact, /flathub/*.png), Android/iOS link verification
  * (.well-known), every share card (/og/default.png) and seed-share's
@@ -105,6 +118,7 @@ const MUST_RESPOND = [
   "it/beta/index.html",
   "docs/index.html",
   "contact/index.html",
+  OPEN_APP_PAGE,
   ...LEGAL_DOCS.flatMap((d) => [`legal/${d}/index.html`, `legal/${d}/en/index.html`]),
   "og/default.png",
   "fonts/Sora-Bold.woff2",
@@ -358,6 +372,59 @@ if (oldDomain.length) {
   fail(`${oldDomain.length} mention(s) of fluera.dev outside share.fluera.dev, the mailboxes and the legal text, e.g.\n    ${oldDomain.slice(0, 8).join("\n    ")}`);
 }
 
+// ── 9 · /apri/, the page the account emails open ─────────────────────────────
+if (existsSync(join(DIST, OPEN_APP_PAGE))) {
+  const html = read(OPEN_APP_PAGE);
+  const bad = (msg) => fail(`${OPEN_APP_PAGE}: ${msg}`);
+  const meta = (name) => html.match(new RegExp(`<meta (?:name|http-equiv)="${name}" content="([^"]*)"`, "i"))?.[1] ?? "";
+  if (!/noindex/.test(meta("robots"))) bad("no noindex");
+  if (meta("referrer") !== "no-referrer") bad(`referrer is «${meta("referrer")}», not no-referrer`);
+
+  // Its own script and no other, and the browser agrees (CSP hash).
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  const script = scripts[0]?.[2] ?? "";
+  if (scripts.length !== 1 || /\bsrc=/.test(scripts[0]?.[1] ?? "")) bad(`${scripts.length} script(s), want exactly one, inline`);
+  const csp = meta("Content-Security-Policy").replace(/&#39;/g, "'");
+  const hash = createHash("sha256").update(script).digest("base64");
+  if (!csp.startsWith("default-src 'none'")) bad("the CSP does not start from default-src 'none'");
+  if (!csp.includes(`script-src 'sha256-${hash}';`)) bad("the CSP hash is not the one of the script: the browser would refuse it and the page stay empty");
+
+  // Nothing loaded or linked besides two icons of this site. This is also what
+  // keeps the verify address out of the reach of a scanner that follows links.
+  const markup = html.replace(/<script\b[\s\S]*?<\/script>/gi, "");
+  const urls = [...markup.matchAll(/\s(?:href|src|srcset|action|formaction|ping|poster|data)="([^"]*)"/gi)].map((m) => m[1]);
+  const foreign = urls.filter((u) => u !== "/favicon.png" && u !== "/apple-touch-icon.png");
+  if (foreign.length) bad(`links or loads ${foreign.join(", ")}`);
+  if (/https?:\/\/|url\(|@import/i.test(markup)) bad("an address outside the script");
+  if (/\.href\s*=|setAttribute|createElement|innerHTML|fetch\(|sendBeacon|XMLHttpRequest|localStorage|cookie/.test(script)) {
+    bad("the script builds elements, sends or stores something: the key must not leave the page");
+  }
+
+  // Where the button goes: two fixed addresses, no other in the script.
+  const VERIFY = "https://fvsctxnvvjpticathfct.supabase.co/auth/v1/verify";
+  const RETURN_TO = "fluera://login-callback";
+  const addresses = [...new Set([...script.matchAll(/[a-z][a-z0-9+.-]*:\/\/[^"'\s]*/gi)].map((m) => m[0]))].sort();
+  if (addresses.join(" ") !== [RETURN_TO, VERIFY].sort().join(" ")) bad(`the script knows ${addresses.join(", ") || "no address"}, want only ${VERIFY} and ${RETURN_TO}`);
+  // The app side of the same address (queue 151: read the source, not a copy).
+  const auth = resolve(ROOT, "..", "Fluera/lib/auth/fluera_auth_service.dart");
+  const inApp = existsSync(auth) ? readFileSync(auth, "utf8").match(/magicLinkRedirect = '([^']+)'/)?.[1] : undefined;
+  if (inApp !== RETURN_TO) bad(`the app comes back to «${inApp ?? "(not found)"}», the page sends to ${RETURN_TO}`);
+  if ((script.match(/location\.(assign|replace|href)\b/g) ?? []).length !== 1 || !/if \(!event\.isTrusted/.test(script)) {
+    bad("the verify address must be opened in one place only, on a person's press (event.isTrusted)");
+  }
+
+  // The languages of the emails, each with every text.
+  const EMAIL_LANGS = "ar da de en es fi fr hi it ja ko nl no pl pt sv";
+  let texts = {};
+  try { texts = JSON.parse(script.match(/var TEXTS = (\{.*\});/)?.[1] ?? "{}"); } catch { /* reported below */ }
+  if (Object.keys(texts).sort().join(" ") !== EMAIL_LANGS) bad(`speaks «${Object.keys(texts).sort().join(" ")}», want ${EMAIL_LANGS}`);
+  const wanted = Object.keys(texts.en ?? {});
+  for (const [lang, t] of Object.entries(texts)) {
+    const empty = wanted.filter((k) => !String(t[k] ?? "").trim());
+    if (empty.length || Object.keys(t).length !== wanted.length) bad(`${lang}: texts missing or extra (${empty.join(", ") || Object.keys(t).length})`);
+  }
+}
+
 // ── report ───────────────────────────────────────────────────────────────────
 const real = htmlFiles.filter((rel) => redirectTarget(read(rel)) === null).length;
 console.log(`only-new-site: ${htmlFiles.length} HTML files in ${relative(process.cwd(), DIST) || "."} — ${real} real page(s), ${htmlFiles.length - real} redirect(s); ${withBrand.length} show «Fluera», ${sourceWithBrand.length} name it in their source; ${retired.length} old addresses checked`);
@@ -365,4 +432,4 @@ if (defects.length) {
   for (const d of defects) console.error(`✗ ${d}`);
   process.exit(1);
 }
-console.log("✓ only the new site is online: two homes, the plans page EN/IT, ten legal pages, the 404; old addresses land on the home; it lives on https://stilera.app");
+console.log("✓ only the new site is online: two homes, the plans page EN/IT, ten legal pages, /apri/ for the emails, the 404; old addresses land on the home; it lives on https://stilera.app");

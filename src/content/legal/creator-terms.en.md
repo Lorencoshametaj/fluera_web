@@ -37,7 +37,7 @@ the code, or "what did this person agree to" has no answer.)*
 **Publisher / data controller:** Lorenco Shametaj (natural person; "Stilera" is the brand/product —
 a company is being incorporated, to which the role will transfer),
 Via Boccaccio 44, 35128 Padova (PD), Italy. VAT: not yet assigned.
-**Contact:** lorenco@fluera.dev (legal, content reports, privacy/erasure).
+**Contact:** lorenco@stilera.app (legal, content reports, privacy/erasure).
 
 These Creator Terms govern the **publishing** of user-generated study material to
 the Stilera Marketplace. They supplement — and, for marketplace activity, take
@@ -250,7 +250,7 @@ repeat infringers in appropriate circumstances.
 7.1 **Notice-and-action (Art. 16 DSA).** Any individual or entity — whether or
 not a Stilera user — may notify us of a Seed they consider illegal content, using
 the report affordance on the public share page (`/s/{hash}`) or by writing to
-**lorenco@fluera.dev**. We act on valid notices in a timely, diligent,
+**lorenco@stilera.app**. We act on valid notices in a timely, diligent,
 non-arbitrary and objective manner. The intake and workflow are specified in the
 **DMCA & DSA notice process**.
 

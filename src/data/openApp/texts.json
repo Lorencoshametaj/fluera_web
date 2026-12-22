@@ -1,0 +1,178 @@
+{
+  "ar": {
+    "title": "خطوة أخيرة",
+    "body": "اضغط على الزر للمتابعة في Stilera.",
+    "button": "افتح Stilera",
+    "hint": "استخدم الجهاز الذي طلبت منه الرسالة. إذا كنت على جهاز آخر، فلا تضغط على الزر: أدخل في Stilera الرمز الموجود في الرسالة.",
+    "doneTitle": "يتم الآن فتح Stilera",
+    "doneBody": "يمكنك إغلاق هذه الصفحة.",
+    "doneHelp": "لم يفتح التطبيق؟ ارجع إلى Stilera واطلب رسالة أخرى إذا لزم الأمر.",
+    "badTitle": "هذا الرابط غير مكتمل",
+    "badBody": "ارجع إلى الرسالة واضغط على الزر مرة أخرى. إذا كان في الرسالة رمز، يمكنك إدخاله في Stilera."
+  },
+  "da": {
+    "title": "Et sidste trin",
+    "body": "Tryk på knappen for at fortsætte i Stilera.",
+    "button": "Åbn Stilera",
+    "hint": "Brug den enhed, hvor du bad om e-mailen. Er du på en anden, så lad knappen være, og skriv koden fra e-mailen i Stilera.",
+    "doneTitle": "Stilera åbner",
+    "doneBody": "Du kan lukke denne side.",
+    "doneHelp": "Åbner den ikke? Gå tilbage til Stilera, og bed om en ny e-mail, hvis det er nødvendigt.",
+    "badTitle": "Linket er ikke fuldstændigt",
+    "badBody": "Gå tilbage til e-mailen, og tryk på knappen igen. Hvis der er en kode i e-mailen, kan du skrive den i Stilera."
+  },
+  "de": {
+    "title": "Ein letzter Schritt",
+    "body": "Drücke auf den Button, um in Stilera weiterzumachen.",
+    "button": "Stilera öffnen",
+    "hint": "Nimm das Gerät, auf dem du die E-Mail angefordert hast. Bist du auf einem anderen, drücke den Button nicht: Gib den Code aus der E-Mail in Stilera ein.",
+    "doneTitle": "Stilera wird geöffnet",
+    "doneBody": "Du kannst diese Seite schließen.",
+    "doneHelp": "Es öffnet sich nichts? Geh zurück zu Stilera und fordere bei Bedarf eine neue E-Mail an.",
+    "badTitle": "Dieser Link ist unvollständig",
+    "badBody": "Geh zurück zur E-Mail und drücke noch einmal auf den Button. Steht in der E-Mail ein Code, kannst du ihn in Stilera eingeben."
+  },
+  "en": {
+    "title": "One last step",
+    "body": "Press the button to continue in Stilera.",
+    "button": "Open Stilera",
+    "hint": "Use the device where you asked for the email. On another one, leave the button alone and type the code from the email in Stilera.",
+    "doneTitle": "Stilera is opening",
+    "doneBody": "You can close this page.",
+    "doneHelp": "Not opening? Go back to Stilera and ask for another email if you need one.",
+    "badTitle": "This link is not complete",
+    "badBody": "Go back to the email and press the button again. If the email has a code, you can type it in Stilera."
+  },
+  "es": {
+    "title": "Un último paso",
+    "body": "Pulsa el botón para continuar en Stilera.",
+    "button": "Abrir Stilera",
+    "hint": "Usa el dispositivo desde el que pediste el email. Si estás en otro, no pulses el botón: escribe en Stilera el código del email.",
+    "doneTitle": "Stilera se está abriendo",
+    "doneBody": "Puedes cerrar esta página.",
+    "doneHelp": "¿No se abre? Vuelve a Stilera y, si hace falta, pide otro email.",
+    "badTitle": "Este enlace no está completo",
+    "badBody": "Vuelve al email y pulsa otra vez el botón. Si el email tiene un código, puedes escribirlo en Stilera."
+  },
+  "fi": {
+    "title": "Vielä yksi vaihe",
+    "body": "Paina painiketta jatkaaksesi Stilerassa.",
+    "button": "Avaa Stilera",
+    "hint": "Käytä laitetta, jolla pyysit viestin. Jos olet toisella laitteella, älä paina painiketta, vaan kirjoita viestissä oleva koodi sovellukseen Stilera.",
+    "doneTitle": "Stilera avautuu",
+    "doneBody": "Voit sulkea tämän sivun.",
+    "doneHelp": "Eikö se avaudu? Palaa sovellukseen Stilera ja pyydä tarvittaessa uusi viesti.",
+    "badTitle": "Tämä linkki on vajaa",
+    "badBody": "Palaa viestiin ja paina painiketta uudelleen. Jos viestissä on koodi, voit kirjoittaa sen sovellukseen Stilera."
+  },
+  "fr": {
+    "title": "Une dernière étape",
+    "body": "Appuie sur le bouton pour continuer dans Stilera.",
+    "button": "Ouvrir Stilera",
+    "hint": "Utilise l'appareil d'où tu as demandé l'e-mail. Sur un autre, n'appuie pas sur le bouton : saisis dans Stilera le code de l'e-mail.",
+    "doneTitle": "Stilera s'ouvre",
+    "doneBody": "Tu peux fermer cette page.",
+    "doneHelp": "Rien ne s'ouvre ? Retourne dans Stilera et demande un autre e-mail si besoin.",
+    "badTitle": "Ce lien est incomplet",
+    "badBody": "Retourne à l'e-mail et appuie de nouveau sur le bouton. Si l'e-mail contient un code, tu peux le saisir dans Stilera."
+  },
+  "hi": {
+    "title": "बस एक आख़िरी कदम",
+    "body": "Stilera में आगे बढ़ने के लिए बटन दबाएँ।",
+    "button": "Stilera खोलें",
+    "hint": "वही डिवाइस इस्तेमाल करें जिससे आपने ईमेल माँगा था। अगर आप किसी दूसरे डिवाइस पर हैं, तो बटन न दबाएँ: ईमेल में दिया कोड Stilera में डालें।",
+    "doneTitle": "Stilera खुल रहा है",
+    "doneBody": "आप यह पेज बंद कर सकते हैं।",
+    "doneHelp": "नहीं खुल रहा? Stilera पर वापस जाएँ और ज़रूरत हो तो दूसरा ईमेल माँगें।",
+    "badTitle": "यह लिंक अधूरा है",
+    "badBody": "ईमेल पर वापस जाएँ और बटन फिर से दबाएँ। अगर ईमेल में कोड है, तो आप उसे Stilera में डाल सकते हैं।"
+  },
+  "it": {
+    "title": "Un ultimo passo",
+    "body": "Premi il pulsante per continuare in Stilera.",
+    "button": "Apri Stilera",
+    "hint": "Usa il dispositivo da cui hai chiesto l'email. Se sei su un altro, non premere il pulsante: scrivi in Stilera il codice che trovi nell'email.",
+    "doneTitle": "Stilera si sta aprendo",
+    "doneBody": "Puoi chiudere questa pagina.",
+    "doneHelp": "Non si apre? Torna in Stilera e, se serve, chiedi un'altra email.",
+    "badTitle": "Questo link non è completo",
+    "badBody": "Torna all'email e premi di nuovo il pulsante. Se nell'email c'è un codice, puoi scriverlo in Stilera."
+  },
+  "ja": {
+    "title": "最後のステップ",
+    "body": "ボタンを押して Stilera で続けてください。",
+    "button": "Stilera を開く",
+    "hint": "メールをリクエストした端末で開いてください。別の端末の場合は、ボタンを押さずに、メールにあるコードを Stilera に入力してください。",
+    "doneTitle": "Stilera を開いています",
+    "doneBody": "このページは閉じてかまいません。",
+    "doneHelp": "開かない場合は Stilera に戻り、必要ならもう一度メールをリクエストしてください。",
+    "badTitle": "このリンクは不完全です",
+    "badBody": "メールに戻って、もう一度ボタンを押してください。メールにコードがある場合は、Stilera に入力できます。"
+  },
+  "ko": {
+    "title": "마지막 단계",
+    "body": "버튼을 눌러 Stilera에서 계속하세요.",
+    "button": "Stilera 열기",
+    "hint": "이메일을 요청한 기기를 사용하세요. 다른 기기라면 버튼을 누르지 말고, 이메일에 있는 코드를 Stilera에 입력하세요.",
+    "doneTitle": "Stilera를 여는 중입니다",
+    "doneBody": "이 페이지는 닫아도 됩니다.",
+    "doneHelp": "열리지 않나요? Stilera로 돌아가서 필요하면 이메일을 다시 요청하세요.",
+    "badTitle": "링크가 완전하지 않습니다",
+    "badBody": "이메일로 돌아가 버튼을 다시 누르세요. 이메일에 코드가 있으면 Stilera에 입력해도 됩니다."
+  },
+  "nl": {
+    "title": "Nog één stap",
+    "body": "Druk op de knop om verder te gaan in Stilera.",
+    "button": "Stilera openen",
+    "hint": "Gebruik het apparaat waarop je de e-mail hebt aangevraagd. Zit je op een ander? Druk dan niet op de knop, maar vul de code uit de e-mail in Stilera in.",
+    "doneTitle": "Stilera wordt geopend",
+    "doneBody": "Je kunt deze pagina sluiten.",
+    "doneHelp": "Gaat het niet open? Ga terug naar Stilera en vraag zo nodig een nieuwe e-mail aan.",
+    "badTitle": "Deze link is niet compleet",
+    "badBody": "Ga terug naar de e-mail en druk nog eens op de knop. Staat er een code in de e-mail, dan kun je die in Stilera invullen."
+  },
+  "no": {
+    "title": "Et siste steg",
+    "body": "Trykk på knappen for å fortsette i Stilera.",
+    "button": "Åpne Stilera",
+    "hint": "Bruk enheten der du ba om e-posten. Er du på en annen, lar du knappen være og skriver inn koden fra e-posten i Stilera.",
+    "doneTitle": "Stilera åpnes",
+    "doneBody": "Du kan lukke denne siden.",
+    "doneHelp": "Åpnes den ikke? Gå tilbake til Stilera og be om en ny e-post om nødvendig.",
+    "badTitle": "Denne lenken er ikke fullstendig",
+    "badBody": "Gå tilbake til e-posten og trykk på knappen igjen. Hvis det er en kode i e-posten, kan du skrive den inn i Stilera."
+  },
+  "pl": {
+    "title": "Jeszcze jeden krok",
+    "body": "Naciśnij przycisk, aby przejść dalej w Stilera.",
+    "button": "Otwórz Stilera",
+    "hint": "Użyj urządzenia, z którego wysłano prośbę o wiadomość. Na innym nie naciskaj przycisku: wpisz w Stilera kod z wiadomości.",
+    "doneTitle": "Stilera się otwiera",
+    "doneBody": "Możesz zamknąć tę stronę.",
+    "doneHelp": "Nie otwiera się? Wróć do Stilera i w razie potrzeby poproś o kolejną wiadomość.",
+    "badTitle": "Ten link jest niekompletny",
+    "badBody": "Wróć do wiadomości i jeszcze raz naciśnij przycisk. Jeśli w wiadomości jest kod, możesz go wpisać w Stilera."
+  },
+  "pt": {
+    "title": "Um último passo",
+    "body": "Toque no botão para continuar no Stilera.",
+    "button": "Abrir o Stilera",
+    "hint": "Use o dispositivo em que você pediu o e-mail. Se estiver em outro, não toque no botão: digite no Stilera o código do e-mail.",
+    "doneTitle": "O Stilera está abrindo",
+    "doneBody": "Você pode fechar esta página.",
+    "doneHelp": "Não abriu? Volte ao Stilera e, se precisar, peça outro e-mail.",
+    "badTitle": "Este link não está completo",
+    "badBody": "Volte ao e-mail e toque no botão de novo. Se houver um código no e-mail, você pode digitá-lo no Stilera."
+  },
+  "sv": {
+    "title": "Ett sista steg",
+    "body": "Tryck på knappen för att fortsätta i Stilera.",
+    "button": "Öppna Stilera",
+    "hint": "Använd enheten där du bad om mejlet. Är du på en annan, låt knappen vara och skriv in koden från mejlet i Stilera.",
+    "doneTitle": "Stilera öppnas",
+    "doneBody": "Du kan stänga den här sidan.",
+    "doneHelp": "Öppnas den inte? Gå tillbaka till Stilera och be om ett nytt mejl om det behövs.",
+    "badTitle": "Länken är inte fullständig",
+    "badBody": "Gå tillbaka till mejlet och tryck på knappen igen. Om det finns en kod i mejlet kan du skriva in den i Stilera."
+  }
+}

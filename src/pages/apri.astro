@@ -1,0 +1,174 @@
+---
+/**
+ * /apri/ — the page between an account email and the app (queue 376).
+ *
+ * Some mailboxes (Microsoft Safe Links, many universities) open every link of
+ * an email on their own to check it. The verify link of Supabase Auth works
+ * once, and its 8-digit code is the same key: once the mailbox had opened it,
+ * the student was left with a dead button AND a dead code. So the button of
+ * the email leads here, and the verify address is reached only when somebody
+ * presses the button.
+ *
+ * The address is https://stilera.app/apri/#<language>.<kind>.<token hash>,
+ * written by Fluera/supabase/templates/strumento/main.go. Rules this page
+ * keeps (tools/check-only-new-site.mjs, section 9, checks them on the build):
+ *   - what follows «#» is never sent to a server: the token stays out of logs;
+ *   - the auth server and the app's return address are written HERE. Nothing
+ *     in the link can change where the button goes (no open redirect);
+ *   - the verify address never becomes an href, a form or a prefetch: a
+ *     scanner that renders the page and follows its links finds none;
+ *   - no analytics, no third party, no web font; noindex, no referrer.
+ *
+ * It does not use BaseLayout/Head: those bring share cards and analytics.
+ * Same colours and font stack as the emails, so the two read as one step.
+ */
+import { createHash } from "node:crypto";
+import texts from "@/data/openApp/texts.json";
+
+/** Production auth server. The staging project keeps Supabase's own link. */
+const VERIFY = "https://fvsctxnvvjpticathfct.supabase.co/auth/v1/verify";
+/** FlueraAuthService.magicLinkRedirect: the only address the app comes back to. */
+const RETURN_TO = "fluera://login-callback";
+
+const json = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
+
+const script = `(function () {
+  var TEXTS = ${json(texts)};
+  var VERIFY = ${json(VERIFY)};
+  var RETURN_TO = ${json(RETURN_TO)};
+  // Kind in the link -> type the auth server wants. "guest" is a guest who
+  // signs up: same type as an address change, but its email carries a code.
+  var TYPES = { signup: "signup", magiclink: "magiclink", recovery: "recovery", email_change: "email_change", guest: "email_change" };
+  var el = function (id) { return document.getElementById(id); };
+  var known = function (code) { return Object.prototype.hasOwnProperty.call(TEXTS, code); };
+  var link = null;
+
+  function read() {
+    var raw = location.hash.slice(1);
+    try { raw = decodeURIComponent(raw); } catch (e) { /* keep it as it came */ }
+    var m = /^([a-z]{2})\\.([a-z_]+)\\.([A-Za-z0-9_-]{40,256})$/.exec(raw);
+    if (!m || !Object.prototype.hasOwnProperty.call(TYPES, m[2])) return null;
+    return { kind: m[2], token: m[3] };
+  }
+
+  function language() {
+    var first = location.hash.slice(1, 3);
+    if (location.hash.charAt(3) === "." && known(first)) return first;
+    var wanted = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < wanted.length; i++) {
+      var code = String(wanted[i]).toLowerCase().split("-")[0];
+      if (code === "nb" || code === "nn") code = "no";
+      if (known(code)) return code;
+    }
+    return "en";
+  }
+
+  function put(id, text) {
+    el(id).textContent = text || "";
+    el(id).hidden = !text;
+  }
+
+  function show(state) {
+    var lang = language();
+    var t = TEXTS[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    if (state === "ready") {
+      put("title", t.title); put("body", t.body); put("open", t.button);
+      // An address change has no code to type: nothing to say about devices.
+      put("note", link.kind === "email_change" ? "" : t.hint);
+    } else if (state === "done") {
+      put("title", t.doneTitle); put("body", t.doneBody); put("open", ""); put("note", t.doneHelp);
+    } else {
+      put("title", t.badTitle); put("body", t.badBody); put("open", ""); put("note", "");
+    }
+    document.title = el("title").textContent + " · Stilera";
+    el("page").hidden = false;
+  }
+
+  function start() {
+    link = read();
+    show(link ? "ready" : "bad");
+  }
+
+  el("open").addEventListener("click", function (event) {
+    // Only a person's press: a script calling click() is not one.
+    if (!event.isTrusted || !link) return;
+    var address = VERIFY + "?token=" + encodeURIComponent(link.token) + "&type=" + TYPES[link.kind] + "&redirect_to=" + encodeURIComponent(RETURN_TO);
+    // The link works once: a second press would only find it spent.
+    show("done");
+    el("title").focus();
+    location.assign(address);
+  });
+
+  // Another email opened in the same tab changes only what follows "#".
+  addEventListener("hashchange", start);
+  start();
+})();`;
+
+const hash = createHash("sha256").update(script).digest("base64");
+const csp = [
+  "default-src 'none'",
+  `script-src 'sha256-${hash}'`,
+  "style-src 'unsafe-inline'",
+  "img-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121318" media="(prefers-color-scheme: dark)" />
+    <title>Stilera</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style is:inline>
+      :root { color-scheme: light dark; --paper: #f6f3ec; --text: #1a1d29; --muted: #5b6070; --button: #1c2ec4; --focus: #1c2ec4; --edge: #e7e2d6; }
+      @media (prefers-color-scheme: dark) {
+        :root { --paper: #121318; --text: #ecedf2; --muted: #a3a8b8; --button: #4c5ff0; --focus: #9db0ff; --edge: transparent; }
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body {
+        margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; background: var(--paper); color: var(--text);
+        font: 400 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", "Hiragino Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+      main, noscript { margin: auto; width: 100%; max-width: 25rem; padding: 2rem 1.5rem; text-align: center; overflow-wrap: break-word; }
+      noscript { display: block; }
+      img { display: block; width: 64px; height: 64px; margin: 0 auto 1.75rem; border-radius: 15px; box-shadow: 0 0 0 1px var(--edge); }
+      h1 { margin: 0; font-size: 1.75rem; line-height: 1.25; font-weight: 600; text-wrap: balance; outline: none; }
+      p { margin: 0.625rem 0 0; text-wrap: pretty; }
+      button {
+        display: block; width: 100%; min-height: 3.25rem; margin: 1.75rem 0 0; padding: 0.6rem 1.25rem; border: 1px solid transparent; border-radius: 14px;
+        background: var(--button); color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 600; cursor: pointer;
+      }
+      button:hover { filter: brightness(1.08); }
+      button:active { filter: brightness(0.94); }
+      button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+      #note { margin-top: 1.5rem; color: var(--muted); font-size: 0.875rem; }
+    </style>
+  </head>
+  <body>
+    <main id="page" hidden>
+      <img src="/apple-touch-icon.png" width="64" height="64" alt="Stilera" />
+      <h1 id="title" tabindex="-1"></h1>
+      <p id="body"></p>
+      <button id="open" type="button" hidden></button>
+      <p id="note" hidden></p>
+    </main>
+    <noscript>
+      <p>This page needs JavaScript. You can type the code from the email in Stilera instead.</p>
+      <p lang="it">Questa pagina ha bisogno di JavaScript. In alternativa, scrivi in Stilera il codice che trovi nell'email.</p>
+    </noscript>
+    <script is:inline set:html={script} />
+  </body>
+</html>

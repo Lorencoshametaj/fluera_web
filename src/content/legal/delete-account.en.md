@@ -32,7 +32,7 @@ The button is there only if you signed in with an account. For a guest session, 
 
 You do not need to download the app again.
 
-1. Email **lorenco@fluera.dev** from the email address of your Stilera account: that is how we know the request comes from you.
+1. Email **lorenco@stilera.app** from the email address of your Stilera account: that is how we know the request comes from you.
 2. Subject: "Account deletion request".
 3. In the message: your account's email address and the sentence "I'd like to request the deletion of my Stilera account."
 
@@ -67,6 +67,6 @@ You can delete data from the cloud and keep the account:
 
 - **All your data in the cloud:** *Settings → Privacy* → **Delete my data from the cloud**, then confirm "Delete all cloud data?". This removes from the cloud all canvases with their strokes, photos, PDFs and lectures, the review cards with your answers, the concepts, the titles, the study data, the recognised text, the ink of your exams, the settings that travel and the folders, and turns sync off on all your devices. What stays: the account, the copies on your devices (until you delete them there) and the record of the sync switch (when you turned it on and off, with the privacy policy version), which is the proof of consent.
 - **A single canvas:** from the gallery move it to the **Trash**, then in the Trash tap **Delete forever**. It leaves the cloud with everything that belongs to it: strokes, photos, PDFs, lectures, review cards with their answers, concepts, titles, study data, recognised text and the ink of its exams.
-- **Other data, or without the app:** email **lorenco@fluera.dev** from your account's email address and tell us which data you want deleted. We answer within 30 days (art. 12.3 GDPR).
+- **Other data, or without the app:** email **lorenco@stilera.app** from your account's email address and tell us which data you want deleted. We answer within 30 days (art. 12.3 GDPR).
 
-For a question about deletion, email lorenco@fluera.dev.
+For a question about deletion, email lorenco@stilera.app.

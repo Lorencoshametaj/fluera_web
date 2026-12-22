@@ -96,7 +96,7 @@ export const FEATURES: FeatureRow[] = [
 
   // ── 2 · the transcript
   { id: "transcript", section: "transcript", plan: "free", gates: [], mentor: ["sbobine"], cloud: [], image: { src: "/img/home/transcript.webp", width: 720, height: 450, shape: "wide" } },
-  { id: "exam-asks", section: "transcript", plan: "free", gates: [], mentor: [], cloud: [], image: wide("exam-asks") },
+  { id: "exam-asks", section: "transcript", plan: "free", gates: ["imageReconstruction", "imageRiteRegion"], mentor: [], cloud: [], image: wide("exam-asks") },
   { id: "hear-again", section: "transcript", plan: "free", gates: ["studyBlocks"], mentor: [], cloud: [], image: tall("hear-again", 277) },
 
   // ── 3 · the web, with Stilonda

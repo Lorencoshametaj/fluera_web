@@ -37,7 +37,7 @@ codice, o «a cosa ha acconsentito questa persona» non ha risposta.)*
 **Editore / titolare del trattamento:** Lorenco Shametaj (persona fisica; «Stilera» è il marchio/prodotto —
 società in corso di costituzione, a cui il ruolo sarà trasferito),
 Via Boccaccio 44, 35128 Padova (PD), Italia. P. IVA: non ancora attribuita.
-**Contatti:** lorenco@fluera.dev (legale, segnalazioni di contenuti, privacy/cancellazione).
+**Contatti:** lorenco@stilera.app (legale, segnalazioni di contenuti, privacy/cancellazione).
 
 Le presenti Condizioni per i Creator disciplinano la **pubblicazione** di
 materiale di studio generato dagli utenti sul Stilera Marketplace. Esse
@@ -268,7 +268,7 @@ sono violatori recidivi nelle circostanze appropriate.
 7.1 **Notifica e azione (Art. 16 DSA).** Qualsiasi individuo o entità — utente
 Stilera o meno — può notificarci un Seed che ritiene contenuto illegale, utilizzando
 la funzione di segnalazione sulla pagina di condivisione pubblica (`/s/{hash}`) o
-scrivendo a **lorenco@fluera.dev**. Diamo seguito alle notifiche valide in modo
+scrivendo a **lorenco@stilera.app**. Diamo seguito alle notifiche valide in modo
 tempestivo, diligente, non arbitrario e obiettivo. Le modalità di ricezione e il
 flusso di lavoro sono specificati nella
 **procedura di notifica DMCA e DSA**.

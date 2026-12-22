@@ -17,7 +17,7 @@ Stilera è un servizio fornito da:
 - **Fornitore:** Lorenco Shametaj (persona fisica; "Stilera" è il marchio/prodotto — società in corso di costituzione)
 - **Indirizzo:** `Via Boccaccio 44, 35128 Padova (PD), Italia`
 - **P.IVA / C.F.:** non ancora attribuita (da inserire alla costituzione)
-- **Email di contatto:** support@fluera.dev
+- **Email di contatto:** support@stilera.app
 
 ## 2. Accettazione dei Termini
 
@@ -42,7 +42,7 @@ L'utente è responsabile della riservatezza delle credenziali e di tutte le atti
 ### 4.3 Età minima
 **Utilizzando Stilera dichiari di avere almeno 16 anni.** Se hai meno di 16 anni, non puoi creare un account né utilizzare il Servizio. Per gli utenti tra 16 e 18 anni, l'uso può richiedere il consenso del genitore o tutore secondo la legge applicabile (DLgs 196/2003 art. 2-quinquies in Italia; età minima di consenso digitale in altri ordinamenti UE).
 
-Se veniamo a conoscenza di un account creato da un minore di 16 anni, l'account viene sospeso e cancellato entro 30 giorni. Per segnalare un uso non conforme, scrivici a `support@fluera.dev`.
+Se veniamo a conoscenza di un account creato da un minore di 16 anni, l'account viene sospeso e cancellato entro 30 giorni. Per segnalare un uso non conforme, scrivici a `support@stilera.app`.
 
 ## 5. Licenza d'uso
 
@@ -98,14 +98,14 @@ riceve la motivazione della decisione. Chi aveva accesso lo perde; le copie già
 installate restano sui dispositivi di chi le ha, e questo non possiamo cambiarlo.
 
 **Ricorso.** Se ritieni che una rimozione sia sbagliata, scrivi a
-`lorenco@fluera.dev` indicando la scheda: la decisione viene riesaminata da una
+`lorenco@stilera.app` indicando la scheda: la decisione viene riesaminata da una
 persona. Puoi in ogni caso rivolgerti a un organismo di risoluzione
 extragiudiziale delle controversie o all'autorità giudiziaria.
 
 **Sospensione.** Chi carica ripetutamente contenuti vietati può vedersi sospesa
 la possibilità di condividere, e nei casi gravi l'account.
 
-**Contatti per segnalazioni e richieste di rimozione:** `lorenco@fluera.dev`.
+**Contatti per segnalazioni e richieste di rimozione:** `lorenco@stilera.app`.
 
 ## 7. Funzioni AI e limitazioni
 
@@ -183,5 +183,5 @@ Ai sensi dell'art. 14 Reg. UE 524/2013, l'utente consumatore può accedere alla 
 
 ## 16. Contatti
 
-- Supporto generale: support@fluera.dev
-- Privacy: lorenco@fluera.dev
+- Supporto generale: support@stilera.app
+- Privacy: lorenco@stilera.app

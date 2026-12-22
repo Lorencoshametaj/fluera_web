@@ -125,7 +125,7 @@ const copy: FeaturesCopy = {
     },
     "exam-asks": {
       title: "It’s on the exam",
-      line: "The sentences where the lecturer says something will be on the exam, gathered with their minute.",
+      line: "The sentences where the lecturer says something will be on the exam, gathered with their minute. One tap covers them with a box, and in review they come first.",
       alt: "The transcript reader with the “On the exam” tab open: three sentences from the lecturer, each with its minute, and the “On the exam” mark in the margin.",
     },
     "hear-again": {
@@ -233,12 +233,12 @@ const copy: FeaturesCopy = {
     },
     pdf: {
       title: "Write on your PDFs",
-      line: "Textbooks and slides open in the reader: highlight and write in the margin.",
+      line: "Textbooks and slides open in the reader: highlight and write in the margin, your device’s voice reads them to you sentence by sentence, and on the canvas the card shows the page you were on.",
       alt: "A textbook page on the water cycle with two highlighted sentences and two pen notes in the margin.",
     },
     lasso: {
       title: "Move it, and the rest makes room",
-      line: "Lasso part of your notes and take it where it’s needed; the notes nearby move by themselves.",
+      line: "Lasso part of your notes and take it where it’s needed; the notes nearby move by themselves. A diagram drawn by hand goes into the transcript as a sharp figure, and a tap on the figure takes you back to it on the canvas.",
       alt: "Biochemistry notes: the “Electron transport” block is lassoed, with the command bar below.",
     },
     export: {

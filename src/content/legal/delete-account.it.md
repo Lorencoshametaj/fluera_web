@@ -32,7 +32,7 @@ Il pulsante c'è solo se sei entrato con un account. Per una sessione da ospite,
 
 Non serve riscaricare l'app.
 
-1. Scrivi a **lorenco@fluera.dev** dall'indirizzo email del tuo account Stilera: così sappiamo che la richiesta viene da te.
+1. Scrivi a **lorenco@stilera.app** dall'indirizzo email del tuo account Stilera: così sappiamo che la richiesta viene da te.
 2. Oggetto: «Richiesta cancellazione account».
 3. Nel testo: l'indirizzo email del tuo account e la frase «Vorrei richiedere la cancellazione del mio account Stilera.»
 
@@ -67,6 +67,6 @@ Puoi cancellare dati dal cloud e tenere l'account:
 
 - **Tutti i tuoi dati dal cloud:** *Impostazioni → Privacy* → **Cancella i miei dati dal cloud**, poi conferma «Cancellare tutti i dati dal cloud?». Si tolgono dal cloud tutti i canvas con tratti, foto, PDF e lezioni, le carte del ripasso con le risposte, i concetti, i titoli, lo studio, il testo riconosciuto, l'inchiostro degli esami, le impostazioni che viaggiano e le cartelle, e la sincronizzazione si spegne su tutti i tuoi dispositivi. Restano l'account, le copie sui tuoi dispositivi (finché non le elimini lì) e la registrazione dell'interruttore della sincronizzazione (quando l'hai acceso e spento, con la versione dell'informativa), che è la prova del consenso.
 - **Un canvas solo:** dalla galleria mettilo nel **Cestino**, poi nel Cestino tocca **Elimina definitivamente**. Si toglie dal cloud insieme a ciò che gli appartiene: tratti, foto, PDF, lezioni, carte del ripasso con le risposte, concetti, titoli, studio, testo riconosciuto e l'inchiostro dei suoi esami.
-- **Altri dati, o senza l'app:** scrivi a **lorenco@fluera.dev** dall'indirizzo email del tuo account e dicci quali dati vuoi cancellare. Ti rispondiamo entro 30 giorni (art. 12.3 GDPR).
+- **Altri dati, o senza l'app:** scrivi a **lorenco@stilera.app** dall'indirizzo email del tuo account e dicci quali dati vuoi cancellare. Ti rispondiamo entro 30 giorni (art. 12.3 GDPR).
 
-Per una domanda sulla cancellazione scrivi a lorenco@fluera.dev.
+Per una domanda sulla cancellazione scrivi a lorenco@stilera.app.

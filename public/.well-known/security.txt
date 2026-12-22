@@ -11,7 +11,7 @@
 # `tools/security_txt_is_fresh.sh`, che diventa rosso in CI trenta giorni
 # prima della scadenza.
 
-Contact: mailto:support@fluera.dev
+Contact: mailto:support@stilera.app
 Expires: 2027-02-07T00:00:00.000Z
 Preferred-Languages: it, en
 Canonical: https://stilera.app/.well-known/security.txt

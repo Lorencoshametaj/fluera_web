@@ -125,7 +125,7 @@ const copy: FeaturesCopy = {
     },
     "exam-asks": {
       title: "Lo chiede all’esame",
-      line: "Le frasi in cui il prof dice che una cosa sarà all’esame, raccolte con il loro minuto.",
+      line: "Le frasi in cui il prof dice che una cosa sarà all’esame, raccolte con il loro minuto. Un tocco le copre con un riquadro, e nel ripasso vengono prima.",
       alt: "Il lettore della sbobina con la scheda «All’esame» aperta: tre frasi del prof, ognuna col suo minuto, e il segno «All’esame» a margine del testo.",
     },
     "hear-again": {
@@ -233,12 +233,12 @@ const copy: FeaturesCopy = {
     },
     pdf: {
       title: "Scrivi sui tuoi PDF",
-      line: "Il libro e le slide si aprono nel lettore: evidenzi e scrivi a margine.",
+      line: "Il libro e le slide si aprono nel lettore: evidenzi e scrivi a margine, la voce del dispositivo te li legge frase per frase, e sul canvas la scheda ti dice a che pagina eri.",
       alt: "Una pagina di un libro sul ciclo dell’acqua con due frasi evidenziate e due note a penna a margine.",
     },
     lasso: {
       title: "Sposti, e il resto fa spazio",
-      line: "Col lazo porti una parte di appunti dove serve; quelli vicini si spostano da soli.",
+      line: "Col lazo porti una parte di appunti dove serve; quelli vicini si spostano da soli. Uno schema fatto a mano entra nella sbobina come figura nitida, e un tocco sulla figura ti riporta lì sul canvas.",
       alt: "Appunti di biochimica: il blocco «Electron transport» è preso col lazo, con la barra dei comandi sotto.",
     },
     export: {

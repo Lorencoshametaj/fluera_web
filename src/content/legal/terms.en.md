@@ -17,7 +17,7 @@ Stilera is provided by:
 - **Provider:** Lorenco Shametaj (natural person; "Stilera" is the product/brand — a company is being incorporated)
 - **Address:** `Via Boccaccio 44, 35128 Padova (PD), Italia`
 - **VAT / Tax ID:** not yet assigned (to be added upon incorporation)
-- **Contact email:** support@fluera.dev
+- **Contact email:** support@stilera.app
 
 ## 2. Acceptance of Terms
 
@@ -42,7 +42,7 @@ You are responsible for keeping your credentials confidential and for all activi
 ### 4.3 Minimum age
 **By using Stilera you represent that you are at least 16 years old.** If you are under 16, you may not create an account or use the Service. For users between 16 and 18, use may require consent from a parent or guardian where required by applicable law (e.g. Italian Legislative Decree 196/2003 Art. 2-quinquies; minimum digital consent ages in other EU jurisdictions).
 
-If we become aware of an account created by a user under 16, we will suspend and delete the account within 30 days. To report non-compliant use, contact `support@fluera.dev`.
+If we become aware of an account created by a user under 16, we will suspend and delete the account within 30 days. To report non-compliant use, contact `support@stilera.app`.
 
 ## 5. License
 
@@ -97,14 +97,14 @@ author receives the reasons for the decision. Those who had access lose it;
 copies already installed stay on the devices of the people holding them, and that
 we cannot change.
 
-**Appeal.** If you believe a removal is wrong, write to `lorenco@fluera.dev`
+**Appeal.** If you believe a removal is wrong, write to `lorenco@stilera.app`
 identifying the card: the decision is reviewed by a person. You may in any case
 turn to an out-of-court dispute settlement body or to the courts.
 
 **Suspension.** Anyone repeatedly uploading prohibited content may have sharing
 suspended, and in serious cases the account.
 
-**Contact for reports and removal requests:** `lorenco@fluera.dev`.
+**Contact for reports and removal requests:** `lorenco@stilera.app`.
 
 ## 7. AI features and limitations
 
@@ -182,5 +182,5 @@ Under Article 14 of EU Regulation 524/2013, consumer users can access the Europe
 
 ## 16. Contacts
 
-- General support: support@fluera.dev
-- Privacy: lorenco@fluera.dev
+- General support: support@stilera.app
+- Privacy: lorenco@stilera.app

@@ -11,6 +11,7 @@ src/
   pages/index.astro, pages/it/index.astro   the two homes (TwoActHome)
   pages/legal/                              privacy, terms, creator terms, content policy
                                             (Italian at /legal/<doc>/, English at /legal/<doc>/en/)
+  pages/apri.astro                          where the button of the account emails leads, 16 languages (data/openApp)
   pages/404.astro                           unknown addresses; share links go to share.fluera.dev
   components/TwoActHome*.astro              the home
   components/PaperFrame.astro               header and footer of the legal pages and the 404

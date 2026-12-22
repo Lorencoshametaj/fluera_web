@@ -21,7 +21,7 @@ fonte: "Fluera/assets/legal/content_policy_it.md"
 **Si applica a:** il marketplace di modelli di studio Stilera ("Seed"), sia per i
 creatori sia per i lettori.
 **Pubblico:** utilizzato da persone di età pari o superiore a **16 anni**.
-**Contatto:** lorenco@fluera.dev
+**Contatto:** lorenco@stilera.app
 
 ---
 
@@ -147,7 +147,7 @@ farlo per legge, o per proteggere la sicurezza dei nostri utenti.
 **Chiunque può segnalare un Seed** — non ti serve un account Stilera e non devi
 essere la persona interessata. Usa il controllo di segnalazione sul contenuto
 stesso o sulla sua pagina di condivisione pubblica, oppure scrivi a
-**lorenco@fluera.dev**. Le segnalazioni finiscono nella stessa coda di moderazione
+**lorenco@stilera.app**. Le segnalazioni finiscono nella stessa coda di moderazione
 da cui lavorano i revisori.
 
 Quando effettui una segnalazione, scegli il motivo più appropriato:
@@ -175,7 +175,7 @@ navigazione, nella ricerca, tra i contenuti in evidenza e nelle pagine di
 condivisione — e puoi sbloccarlo in qualsiasi momento. Il blocco è **personale e
 riguarda solo te** (cambia ciò che *tu* vedi); la segnalazione è ciò che chiede a
 *noi* di esaminare un contenuto. Il filtraggio (revisione pre-pubblicazione), la
-segnalazione, il blocco e un contatto pubblicato (`lorenco@fluera.dev`) danno
+segnalazione, il blocco e un contatto pubblicato (`lorenco@stilera.app`) danno
 insieme a ogni lettore il controllo su ciò che vede.
 
 ---

@@ -21,7 +21,7 @@ fonte: "Fluera/assets/legal/content_policy_en.md"
 **Applies to:** the Stilera study-template marketplace ("Seeds"), for creators and
 readers alike.
 **Audience:** used by people aged **16 and over**.
-**Contact:** lorenco@fluera.dev
+**Contact:** lorenco@stilera.app
 
 ---
 
@@ -129,7 +129,7 @@ to, or to protect the safety of our users.
 
 **Anyone can report a Seed** — you don't need a Stilera account, and you don't
 have to be the person affected. Use the report control on the content itself or
-on its public share page, or email **lorenco@fluera.dev**. Reports go to the same
+on its public share page, or email **lorenco@stilera.app**. Reports go to the same
 moderation queue that reviewers work from.
 
 When you report, please choose the reason that fits best:
@@ -156,7 +156,7 @@ appearing for you across the marketplace — in browse, search, featured, and on
 share pages — and you can unblock them at any time. Blocking is **personal to
 you** (it changes what *you* see); reporting is what asks *us* to review content.
 Filtering (pre-publication review), reporting, blocking, and a published contact
-(`lorenco@fluera.dev`) together give every reader control over what they see.
+(`lorenco@stilera.app`) together give every reader control over what they see.
 
 ---
 
