@@ -1,0 +1,16 @@
+---
+// «The method» (queue 394, 22/12/2026): six ideas about how we remember, one
+// drawing each, and where they are in the app.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import MethodPage from "@/components/MethodPage.astro";
+import home from "@/data/twoActHome/en";
+import features from "@/data/features/en";
+import copy from "@/data/method/en";
+import { METHOD_PATH } from "@/data/method/types";
+---
+
+<BaseLayout title={copy.meta.title} description={copy.meta.description} locale="en" bodyClass="th-body" alternates={METHOD_PATH}>
+  <main id="main-content" tabindex="-1">
+    <MethodPage locale="en" copy={copy} features={features} home={home} />
+  </main>
+</BaseLayout>

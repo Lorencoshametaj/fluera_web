@@ -1,38 +1,17 @@
 /**
- * The home "in two acts" (Claude Design canvas v41, 2026-11-29), shown in
- * English and Italian. The other 14 locales keep `PremiumHome` until they are
- * translated in a round of their own.
+ * The home "in two acts" (Claude Design canvas v41, 2026-11-29; the short
+ * version since 2026-12-22, queues 383 and 392), in English and Italian.
  *
- * Prices and plan names are NOT here: they come from `src/data/pricing/<locale>.ts`,
- * which `fluera_engine/tool/public_truth_gate.dart` binds to `FlueraPricing`
- * and to the app's plan names. This file only carries words.
+ * No prices here, and none on the home (Lorenco, 22/12/2026): the page says
+ * what is free and links to /pricing/, whose figures come from
+ * `src/data/pricing/<locale>.ts`, bound to `FlueraPricing` by
+ * `fluera_engine/tool/public_truth_gate.dart`.
+ *
+ * The `id`s are public addresses: search results, emails and shared links use
+ * them. When a part of the page goes, its id moves to what replaces it
+ * (`tools/test-smoke.mjs` holds the full list).
  */
-import type { ClipId, SceneSpotId, StillId } from "./clips";
-import type { PricingTierId } from "../types";
-
-/** "before → after" in handwriting under a step. No numbers: time saved is
- *  not measured yet, so the line only names the chore and what replaces it. */
-export interface ChoreLine {
-  before: string;
-  after: string;
-}
-
-export interface ActStep {
-  /** Fragment id of the step (language-neutral, stable). */
-  id: string;
-  /** Label in the rail beside the steps. */
-  nav: string;
-  title: string;
-  body: string;
-  /** The demo clip of the step, or — until it is recorded — a still photo. */
-  clip?: ClipId;
-  still?: StillId;
-  /** The clip (aria-label of the video) or the still (alt) described for screen readers. */
-  alt: string;
-  chore?: ChoreLine;
-  /** Someone else's work seen in the clip (a video, a page): who made it and its licence. */
-  credits?: Credit[];
-}
+import type { SceneSpotId } from "./clips";
 
 /** One work by someone else shown in a demo. CC BY asks for the author, the
  *  source and the licence, each findable from the page; public domain has no
@@ -55,25 +34,21 @@ export interface HeroStop {
   target: "act1" | "cuts" | "act2";
 }
 
-export interface Act1Step extends ActStep {
-  /** Handwritten line above the title ("if you write by hand"). */
-  note: string;
+/** A short link to a card of the «What you can do» page. `feature` is the id of
+ *  its row in ../features/catalog.ts: a row that is gone breaks the build. */
+export interface AlsoLink {
+  /** Fragment id, when a step of the old, longer home had this address. */
+  id?: string;
+  text: string;
+  feature: string;
 }
 
-export interface Act2Step extends ActStep {
-  plan: "free" | "mentor";
-  /** Small print under the body. */
-  extra?: string;
-}
-
-export interface MoreStep {
-  plan: "free" | "mentor" | "anywhere";
-  title: string;
-  body: string;
-  clip: ClipId;
-  alt: string;
-  /** Handwritten caption under the clip. */
-  caption: string;
+/** One way of taking notes: its name, and two or three handwritten words. */
+export interface NoteWay {
+  id: string;
+  name: string;
+  hand: string;
+  feature: string;
 }
 
 export interface TwoActHomeCopy {
@@ -92,8 +67,9 @@ export interface TwoActHomeCopy {
   header: {
     homeLabel: string;
     navLabel: string;
-    /** `features` names the «What you can do» page (/features/, queue 300). */
-    nav: { act1: string; act2: string; features: string; pricing: string; privacy: string };
+    /** `features` names the «What you can do» page (/features/, queue 300),
+     *  `method` the page of the method (/method/, queue 394). */
+    nav: { act1: string; act2: string; features: string; method: string; pricing: string; privacy: string };
     cta: string;
   };
   stores: {
@@ -150,60 +126,46 @@ export interface TwoActHomeCopy {
     notesLine: string;
     credits?: Credit[];
   };
-  act1: {
-    kicker: string;
+  /** 1 · take notes: the seven ways, and what Stilera does with them. */
+  take: {
     title: string;
+    /** Fragment id of `body`, the hero's second stop («it sorts itself»). */
+    cutsId: string;
     body: string;
-    railLabel: string;
-    stageLabel: string;
-    steps: Act1Step[];
+    clipAlt: string;
+    ways: NoteWay[];
   };
-  bridge: { title: string; titleMark: string; chips: string[]; body: string };
-  act2: {
+  /** 2 · study: the veil, in three steps. */
+  veil: {
+    id: string;
     hand: string;
-    kicker: string;
     title: string;
+    pill: string;
     body: string;
-    railLabel: string;
-    stageLabel: string;
-    pills: { free: string; mentor: string };
-    closingHand: string;
-    steps: Act2Step[];
+    /** The home's only word about the method: a link to its page (queue 394). */
+    method: string;
+    clipAlt: string;
+    steps: { title: string; body: string }[];
+    alsoLabel: string;
+    also: AlsoLink[];
   };
-  /** Caption under every clip in the two acts. */
-  stageCaption: string;
-  /** Caption under a still photo in the two acts. */
-  stillCaption: string;
-  /** The link to the «What you can do» page (/features/, queue 300) at the
-   *  end of act 1, act 2 and «and then, there's this too». */
+  /** 3 · the exam, written and spoken. */
+  exam: {
+    id: string;
+    title: string;
+    pill: string;
+    body: string;
+    written: { title: string; body: string; clipAlt: string };
+    oral: { id: string; title: string; body: string; clipAlt: string };
+    alsoLabel: string;
+    also: AlsoLink[];
+  };
+  /** The link to the «What you can do» page (/features/, queue 300). */
   allFeatures: string;
-  /** Words before a step's credits ("In the demo:"). */
+  /** Words before the credits of the first clip ("In the demo:"). */
   creditsLabel: string;
-  /** aria-label of the "→" between the chore and what replaces it. */
-  becomes: string;
-  more: {
-    hand: string;
-    kicker: string;
-    title: string;
-    body: string;
-    pills: { free: string; mentor: string; anywhere: string };
-    steps: MoreStep[];
-  };
-  pricing: {
-    kicker: string;
-    title: string;
-    body: string;
-    /** One line per plan, in words; price, period and name come from the pricing data. */
-    what: Record<PricingTierId, string>;
-    /** Extra line under the Mentor period. */
-    mentorTrial: string;
-    /** Small line under the plans: the euros are the Italian store prices
-     *  (the base country, decision of 14/12/2026); every other store converts
-     *  them itself, and the app shows the store's own price. */
-    priceNote: string;
-    /** The link to the plan comparison page (/pricing/, queue 248). */
-    compare: string;
-  };
+  /** 4 · what is free, and the button to /pricing/. Never a figure here. */
+  free: { title: string; body: string; button: string };
   privacy: {
     title: string;
     points: { title: string; body: string }[];
@@ -221,6 +183,8 @@ export interface TwoActHomeCopy {
     name: string;
     place: string;
     navLabel: string;
+    /** «Help» (queue 395): in the footer only, the menu stays short. */
+    help: string;
     privacyPolicy: string;
     terms: string;
     language: string;

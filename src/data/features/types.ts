@@ -17,7 +17,10 @@ export interface FeatureWords {
   line: string;
   /** The picture described for screen readers. */
   alt: string;
-  /** Someone else's work seen in the picture. */
+  /** The demo clip of the card (`clip` in ./catalog.ts) described for screen
+   *  readers: the label of the video that «Watch» opens. */
+  clipAlt?: string;
+  /** Someone else's work seen in the picture and in the clip. */
   credits?: Credit[];
 }
 
@@ -45,6 +48,12 @@ export interface FeaturesCopy {
   /** "3 things" under an index entry. */
   count: (n: number) => string;
   up: string;
+  /** The button under a card's picture, «Watch · 15 s»: the length is the
+   *  file's own (`seconds` in ../twoActHome/clips.ts), never written here. */
+  watch: string;
+  /** The same button while its clip is open. */
+  closeClip: string;
+  seconds: (n: number) => string;
   creditsLabel: string;
   sections: Record<FeatureSectionKey, FeatureSectionWords>;
   /** The privacy section: words only (there is no screen to photograph). */

@@ -18,7 +18,7 @@ const data: PricingData = {
       features: [
         "Infinite canvas and handwriting",
         "Review, courses, every brush and export",
-        "4 new lecture notes a month",
+        "4 new lecture write-ups a month",
         "Mentor free to try for 14 days",
         "500 MB that match on all your devices, without audio",
         "Works offline too: your canvases stay on your device",
@@ -32,13 +32,13 @@ const data: PricingData = {
       price: "€29.99",
       period: "per year · annual only · 60 GB at €44.99 / year",
       tagline:
-        "Everything on phone, tablet and computer, without thinking about space.",
+        "Everything on your phone, tablet and computer, without worrying about space.",
       features: [
-        "20 GB instead of the 500 MB of the free plan",
-        "Recorded lectures, with the audio, on every device",
-        "Share a canvas and write in it together",
-        "If you stop, 6 months to download everything. The ink stays forever.",
-        "No extra study features: they are all in the free plan already",
+        "20 GB instead of the Free plan’s 500 MB",
+        "Recorded lectures, audio included, on every device",
+        "Share a canvas and write on it together",
+        "If you cancel, you have 6 months to download everything. Your handwritten notes stay forever.",
+        "No extra study features: they’re all in the Free plan already",
       ],
       cta: { label: "Choose Anywhere", href: "/beta" },
       highlighted: false,
@@ -49,9 +49,9 @@ const data: PricingData = {
       price: "€9.99",
       period: "per month · €84.99 / year (save €34.89)",
       tagline:
-        "A tutor who has read your notes, with a monthly allowance always shown as a percentage.",
+        "A tutor who’s read your notes, with a monthly allowance always shown as a percentage.",
       features: [
-        "Unlimited lecture notes",
+        "Unlimited lecture write-ups",
         "Asks you questions about what you wrote",
         "Gives you an oral exam and tells you what is missing",
         "Gives a title to every concept you write",
@@ -105,7 +105,7 @@ const data: PricingData = {
     },
     {
       q: "What happens to my canvases if I cancel?",
-      a: "They stay yours, on your device: canvas, review, courses, brushes and export keep working for free. If you had Anywhere, you get 6 months to download everything, and the ink stays forever. Nothing is deleted without an explicit action from you.",
+      a: "They stay yours, on your device: canvas, review, courses, brushes and export keep working for free. If you had Anywhere, you get 6 months to download everything, and your handwritten notes stay forever. Nothing is deleted without an explicit action from you.",
     },
     {
       q: "Refund policy?",

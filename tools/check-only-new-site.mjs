@@ -8,7 +8,9 @@
  * safety» links — and since 16/12/2026 —
  * queue 248 — the page that compares the plans, /pricing/ and /it/pricing/;
  * since 18/12/2026 — queue 300 — «What you can do», /features/ and /it/features/;
- * since 22/12/2026 — queue 376 — /apri/, the page the account emails open)
+ * since 22/12/2026 — queue 376 — /apri/, the page the account emails open, and
+ * — queue 394 — «The method», /method/ and /it/metodo/, and — queue 395 —
+ * «Help», /help/ and /it/aiuto/, the support address of the two stores)
  * and the 404 page that rescues old share links. The old multi-page site (16 languages, science,
  * blog, docs…) carried the name «Fluera», a mark registered in the EU by
  * someone else, and is gone from the tracked tree. Every address it used to
@@ -20,20 +22,22 @@
  *      mailboxes are lowercase, see 8) — and, since the mirror
  *      publishes every built file, any HTML, CSS, script or text file that
  *      names it in its source (comments and font names included);
- *   2. the language menu of the home or of the plans page offers anything
- *      but Italiano and English (each pointing at its own page);
+ *   2. the language menu of the home, of the plans page, of «What you can do»,
+ *      of «The method» or of «Help» offers anything but Italiano and English (each
+ *      pointing at its own page);
  *   3. a real page exists outside the new site (anything that is not the
- *      home, the plans page, /apri/, a legal page or the 404 must be a redirect
- *      stub) — and the plans page itself is a redirect again, or its two
- *      addresses are back in the retired list (they were retired on
- *      14/12/2026 and reused on purpose by queue 248);
+ *      home, one of the pages of SUBPAGES below, /apri/, a legal page or the
+ *      404 must be a redirect stub) — and one of those pages is a redirect
+ *      again, or its two addresses are back in the retired list (the plans
+ *      page's were retired on 14/12/2026 and reused on purpose by queue 248);
  *   4. an old address (src/data/retired-paths.json, measured on the last
  *      build of the old site) does not redirect to the new home — English
  *      to /, /it/… to /it/;
  *   5. an address the app, the stores, the share pages or Flathub use does
  *      not respond;
  *   6. the 404 page lost the rescue of old share links (/s/<id>, /collab/<id>…);
- *   7. the sitemap lists anything but the two homes and the two plans pages;
+ *   7. the sitemap lists anything but the two homes and the pages of SUBPAGES,
+ *      EN and IT;
  *   8. the site does not live on stilera.app (queue 220, 2026-12-14): CNAME,
  *      canonical, sitemap and structured data must say https://stilera.app,
  *      and no built file may name fluera.dev except share.fluera.dev (the
@@ -80,10 +84,18 @@ const PRICING_PATHS = ["/pricing/", "/it/pricing/"];
 /** «What you can do», EN and IT (queue 300, 18/12/2026). */
 const FEATURES_PAGES = ["features/index.html", "it/features/index.html"];
 const FEATURES_PATHS = ["/features/", "/it/features/"];
+/** «The method», EN and IT (queue 394, 22/12/2026): the Italian address is a word of its own. */
+const METHOD_PAGES = ["method/index.html", "it/metodo/index.html"];
+const METHOD_PATHS = ["/method/", "/it/metodo/"];
+/** «Help», EN and IT (queue 395, 22/12/2026): the support address given to the App Store and Google Play. */
+const HELP_PAGES = ["help/index.html", "it/aiuto/index.html"];
+const HELP_PATHS = ["/help/", "/it/aiuto/"];
 /** The pages besides the homes, each with its own language menu. */
 const SUBPAGES = [
   { pages: PRICING_PAGES, paths: PRICING_PATHS, menu: "data-cp-lang", what: "the page that compares the plans (queue 248)" },
   { pages: FEATURES_PAGES, paths: FEATURES_PATHS, menu: "data-ft-lang", what: "«What you can do» (queue 300)" },
+  { pages: METHOD_PAGES, paths: METHOD_PATHS, menu: "data-mt-lang", what: "«The method» (queue 394)" },
+  { pages: HELP_PAGES, paths: HELP_PATHS, menu: "data-hp-lang", what: "«Help» (queue 395)" },
 ];
 const SUB_PAGES = SUBPAGES.flatMap((s) => s.pages);
 const SUB_PATHS = SUBPAGES.flatMap((s) => s.paths);
@@ -103,7 +115,8 @@ const REAL_PAGES = new Set([
 
 /**
  * Addresses that must keep responding (a file in dist). Who uses them:
- * the app (legal pages, the site root), the account emails (/apri/, queue
+ * the app (legal pages, the site root), the two stores (/help/, /it/aiuto/:
+ * their support address, queue 395), the account emails (/apri/, queue
  * 376: without it the button of every email is dead), the share pages of share.fluera.dev
  * (/beta/, /it/beta/ while the stores are closed), Flathub's metainfo
  * (/docs, /contact, /flathub/*.png), Android/iOS link verification
@@ -225,7 +238,7 @@ for (const home of ["index.html", "it/index.html"]) {
   }
 }
 
-// The plans page and «What you can do» have their own menu: each language
+// The pages besides the homes have their own menu: each language
 // points at the same page in that language.
 for (const sub of SUBPAGES) {
   for (const page of sub.pages) {
@@ -254,7 +267,7 @@ for (const rel of htmlFiles) {
 if (strayPages.length) {
   fail(`${strayPages.length} page(s) of the old site are still built, e.g. ${strayPages.slice(0, 5).join(", ")}`);
 }
-// The plans page and «What you can do» are real pages, not stubs: a redirect
+// The pages besides the homes are real pages, not stubs: a redirect
 // left in retired-paths.json (or added back) would win over them.
 for (const sub of SUBPAGES) {
   for (const page of sub.pages) {
@@ -318,14 +331,15 @@ if (existsSync(join(DIST, "404.html"))) {
   }
 }
 
-// ── 7 · the sitemap lists the two homes only ─────────────────────────────────
+// ── 7 · the sitemap lists the homes and their pages only ─────────────────────
 const sitemaps = existsSync(DIST)
   ? readdirSync(DIST).filter((f) => /^sitemap-\d+\.xml$/.test(f))
   : [];
 const locs = sitemaps.flatMap((f) => [...read(f).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
-const extraLocs = locs.filter((l) => !/^https:\/\/[^/]+\/(it\/)?((pricing|features)\/)?$/.test(l));
-if (extraLocs.length) fail(`sitemap lists ${extraLocs.length} address(es) besides the two homes, the two plans pages and the two «What you can do» pages, e.g. ${extraLocs.slice(0, 3).join(", ")}`);
-const missingLocs = ["/", "/it/", ...SUB_PATHS].filter((p) => !locs.some((l) => l.endsWith(p) && new URL(l).pathname === p));
+const SITE_PATHS = ["/", "/it/", ...SUB_PATHS];
+const extraLocs = locs.filter((l) => !SITE_PATHS.includes(new URL(l).pathname));
+if (extraLocs.length) fail(`sitemap lists ${extraLocs.length} address(es) besides the two homes and the ${SUB_PATHS.length} pages of the site (${SUB_PATHS.join(", ")}), e.g. ${extraLocs.slice(0, 3).join(", ")}`);
+const missingLocs = SITE_PATHS.filter((p) => !locs.some((l) => l.endsWith(p) && new URL(l).pathname === p));
 if (locs.length && missingLocs.length) fail(`sitemap does not list ${missingLocs.join(", ")}`);
 
 // ── 8 · the site lives on stilera.app ────────────────────────────────────────
@@ -432,4 +446,4 @@ if (defects.length) {
   for (const d of defects) console.error(`✗ ${d}`);
   process.exit(1);
 }
-console.log("✓ only the new site is online: two homes, the plans page EN/IT, ten legal pages, /apri/ for the emails, the 404; old addresses land on the home; it lives on https://stilera.app");
+console.log("✓ only the new site is online: two homes, the plans page, «What you can do», «The method» and «Help» EN/IT, ten legal pages, /apri/ for the emails, the 404; old addresses land on the home; it lives on https://stilera.app");

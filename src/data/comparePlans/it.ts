@@ -29,6 +29,7 @@ const copy: ComparePlansCopy = {
       "Senza pubblicità",
     ],
   },
+  mentorTrial: "Prova 14 giorni gratis",
   groups: [
     {
       title: "Sui tuoi dispositivi",
@@ -131,6 +132,7 @@ const copy: ComparePlansCopy = {
       ],
     },
   ],
+  priceNote: "Prezzi per l’Italia, in euro. Nello store vedi il prezzo del tuo paese.",
   notes: [
     "Prezzi IVA inclusa. Ti abboni dall’app, sul telefono o sul tablet; il piano vale poi su tutti i tuoi dispositivi, computer compresi. Si disdice da Google Play o dall’App Store.",
   ],

@@ -1,0 +1,12 @@
+---
+/** Handwriting with its arrows drawn: the hand font (Caveat) has no «→». */
+const parts = Astro.props.text.split("→");
+
+export interface Props {
+  text: string;
+}
+---
+
+{parts.map((part, i) => (
+  <Fragment>{i > 0 && <svg class="mt-arrow" viewBox="0 0 17 10" aria-hidden="true"><path d="M1 5.4 C5 4.6 11 4.8 15.4 5 M11.4 1.4 L15.6 5 L11.6 8.8" /></svg>}{part}</Fragment>
+))}

@@ -19,6 +19,8 @@ import { t } from "@/lib/i18n";
 import type { PricingData, PricingTierId } from "@/data/types";
 import type { ComparePlansCopy, CellValue } from "@/data/comparePlans/types";
 import type { TwoActHomeCopy } from "@/data/twoActHome/types";
+import { HELP_PATH } from "@/data/help/types";
+import { METHOD_PATH } from "@/data/method/types";
 import { SITE } from "@/lib/site";
 
 export interface Props {
@@ -39,7 +41,7 @@ const plans = pricing.tiers.map((tier) => ({
   price: tier.price,
   // "per year · annual only · 60 GB at €44.99 / year" → one line each.
   period: tier.period.split(" · "),
-  trial: tier.id === "ia" ? home.pricing.mentorTrial : null,
+  trial: tier.id === "ia" ? copy.mentorTrial : null,
   badge: tier.highlighted ? tier.badge ?? null : null,
   hl: tier.highlighted === true,
 }));
@@ -67,7 +69,8 @@ const year = new Date().getFullYear();
         <a href={onHome(ids.act1)}>{home.header.nav.act1}</a>
         <a href={onHome(ids.act2)}>{home.header.nav.act2}</a>
         <a href={locale === "en" ? "/features/" : `/${locale}/features/`}>{home.header.nav.features}</a>
-        <a href={onHome(ids.pricing)} aria-current="page">{home.header.nav.pricing}</a>
+        <a href={METHOD_PATH[locale]}>{home.header.nav.method}</a>
+        <a href={pricingOf(locale)} aria-current="page">{home.header.nav.pricing}</a>
         <a href={onHome(ids.privacy)}>{home.header.nav.privacy}</a>
       </nav>
       <a class="cp-cta" href={onHome(ids.download)}>{home.header.cta}</a>
@@ -151,7 +154,7 @@ const year = new Date().getFullYear();
       ))}
     </table>
     <div class="cp-notes">
-      <p>{home.pricing.priceNote}</p>
+      <p>{copy.priceNote}</p>
       {copy.notes.map((note) => <p>{note}</p>)}
     </div>
   </section>
@@ -184,6 +187,9 @@ const year = new Date().getFullYear();
       <span class="cp-foot-copy">© {year} {home.footer.name} · {home.footer.place}</span>
       <nav class="cp-foot-nav" aria-label={home.footer.navLabel}>
         <a href={locale === "en" ? "/features/" : `/${locale}/features/`}>{home.header.nav.features}</a>
+        <a href={METHOD_PATH[locale]}>{home.header.nav.method}</a>
+        <a href={pricingOf(locale)} aria-current="page">{home.header.nav.pricing}</a>
+        <a href={HELP_PATH[locale]}>{home.footer.help}</a>
         <a href={legal("privacy")}>{home.footer.privacyPolicy}</a>
         <a href={legal("terms")}>{home.footer.terms}</a>
         <a href={SITE.community.discord} rel="noopener">Discord</a>

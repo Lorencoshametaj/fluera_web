@@ -6,39 +6,40 @@
  *
  * `t` is the second the clip opens on (`#t=` fragment): the first frames of
  * several clips are an empty canvas, and a blank device reads as broken.
+ * `seconds` is the length of the file, shown on the «Watch» buttons of the
+ * «What you can do» page (queue 392): `tools/test-smoke.mjs` reads it back
+ * from the mp4 itself.
  */
-export type Device = "tablet" | "laptop" | "phone" | "bare";
 
 export const CLIPS = {
   // 2026-12-04, the first screen: one course with every way of taking notes
   // in it, the browser beside the notes, then the video lecture going on over
   // the canvas and its minute put in the notes. See SCENE below.
-  fullCanvas: { file: "full-canvas.mp4", t: 0.5, device: "tablet" },
-  opening: { file: "opening.mp4", t: 14.4, device: "tablet" },
-  pen: { file: "pen.mp4", t: 6, device: "tablet" },
-  keyboard: { file: "keyboard.mp4", t: 15.2, device: "laptop" },
-  whiteboard: { file: "whiteboard.mp4", t: 12, device: "phone" },
-  slides: { file: "slides.mp4", t: 14.5, device: "laptop" },
-  conceptCuts: { file: "concept-cuts.mp4", t: 3.5, device: "tablet" },
-  veil: { file: "veil.mp4", t: 8.7, device: "tablet" },
-  boxes: { file: "boxes.mp4", t: 10, device: "tablet" },
-  rewriteCourse: { file: "rewrite-course.mp4", t: 12, device: "tablet" },
-  whereWasIt: { file: "where-was-it.mp4", t: 4, device: "tablet" },
-  nextDay: { file: "next-day.mp4", t: 1.5, device: "phone" },
-  tutor: { file: "tutor.mp4", t: 5, device: "tablet" },
-  exam: { file: "exam.mp4", t: 4, device: "tablet" },
-  lasso: { file: "lasso.mp4", t: 0.8, device: "tablet" },
-  pdf: { file: "pdf.mp4", t: 0.5, device: "tablet" },
-  solveWithMe: { file: "solve-with-me.mp4", t: 0.5, device: "tablet" },
-  formulas: { file: "formulas.mp4", t: 0.5, device: "tablet" },
-  // A montage of real captures (2026-10-16) set into device frames: shown
-  // without the tablet frame, and captioned as such.
-  devices: { file: "devices.mp4", t: 0.3, device: "bare" },
-  timelapse: { file: "timelapse.mp4", t: 0.8, device: "tablet" },
+  fullCanvas: { file: "full-canvas.mp4", t: 0.5, seconds: 14.63 },
+  opening: { file: "opening.mp4", t: 14.4, seconds: 17.17 },
+  pen: { file: "pen.mp4", t: 6, seconds: 14.73 },
+  keyboard: { file: "keyboard.mp4", t: 15.2, seconds: 15.93 },
+  whiteboard: { file: "whiteboard.mp4", t: 12, seconds: 15.67 },
+  slides: { file: "slides.mp4", t: 14.5, seconds: 15.67 },
+  conceptCuts: { file: "concept-cuts.mp4", t: 3.5, seconds: 15.97 },
+  veil: { file: "veil.mp4", t: 8.7, seconds: 24.17 },
+  boxes: { file: "boxes.mp4", t: 10, seconds: 14.43 },
+  rewriteCourse: { file: "rewrite-course.mp4", t: 12, seconds: 14.87 },
+  whereWasIt: { file: "where-was-it.mp4", t: 4, seconds: 16.0 },
+  nextDay: { file: "next-day.mp4", t: 1.5, seconds: 15.97 },
+  tutor: { file: "tutor.mp4", t: 5, seconds: 15.1 },
+  exam: { file: "exam.mp4", t: 4, seconds: 14.37 },
+  lasso: { file: "lasso.mp4", t: 0.8, seconds: 10.53 },
+  pdf: { file: "pdf.mp4", t: 0.5, seconds: 10.5 },
+  solveWithMe: { file: "solve-with-me.mp4", t: 0.5, seconds: 14.27 },
+  formulas: { file: "formulas.mp4", t: 0.5, seconds: 8.1 },
+  // A montage of real captures (2026-10-16) set into device frames.
+  devices: { file: "devices.mp4", t: 0.3, seconds: 7.83 },
+  timelapse: { file: "timelapse.mp4", t: 0.8, seconds: 10.0 },
   // 2026-12-03, recorded in flutter_tester with the real oral-exam widgets of
   // main c6bed5cd5 (the AI's words are fixtures, as in `exam`; the dictation
   // arrives a whole phrase at a time, as Whisper does on the device).
-  oral: { file: "oral.mp4", t: 8.3, device: "phone" },
+  oral: { file: "oral.mp4", t: 8.3, seconds: 15.9 },
   // 2026-12-03, the Linux app (debug build of main c6bed5cd5) on the bench,
   // English interface. `web`: en.wikipedia.org "Phagocytosis" in Stilonda
   // beside the canvas; a sentence taken with the pen's lasso flies into the
@@ -49,9 +50,9 @@ export const CLIPS = {
   // `rifinitura/web.py`. `videoLecture`: NASA
   // SVS "The Water Cycle" (public domain) plays in Stilonda, goes on in the
   // corner above the canvas, and its minute lands in the notes.
-  web: { file: "web.mp4", t: 8.6, device: "laptop" },
-  videoLecture: { file: "video-lecture.mp4", t: 13, device: "laptop" },
-} as const satisfies Record<string, { file: string; t: number; device: Device }>;
+  web: { file: "web.mp4", t: 8.6, seconds: 10.0 },
+  videoLecture: { file: "video-lecture.mp4", t: 13, seconds: 15.67 },
+} as const satisfies Record<string, { file: string; t: number; seconds: number }>;
 
 export type ClipId = keyof typeof CLIPS;
 
@@ -71,18 +72,6 @@ export const TOUR = {
   seconds: 90,
   chapters: [0, 30, 48],
 } as const;
-
-/**
- * Still photos of the real app, for steps whose clip is not recorded yet
- * (Lorenco, 2026-11-30: "a static image for now, the animations later").
- * `transcript`: the Linux app on the bench of 2026-11-29 with a real
- * transcript open in the reader (`~/.cache/fluera_tools/sbobina/…/s17_editor.png`).
- */
-export const STILLS = {
-  transcript: { file: "transcript.webp", width: 720, height: 450, device: "laptop" },
-} as const satisfies Record<string, { file: string; width: number; height: number; device: Device }>;
-
-export type StillId = keyof typeof STILLS;
 
 /** What the page writes a handwritten note about, in the full canvas of the
  *  first screen: each kind of note, the browser beside the notes, the video
@@ -130,4 +119,16 @@ export const SCENE: Record<SceneSpotId, SceneSpot> = {
 export function clipSrc(id: ClipId): string {
   const clip = CLIPS[id];
   return `/video/home/${clip.file}#t=${clip.t}`;
+}
+
+/** The frame a clip opens on, as a picture: what the home shows before the clip
+ *  plays, without JavaScript, and with reduced motion (queue 392). Made from
+ *  the clip itself by `tools/home-posters.sh`. */
+export function clipPoster(id: ClipId): string {
+  return `/img/home/clips/${CLIPS[id].file.replace(/\.mp4$/, ".webp")}`;
+}
+
+/** The clip's file without the opening second: the «Watch» link of a card. */
+export function clipFile(id: ClipId): string {
+  return `/video/home/${CLIPS[id].file}`;
 }

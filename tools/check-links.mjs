@@ -9,10 +9,14 @@
  *   - extensionless internal links must carry a trailing slash (the
  *     trailing-slash-normalizer integration guarantees it; a regression here
  *     reintroduces a 301 on every internal click on GitHub Pages)
+ *   - a «#part» must exist in the page it points at (queue 392: the home sends
+ *     to the cards of /features/, and a lost id lands silently at the top)
  *
  * This gate exists because the site shipped for weeks with /demo linked from
  * every page's footer (1305 pages) and seven press-kit downloads that were
  * 404s — all invisible to build, smoke tests and Lighthouse.
+ *
+ * `--dist <folder>` checks another build (used to seed defects on a copy).
  *
  * Exits 0 when clean, 1 with a defect list otherwise.
  */
@@ -21,7 +25,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve, join } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const DIST = resolve(__dirname, "..", "dist");
+const distAt = process.argv.indexOf("--dist");
+const DIST = resolve(distAt > 0 ? process.argv[distAt + 1] : resolve(__dirname, "..", "dist"));
 
 if (!existsSync(DIST)) {
   console.error(`✗ dist/ not found at ${DIST}. Run \`npm run build\` first.`);
@@ -47,6 +52,17 @@ const htmlFiles = [];
 const ATTR = /(?:href|src)="(\/[^"]*)"/g;
 const broken = new Map(); // url -> count
 const slashless = new Map(); // url -> count
+const lostParts = new Map(); // "page#part" -> count
+let partsSeen = 0;
+
+const idsOf = new Map(); // html file -> the ids in it
+function hasPart(file, part) {
+  if (!idsOf.has(file)) {
+    const html = readFileSync(file, "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
+    idsOf.set(file, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+  }
+  return idsOf.get(file).has(part);
+}
 
 for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
@@ -76,6 +92,18 @@ for (const file of htmlFiles) {
   }
 }
 
+for (const file of htmlFiles) {
+  const html = readFileSync(file, "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
+  for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]*#[^"]+)"/g)) {
+    if (!/^[/#]/.test(href) || href.startsWith("//")) continue; // outbound
+    const [path, part] = href.split("#");
+    const target = path === "" ? file : join(DIST, path.split("?")[0].slice(1), "index.html");
+    if (!existsSync(target)) continue; // reported as broken above
+    partsSeen++;
+    if (!hasPart(target, decodeURIComponent(part))) bump(lostParts, `${path || file.slice(DIST.length)}#${part}`);
+  }
+}
+
 function bump(map, key) {
   map.set(key, (map.get(key) ?? 0) + 1);
 }
@@ -89,6 +117,18 @@ if (broken.size > 0) {
   for (const [url, n] of [...broken.entries()].sort((a, b) => b[1] - a[1]).slice(0, 30)) {
     console.error(`   ${String(n).padStart(5)}×  ${url}`);
   }
+}
+
+if (partsSeen === 0) {
+  failed = true;
+  console.error("\n✗ no «#part» link seen at all: the check reads nothing (the home alone has dozens).");
+}
+if (lostParts.size > 0) {
+  failed = true;
+  console.error(`\n✗ ${lostParts.size} link(s) point at a part of a page that is not there:`);
+  for (const [url, n] of lostParts) console.error(`   ${String(n).padStart(5)}×  ${url}`);
+} else {
+  console.log(`Parts of pages: ${partsSeen} «#…» links, all land.`);
 }
 
 if (slashless.size > 0) {

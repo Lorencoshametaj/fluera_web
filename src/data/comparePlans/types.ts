@@ -58,7 +58,13 @@ export interface ComparePlansCopy {
   rowsHeader: string;
   /** What every plan has, the free one included. */
   everyPlan: { title: string; items: string[] };
+  /** Extra line under the Mentor period. */
+  mentorTrial: string;
   groups: CompareGroup[];
+  /** Small line under the table: the euros are the Italian store prices (the
+   *  base country, decision of 14/12/2026); every other store converts them
+   *  itself, and the app shows the store's own price. */
+  priceNote: string;
   /** Small lines under the table. */
   notes: string[];
   faqTitle: string;

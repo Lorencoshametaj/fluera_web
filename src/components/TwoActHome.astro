@@ -12,23 +12,26 @@
  * page, and a full canvas of the real app (every way of taking notes, one
  * course) fills the width, with the page's handwritten notes over it.
  *
- * How it moves (the canvas's behaviour, in vanilla JS at the bottom):
- * - Acts 1 and 2: a rail on the left, the steps in the middle, a sticky stage
- *   on the right playing the clip of the step being read (IntersectionObserver
- *   with rootMargin -42% / -52%). Below 760 px everything is one column and
- *   the stage sticks to the top.
- * - "and then, there's this too…": one clip at a time; when a clip ends the
- *   next step starts, until a step is picked by hand (then its clip loops).
- * - prefers-reduced-motion: nothing plays on its own; every clip shows its
- *   frame and native controls.
- * Clips only load when their section is near the viewport.
+ * Short since 2026-12-22 (queues 383 and 392, «vai con i consigliati»): about
+ * six screens instead of seventeen. One demo per idea, five clips in all; the
+ * other demos open from the cards of the «What you can do» page, and every row
+ * of links here leads to its card. The prices are not here: a band says what is
+ * free and opens /pricing/. The addresses of the sections and steps the page
+ * used to have all still land on something: `ids` and the `id`s in the data.
+ *
+ * How it moves (vanilla JS at the bottom): a clip plays while it is near the
+ * viewport and loads its file only then; before that, without JavaScript, and
+ * with prefers-reduced-motion (nothing plays on its own, native controls), its
+ * poster shows.
  */
 import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
-import type { PricingData } from "@/data/types";
 import type { TwoActHomeCopy } from "@/data/twoActHome/types";
-import { CLIPS, SCENE, STILLS, clipSrc, type SceneSpotId } from "@/data/twoActHome/clips";
-import type { ActStep } from "@/data/twoActHome/types";
+import { SCENE, clipPoster, clipSrc, type SceneSpotId } from "@/data/twoActHome/clips";
+import type { FeaturesCopy } from "@/data/features/types";
+import { featureHref as hrefOfFeature } from "@/data/features/href";
+import { HELP_PATH } from "@/data/help/types";
+import { METHOD_PATH } from "@/data/method/types";
 import { SITE, STORE_LINKS, type StoreId } from "@/lib/site";
 import TwoActHomeDesktop from "@/components/TwoActHomeDesktop.astro";
 import TwoActHomeTour from "@/components/TwoActHomeTour.astro";
@@ -36,10 +39,11 @@ import TwoActHomeTour from "@/components/TwoActHomeTour.astro";
 export interface Props {
   locale: Locale;
   copy: TwoActHomeCopy;
-  pricing: PricingData;
+  /** The «What you can do» page in the same language: the links go to its cards. */
+  features: FeaturesCopy;
 }
 
-const { locale, copy, pricing } = Astro.props;
+const { locale, copy, features } = Astro.props;
 const ids = copy.ids;
 
 const STORES: { id: StoreId; name: string; verb: "getItOn" | "downloadOn" }[] = [
@@ -60,23 +64,18 @@ const stores = STORES.map((store) => {
   };
 });
 
-// The hero's path: take notes (act 1) → it sorts itself (the concept-cuts
-// step of act 1) → study (act 2).
-const cutsStep = copy.act1.steps.find((step) => step.clip === "conceptCuts");
-if (!cutsStep) throw new Error("TwoActHome: act 1 has no concept-cuts step for the hero's path");
-const stopHref = { act1: `#${ids.act1}`, cuts: `#${cutsStep.id}`, act2: `#${ids.act2}` };
+// The hero's path: take notes → it sorts itself (the line about courses and
+// concepts) → study.
+const stopHref = { act1: `#${ids.act1}`, cuts: `#${copy.take.cutsId}`, act2: `#${ids.act2}` };
 const sceneNotes = (Object.keys(SCENE) as SceneSpotId[]).flatMap((spot) =>
   SCENE[spot].map((w) => ({ spot, text: copy.hero.notes[spot], ...w, when: [[w.from, w.to]] })),
 );
 
-const plans = pricing.tiers.map((tier) => ({
-  ...tier,
-  what: copy.pricing.what[tier.id],
-  trial: tier.id === "ia" ? copy.pricing.mentorTrial : null,
-}));
-
 // The «What you can do» page (queue 300).
 const featuresPath = locale === "en" ? "/features/" : `/${locale}/features/`;
+const pricingPath = locale === "en" ? "/pricing/" : `/${locale}/pricing/`;
+const methodPath = METHOD_PATH[locale];
+const featureHref = (id: string) => hrefOfFeature(id, locale, features);
 // The legal texts live once, at unprefixed paths: Italian at /legal/<doc>,
 // English at /legal/<doc>/en.
 const legal = (doc: "privacy" | "terms") => (locale === "it" ? `/legal/${doc}` : `/legal/${doc}/en`);
@@ -89,10 +88,6 @@ const LANGUAGES: [Locale, string][] = [
 ];
 const homeOf = (l: Locale) => (l === "en" ? "/" : `/${l}/`);
 const year = new Date().getFullYear();
-const actSteps = [copy.act1.steps, copy.act2.steps];
-const firstMore = copy.more.steps[0];
-// A step shows its clip or, until the clip is recorded, a still of the real app.
-const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILLS[step.still!].device);
 ---
 
 <div class="th" data-two-act-home>
@@ -107,7 +102,8 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
         <a href={`#${ids.act1}`}>{copy.header.nav.act1}</a>
         <a href={`#${ids.act2}`}>{copy.header.nav.act2}</a>
         <a href={featuresPath}>{copy.header.nav.features}</a>
-        <a href={`#${ids.pricing}`}>{copy.header.nav.pricing}</a>
+        <a href={methodPath}>{copy.header.nav.method}</a>
+        <a href={pricingPath}>{copy.header.nav.pricing}</a>
         <a href={`#${ids.privacy}`}>{copy.header.nav.privacy}</a>
       </nav>
       <a class="th-cta" href={`#${ids.download}`}>{copy.header.cta}</a>
@@ -146,14 +142,18 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
           </li>
         ))}
       </ol>
-      <div class="th-tour-row">
-        <TwoActHomeTour locale={locale} copy={copy.hero.tour} chapters={copy.hero.path.steps.map((stop) => stop.title)} />
+      <div class="th-go">
+        <a class="th-cta" href={`#${ids.download}`}>{copy.header.cta}</a>
+        <div class="th-tour-row">
+          <TwoActHomeTour locale={locale} copy={copy.hero.tour} chapters={copy.hero.path.steps.map((stop) => stop.title)} />
+        </div>
       </div>
       <figure class="th-hero-figure" data-th-scene>
         <div class="th-dev th-dev-laptop th-hero-dev">
           <div class="th-screen">
             <video
               class="th-video"
+              poster={clipPoster("fullCanvas")}
               data-src={clipSrc("fullCanvas")}
               muted
               loop
@@ -190,9 +190,195 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
           </p>
         )}
       </figure>
-      <div class="th-hero-stores">
+    </div>
+  </section>
+
+  {/* 1 · take notes: seven ways, one canvas */}
+  <section id={ids.act1} class="th-line">
+    <div class="th-wrap th-in">
+      <div class="th-two">
+        <div class="th-text">
+          <h2 class="th-h2 th-h2-68">{copy.take.title}</h2>
+          <p class="th-lead" id={copy.take.cutsId}>{copy.take.body}</p>
+        </div>
+        <div class="th-dev th-dev-laptop">
+          <div class="th-screen">
+            <video
+              class="th-video"
+              poster={clipPoster("keyboard")}
+              data-src={clipSrc("keyboard")}
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label={copy.take.clipAlt}
+              data-th-video
+              data-th-eager
+            ></video>
+          </div>
+          <div class="th-base"></div>
+        </div>
+      </div>
+      <ul class="th-ways" id={ids.bridge}>
+        {copy.take.ways.map((way) => (
+          <li id={way.id}>
+            <a href={featureHref(way.feature)}><b>{way.name}</b><i>{way.hand}</i></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* 2 · study: the notes cover up and ask */}
+  <section id={ids.act2} class="th-dark">
+    <div class="th-wrap th-veil" id={copy.veil.id}>
+      <p class="th-hand th-hand-40">{copy.veil.hand}</p>
+      <div class="th-veil-head">
+        <h2 class="th-h2">{copy.veil.title}</h2>
+        <div class="th-text">
+          <span class="th-pill th-pill-free-dark">{copy.veil.pill}</span>
+          <p class="th-lead">{copy.veil.body}</p>
+          <a class="th-method" href={methodPath}>{copy.veil.method}</a>
+        </div>
+      </div>
+      <div class="th-dev th-dev-tablet">
+        <div class="th-screen">
+            <video
+              class="th-video"
+              poster={clipPoster("veil")}
+              data-src={clipSrc("veil")}
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label={copy.veil.clipAlt}
+              data-th-video
+              data-th-eager
+            ></video>
+        </div>
+      </div>
+      <ol class="th-steps">
+        {copy.veil.steps.map((step, i) => (
+          <li>
+            <span class="th-stop-n" aria-hidden="true">{i + 1}</span>
+            <div><b>{step.title}</b><p>{step.body}</p></div>
+          </li>
+        ))}
+      </ol>
+      <div class="th-also">
+        <p class="th-also-k" id="th-also-study">{copy.veil.alsoLabel}</p>
+        <ul aria-labelledby="th-also-study">
+          {copy.veil.also.map((item) => (
+            <li id={item.id}><a href={featureHref(item.feature)}>{item.text}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* 3 · the exam, written and spoken */}
+  <section id={copy.exam.id}>
+    <div class="th-wrap th-in">
+      <div class="th-exam-head">
+        <h2 class="th-h2 th-h2-68">{copy.exam.title}</h2>
+        <div class="th-text">
+          <span class="th-pill th-pill-mentor">{copy.exam.pill}</span>
+          <p class="th-lead">{copy.exam.body}</p>
+        </div>
+      </div>
+      <div class="th-pair">
+        <figure>
+          <div class="th-dev th-dev-tablet">
+            <div class="th-screen">
+            <video
+              class="th-video"
+              poster={clipPoster("exam")}
+              data-src={clipSrc("exam")}
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label={copy.exam.written.clipAlt}
+              data-th-video
+              data-th-eager
+            ></video>
+            </div>
+          </div>
+          <figcaption><b>{copy.exam.written.title}</b>{copy.exam.written.body}</figcaption>
+        </figure>
+        <figure id={copy.exam.oral.id}>
+          <div class="th-dev th-dev-phone">
+            <div class="th-screen">
+            <video
+              class="th-video"
+              poster={clipPoster("oral")}
+              data-src={clipSrc("oral")}
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label={copy.exam.oral.clipAlt}
+              data-th-video
+              data-th-eager
+            ></video>
+            </div>
+          </div>
+          <figcaption><b>{copy.exam.oral.title}</b>{copy.exam.oral.body}</figcaption>
+        </figure>
+      </div>
+      <div class="th-also" id={ids.more}>
+        <p class="th-also-k" id="th-also-more">{copy.exam.alsoLabel}</p>
+        <ul aria-labelledby="th-also-more">
+          {copy.exam.also.map((item) => (
+            <li id={item.id}><a href={featureHref(item.feature)}>{item.text}</a></li>
+          ))}
+          <li class="th-all"><a href={featuresPath}>{copy.allFeatures}</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* 4 · what is free, and the door to the prices (Lorenco, 22/12/2026: «i
+      prezzi in un'altra pagina»): no figure here. The old addresses of the
+      price section land on this band. */}
+  <section id={ids.pricing} class="th-line">
+    <div class="th-wrap th-band">
+      <div>
+        <h2 class="th-h2 th-h2-60 th-tight">{copy.free.title}</h2>
+        <p class="th-lead">{copy.free.body}</p>
+      </div>
+      <a class="th-btn" href={pricingPath} data-th-prices>{copy.free.button}</a>
+    </div>
+  </section>
+
+  {/* 5 · privacy, and the beta */}
+  <section class="th-end">
+    <div class="th-wrap th-end-in">
+      <div id={ids.privacy}>
+        <h2 class="th-h2 th-h2-52 th-tight">{copy.privacy.title}</h2>
+        <div class="th-points">
+          {copy.privacy.points.map((point) => (
+            <div>
+              <h3 class="th-point-title">{point.title}</h3>
+              <p class="th-point-body">{point.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div id={ids.download} class="th-beta">
+        {/* 17/12/2026, board «Il sito: l'icona in Scarica»: the app's real
+            icon, named as on the phone's home screen, so the visitor knows
+            what to look for after installing. Decorative. */}
+        <figure class="th-appicon" aria-hidden="true">
+          <img src="/img/brand/stilera-app-icon.svg" alt="" width="200" height="200" />
+          <figcaption>{SITE.name}</figcaption>
+        </figure>
+        <p class="th-hand th-hand-34 th-beta-hand">{copy.download.hand}</p>
+        <h2 class="th-h2 th-h2-60">{copy.download.title}</h2>
+        <p class="th-lead">{copy.download.beta.line}</p>
+        <a class="th-cta" href={SITE.community.discord} rel="noopener">{copy.download.beta.button}</a>
         <TwoActHomeDesktop copy={copy.desktop} />
-        <div class="th-stores th-stores4">
+        <div class="th-stores">
           {stores.map((store) => (
             <a class="th-store" href={store.href} {...(store.external ? { rel: "noopener" } : {})}>
               <span class="th-store-k">{store.label}</span>
@@ -204,236 +390,14 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
     </div>
   </section>
 
-  {actSteps.map((steps, act) => {
-    const isAct2 = act === 1;
-    const head = isAct2 ? copy.act2 : copy.act1;
-    return (
-      <Fragment>
-        {isAct2 && (
-          <section id={ids.bridge} class="th-bridge">
-            <div class="th-wrap th-bridge-in">
-              <h2 class="th-h2 th-h2-60 th-narrow">
-                {copy.bridge.title}<span class="th-marker">{copy.bridge.titleMark}</span>
-              </h2>
-              <ul class="th-chips">
-                {copy.bridge.chips.map((chip) => <li class="th-chip">{chip}</li>)}
-              </ul>
-              <p class="th-lead th-bridge-body">{copy.bridge.body}</p>
-            </div>
-          </section>
-        )}
-        <section id={isAct2 ? ids.act2 : ids.act1} class={isAct2 ? "th-act th-act2 th-dark" : "th-act th-act1"}>
-          <div class="th-wrap th-act-head">
-            {isAct2 && <p class="th-hand th-hand-36 th-act2-hand">{copy.act2.hand}</p>}
-            <p class="th-kicker">{head.kicker}</p>
-            <h2 class="th-h2 th-h2-68 th-narrow">{head.title}</h2>
-            <p class="th-lead th-act-lead">{head.body}</p>
-          </div>
-          <div class="th-wrap th-grid" data-th-act>
-            <nav class="th-rail" aria-label={head.railLabel}>
-              {steps.map((step, i) => (
-                <a href={`#${step.id}`} aria-current={i === 0 ? "step" : undefined} data-th-rail>
-                  <span class="dot" aria-hidden="true"></span>{step.nav}
-                </a>
-              ))}
-            </nav>
-            <div>
-              {steps.map((step, i) => (
-                <article class="th-step" id={step.id} data-th-step>
-                  {"note" in step && <p class="th-step-note">{step.note}</p>}
-                  {"plan" in step && (
-                    <span class={`th-pill th-pill-act-${step.plan}`}>{copy.act2.pills[step.plan]}</span>
-                  )}
-                  <h3 class="th-h2 th-h2-50">{step.title}</h3>
-                  <p class="th-step-body">{step.body}</p>
-                  {step.chore && (
-                    <p class="th-chore">
-                      <span class="old">{step.chore.before}</span>
-                      <span class="arrow" role="img" aria-label={copy.becomes}>→</span>
-                      <span class="new">{step.chore.after}</span>
-                    </p>
-                  )}
-                  {"extra" in step && step.extra && <p class="th-step-extra">{step.extra}</p>}
-                  {step.credits && step.credits.length > 0 && (
-                    <p class="th-step-credit" data-th-credit>
-                      {copy.creditsLabel}{" "}
-                      {step.credits.map((c, k) => (
-                        // One line: a line break between two nodes renders as a
-                        // space, and "Savitsky , CC BY 4.0" reads as a typo.
-                        <Fragment>{k > 0 && " · "}<a href={c.href} rel="noopener" target="_blank">{c.work}</a>{", "}{c.licenseHref ? <a href={c.licenseHref} rel="license noopener" target="_blank">{c.license}</a> : c.license}</Fragment>
-                      ))}
-                    </p>
-                  )}
-                  {isAct2 && i === steps.length - 1 && <p class="th-hand th-hand-34 th-closing">{copy.act2.closingHand}</p>}
-                </article>
-              ))}
-            </div>
-            <div class="th-stage" role="group" aria-label={head.stageLabel}>
-              {steps.map((step, i) => (
-                <div class={`th-layer ${i === 0 ? "is-on" : "is-after"}`} aria-hidden={i === 0 ? "false" : "true"} data-th-layer>
-                  <div class={`th-dev th-dev-${deviceOf(step)}`}>
-                    <div class="th-screen">
-                      {step.clip ? (
-                        <video
-                          class="th-video"
-                          data-src={clipSrc(step.clip)}
-                          muted
-                          loop
-                          playsinline
-                          preload="none"
-                          aria-label={step.alt}
-                          data-th-video
-                        ></video>
-                      ) : (
-                        <img
-                          class="th-video th-still"
-                          src={`/img/home/${STILLS[step.still!].file}`}
-                          width={STILLS[step.still!].width}
-                          height={STILLS[step.still!].height}
-                          alt={step.alt}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      )}
-                    </div>
-                    <div class="th-base"></div>
-                  </div>
-                  <p class="th-cap">{step.clip ? copy.stageCaption : copy.stillCaption}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <p class="th-wrap th-all"><a href={featuresPath}>{copy.allFeatures}</a></p>
-          {isAct2 && <div class="th-act2-tail"></div>}
-        </section>
-      </Fragment>
-    );
-  })}
-
-  <section id={ids.more} class="th-more">
-    <div class="th-wrap th-more-in">
-      <div class="th-head">
-        <p class="th-hand th-hand-36 th-more-hand">{copy.more.hand}</p>
-        <p class="th-kicker">{copy.more.kicker}</p>
-        <h2 class="th-h2 th-h2-60 th-narrow">{copy.more.title}</h2>
-        <p class="th-lead th-act-lead">{copy.more.body}</p>
-      </div>
-      <div class="th-player" data-th-player>
-        <ol class="th-vsteps">
-          {copy.more.steps.map((step, i) => (
-            <li>
-              <button
-                type="button"
-                class="th-vstep"
-                aria-pressed={i === 0 ? "true" : "false"}
-                data-th-vstep
-                data-src={clipSrc(step.clip)}
-                data-alt={step.alt}
-                data-caption={step.caption}
-                data-device={CLIPS[step.clip].device}
-              >
-                <span class="th-vrow"><span class="n">{String(i + 1).padStart(2, "0")}</span><span class="t">{step.title}</span></span>
-                <span class="th-vbody">
-                  <span class={`th-pill th-pill-more-${step.plan}`}>{copy.more.pills[step.plan]}</span>
-                  <span>{step.body}</span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
-        <figure class="th-vmedia">
-          <div class={`th-dev th-dev-${CLIPS[firstMore.clip].device}`} data-th-vdev>
-            <div class="th-screen">
-              <video
-                class="th-video"
-                data-src={clipSrc(firstMore.clip)}
-                muted
-                playsinline
-                preload="none"
-                aria-label={firstMore.alt}
-                data-th-video
-                data-th-vvideo
-              ></video>
-            </div>
-          </div>
-          <div class="th-vbar" aria-hidden="true">
-            {copy.more.steps.map((_, i) => <span class={i === 0 ? "is-on" : undefined}></span>)}
-          </div>
-          <figcaption class="th-vcap" data-th-vcap>{firstMore.caption}</figcaption>
-        </figure>
-      </div>
-      <p class="th-all"><a href={featuresPath}>{copy.allFeatures}</a></p>
-    </div>
-  </section>
-
-  <section id={ids.pricing} class="th-pricing">
-    <div class="th-wrap th-pricing-in">
-      <div class="th-head th-head-14">
-        <p class="th-kicker">{copy.pricing.kicker}</p>
-        <h2 class="th-h2 th-h2-60 th-tight">{copy.pricing.title}</h2>
-        <p class="th-lead th-lead-18">{copy.pricing.body}</p>
-      </div>
-      <div class="th-plans">
-        {plans.map((plan) => (
-          <div class={`th-plan ${plan.highlighted ? "is-highlighted" : ""}`}>
-            <h3 class="th-plan-name">{plan.name}</h3>
-            <p class="th-plan-price">{plan.price}</p>
-            <p class="th-plan-per">{plan.period}</p>
-            {plan.trial && <p class="th-plan-per">{plan.trial}</p>}
-            <p class="th-plan-what">{plan.what}</p>
-          </div>
-        ))}
-      </div>
-      <p class="th-pricing-note">{copy.pricing.priceNote}</p>
-      <a class="th-compare" href={locale === "en" ? "/pricing/" : `/${locale}/pricing/`}>{copy.pricing.compare}</a>
-    </div>
-  </section>
-
-  <section id={ids.privacy} class="th-privacy">
-    <div class="th-wrap th-privacy-in">
-      <h2 class="th-h2 th-h2-52 th-tight">{copy.privacy.title}</h2>
-      <div class="th-three">
-        {copy.privacy.points.map((point) => (
-          <div>
-            <h3 class="th-point-title">{point.title}</h3>
-            <p class="th-point-body">{point.body}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section id={ids.download} class="th-download">
-    <div class="th-wrap th-download-in">
-      {/* 17/12/2026, board «Il sito: l'icona in Scarica» (option «grande, a destra»):
-          the app's real icon, named as on the phone's home screen, so the
-          visitor knows what to look for after installing. Decorative. */}
-      <figure class="th-appicon" aria-hidden="true">
-        <img src="/img/brand/stilera-app-icon.svg" alt="" width="200" height="200" />
-        <figcaption>{SITE.name}</figcaption>
-      </figure>
-      <p class="th-hand th-hand-34 th-download-hand">{copy.download.hand}</p>
-      <h2 class="th-h2 th-h2-76">{copy.download.title}</h2>
-      <p class="th-lead th-download-beta">{copy.download.beta.line}</p>
-      <a class="th-cta th-cta-beta" href={SITE.community.discord} rel="noopener">{copy.download.beta.button}</a>
-      <TwoActHomeDesktop copy={copy.desktop} />
-      <div class="th-stores th-stores4">
-        {stores.map((store) => (
-          <a class="th-store" href={store.href} {...(store.external ? { rel: "noopener" } : {})}>
-            <span class="th-store-k">{store.label}</span>
-            <span class="th-store-n">{store.name}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <footer class="th-footer">
     <div class="th-wrap th-foot">
       <span class="th-foot-copy">© {year} {copy.footer.name} · {copy.footer.place}</span>
       <nav class="th-foot-nav" aria-label={copy.footer.navLabel}>
         <a href={featuresPath}>{copy.header.nav.features}</a>
-        <a href={locale === "en" ? "/pricing/" : `/${locale}/pricing/`}>{copy.header.nav.pricing}</a>
+        <a href={methodPath}>{copy.header.nav.method}</a>
+        <a href={pricingPath}>{copy.header.nav.pricing}</a>
+        <a href={HELP_PATH[locale]}>{copy.footer.help}</a>
         <a href={legal("privacy")}>{copy.footer.privacyPolicy}</a>
         <a href={legal("terms")}>{copy.footer.terms}</a>
         <a href={SITE.community.discord} rel="noopener">Discord</a>
@@ -461,7 +425,7 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
     // While the demo video is open over the page, the clips under it rest.
     let covered = false;
 
-    // A video plays only when it is WANTED (the active step's clip) and NEAR
+    // A video plays only when it is WANTED (every clip of the page) and NEAR
     // the viewport; it loads its file the first time both are true.
     const wanted = new Set<HTMLVideoElement>();
     const near = new Set<HTMLVideoElement>();
@@ -539,84 +503,6 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
       mark();
     });
 
-    // ── Acts 1 and 2: the stage follows the step being read ──────────────
-    home.querySelectorAll<HTMLElement>("[data-th-act]").forEach((grid) => {
-      const steps = Array.from(grid.querySelectorAll<HTMLElement>("[data-th-step]"));
-      const rail = Array.from(grid.querySelectorAll<HTMLElement>("[data-th-rail]"));
-      const layers = Array.from(grid.querySelectorAll<HTMLElement>("[data-th-layer]"));
-      // A layer holding a still photo has no video: null, and nothing to play.
-      const videos = layers.map((layer) => layer.querySelector<HTMLVideoElement>("video"));
-      let active = -1;
-
-      const activate = (n: number) => {
-        if (n === active || n < 0) return;
-        active = n;
-        layers.forEach((layer, i) => {
-          layer.classList.toggle("is-on", i === n);
-          layer.classList.toggle("is-before", i < n);
-          layer.classList.toggle("is-after", i > n);
-          layer.setAttribute("aria-hidden", i === n ? "false" : "true");
-          const video = videos[i];
-          if (video) want(video, i === n);
-        });
-        rail.forEach((link, i) => {
-          if (i === n) link.setAttribute("aria-current", "step");
-          else link.removeAttribute("aria-current");
-        });
-      };
-      activate(0);
-
-      const reading = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) activate(steps.indexOf(entry.target as HTMLElement));
-          }
-        },
-        { rootMargin: "-42% 0px -52% 0px", threshold: 0 },
-      );
-      steps.forEach((step) => reading.observe(step));
-    });
-
-    // ── "and then, there's this too…": one clip after the other ──────────
-    const player = home.querySelector<HTMLElement>("[data-th-player]");
-    if (player) {
-      const buttons = Array.from(player.querySelectorAll<HTMLButtonElement>("[data-th-vstep]"));
-      const video = player.querySelector<HTMLVideoElement>("[data-th-vvideo]")!;
-      const device = player.querySelector<HTMLElement>("[data-th-vdev]")!;
-      const caption = player.querySelector<HTMLElement>("[data-th-vcap]")!;
-      const bars = Array.from(player.querySelectorAll<HTMLElement>(".th-vbar span"));
-      let current = 0;
-      let held = false;
-
-      const show = (n: number) => {
-        current = n;
-        const step = buttons[n];
-        buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === n ? "true" : "false"));
-        bars.forEach((bar, i) => bar.classList.toggle("is-on", i === n));
-        device.classList.remove("th-dev-tablet", "th-dev-laptop", "th-dev-phone", "th-dev-bare");
-        device.classList.add(`th-dev-${step.dataset.device}`);
-        caption.textContent = step.dataset.caption ?? "";
-        video.setAttribute("aria-label", step.dataset.alt ?? "");
-        video.loop = held;
-        video.dataset.src = step.dataset.src;
-        if (video.getAttribute("src")) load(video);
-        sync(video);
-      };
-
-      buttons.forEach((button, i) =>
-        button.addEventListener("click", () => {
-          held = true;
-          show(i);
-        }),
-      );
-      video.addEventListener("ended", () => {
-        if (held || still) return;
-        show((current + 1) % buttons.length);
-      });
-      video.loop = false;
-      want(video, true);
-    }
-
     // ── Footer: language picker ──────────────────────────────────────────
     home.querySelector<HTMLSelectElement>("[data-th-lang]")?.addEventListener("change", (event) => {
       const target = (event.target as HTMLSelectElement).value;
@@ -690,14 +576,10 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   }
   .th-h1 { font-size: 84px; line-height: 0.98; letter-spacing: -0.02em; }
   .th-h2 { letter-spacing: -0.01em; }
-  .th-h2-76 { font-size: 76px; line-height: 0.95; letter-spacing: -0.02em; }
   .th-h2-68 { font-size: 68px; line-height: 1; letter-spacing: -0.015em; }
   .th-h2-60 { font-size: 60px; line-height: 1.02; }
   .th-h2-52 { font-size: 52px; line-height: 1; }
-  .th-h2-50 { font-size: 50px; line-height: 1.02; }
   .th-tight { line-height: 1; }
-  .th-narrow { max-width: 14em; }
-  .th-act1 .th-h2-68 { max-width: none; }
   .th-marker { background: linear-gradient(transparent 62%, #fbf0a8 62%); padding: 0 4px; }
   .th-h1-hand {
     display: block; margin-top: 10px; font-family: var(--hand); font-size: 46px; color: var(--pen);
@@ -705,11 +587,8 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   }
   .th-lead { margin: 0; font-size: 19px; color: var(--muted); }
   .th-lead-hero { max-width: 31em; }
-  .th-act-lead { max-width: 36em; }
-  .th-lead-18 { font-size: 18px; max-width: 36em; }
-  .th-kicker { margin: 0; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .th-hand { margin: 0; font-family: var(--hand); color: var(--pen); transform: rotate(-1.5deg); transform-origin: left; }
-  .th-hand-36 { font-size: 36px; }
+  .th-hand-40 { font-size: 40px; }
   .th-hand-34 { font-size: 34px; }
   .th-small { font-size: 13px; color: var(--muted); }
 
@@ -732,12 +611,12 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   /* 2026-12-04: the title says what Stilera is (a category and a path), the
      three stops show the shape of the page, and the full canvas of the real
      app fills the width under them. */
-  .th-hero-section { padding-top: 56px; padding-bottom: 88px; }
+  .th-hero-section { padding-top: 56px; padding-bottom: 72px; }
   .th-hero { display: flex; flex-direction: column; }
   .th-hero-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: end; }
   .th-hero-top > * { animation: th-in 0.6s ease both; }
   .th-hero-top > :nth-child(2) { animation-delay: 0.25s; }
-  .th-path, .th-tour-row, .th-hero-figure { animation: th-in 0.6s ease 0.4s both; }
+  .th-path, .th-go, .th-hero-figure { animation: th-in 0.6s ease 0.4s both; }
   @keyframes th-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   /* The title sizes to its column, not to the window (both lines must fit). */
   .th-hero-titles { container-type: inline-size; }
@@ -754,13 +633,16 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   .th-stop-s { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--muted); }
   .th-stop-join { position: absolute; right: 6px; top: 18px; width: 64px; height: 16px; }
   .th-stop-join path { stroke: var(--pen); stroke-width: 1.8; fill: none; stroke-linecap: round; }
-  /* The button of the demo video (queue 310), under the three stops. */
-  .th-tour-row { margin: 18px 0 0; display: flex; }
+  /* The way into the beta and the demo video (queue 310), under the stops. */
+  .th-go { margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  .th-tour-row { display: flex; }
+  .th-go .th-cta, .th-beta .th-cta { margin-left: 0; min-height: 52px; padding: 13px 26px; font-size: 16px; }
   .th-hero-figure { margin: 22px 0 0; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
   /* The screen is exactly 16:10, like the clip, so the notes land on it. */
-  .th-dev-laptop.th-hero-dev { width: 100%; max-width: none; aspect-ratio: auto; margin-bottom: 14px; }
-  .th-hero-dev .th-base { left: -2%; right: -2%; }
-  .th-hero-dev .th-screen { height: auto; aspect-ratio: 16 / 10; }
+  .th-dev-laptop.th-hero-dev { width: 100%; max-width: none; margin-bottom: 14px; }
+  /* .th-dev-laptop.… or the general rule below wins, and the base leaves the
+     page on a tablet and at 1180 px (queue 392). */
+  .th-dev-laptop.th-hero-dev .th-base { left: -2%; right: -2%; }
   .th-hand-cap { font-family: var(--hand); font-size: 24px; color: var(--red); transform: rotate(-2deg); margin-right: 8px; }
   .th-hero-credit { align-self: flex-start; }
   /* The page's own handwriting over the clip, only while the camera rests on
@@ -777,11 +659,9 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   .th-scene-note path { stroke: var(--red); stroke-width: 1.8; fill: none; stroke-linecap: round; }
   .th-scene-note-up svg { transform: rotate(60deg); }
   .th-scene-line { display: none; }
-  .th-hero-stores { margin-top: 28px; }
 
   /* ── store buttons ── */
-  .th-stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 440px; }
-  .th-stores4 { max-width: 640px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .th-stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
   .th-store {
     display: flex; flex-direction: column; justify-content: center; text-decoration: none; background: #fffdf8;
     border: 1px solid #e5dece; border-radius: 14px; padding: 10px 16px; min-height: 52px; box-sizing: border-box; color: #23211b;
@@ -789,7 +669,6 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   .th-store:hover { border-color: #23211b; }
   .th-store-k { font-size: 11px; color: #6e6656; }
   .th-store-n { font-size: 15px; font-weight: 600; }
-  .th-stores4 .th-store-n { font-size: 14px; }
 
   /* ── devices ── */
   .th-dev {
@@ -798,182 +677,103 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   }
   .th-dark .th-dev { background: #0f0d0a; }
   /* Lorenco, 04/12: «the animations are too small to make anything out». The
-     devices fill their column (the stage of the acts is wider, below); the
-     laptop keeps 8 % for its base, which reaches 7 % past each side. */
-  .th-dev-tablet { width: 100%; max-width: 980px; aspect-ratio: 16 / 10.6; border-radius: 30px; padding: 16px; }
-  .th-dev-laptop { width: 92%; max-width: 960px; aspect-ratio: 16 / 10.4; border-radius: 16px 16px 6px 6px; padding: 12px 12px 16px; }
-  .th-dev-phone { height: 520px; aspect-ratio: 9 / 19; border-radius: 40px; padding: 11px; }
-  .th-stage .th-dev-phone { height: min(640px, calc(100vh - 180px)); }
-  .th-dev.th-dev-bare { width: 100%; max-width: 980px; aspect-ratio: 16 / 10; background: transparent; box-shadow: none; padding: 0; }
-  .th-screen { width: 100%; height: 100%; border-radius: 16px; overflow: hidden; background: #fffdf8; position: relative; }
+     devices fill their column. The laptop's base reaches 7 % past each side
+     of it: at 87 % the laptop and its base fit the column. */
+  /* The frame follows the screen and the screen follows the clip (16:10, and 9:19
+     on the phone): a frame with its own shape cut the letters at the sides. */
+  .th-dev-tablet { width: 100%; max-width: 980px; border-radius: 30px; padding: 16px; }
+  .th-dev-laptop { width: 87%; max-width: 960px; border-radius: 16px 16px 6px 6px; padding: 12px 12px 16px; }
+  .th-dev-phone { height: 520px; width: max-content; border-radius: 40px; padding: 11px; }
+  .th-screen { width: 100%; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: #fffdf8; position: relative; }
   .th-dev-laptop .th-screen { border-radius: 5px; }
-  .th-dev-phone .th-screen { border-radius: 30px; }
-  .th-dev-bare .th-screen { border: 1px solid var(--hair); border-radius: 18px; box-sizing: border-box; }
+  .th-dev-phone .th-screen { width: auto; height: 100%; aspect-ratio: 9 / 19; border-radius: 30px; }
   .th-base { display: none; }
   .th-dev-laptop .th-base {
     display: block; position: absolute; left: -7%; right: -7%; bottom: -14px; height: 14px; background: #2b2721; border-radius: 0 0 14px 14px;
   }
   .th-video { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-  .th-still { object-position: top; }
-
-  /* ── acts ── */
-  .th-act1 { border-top: 1px solid var(--hair); }
-  .th-act-head { padding-top: 96px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 16px; }
-  .th-act2 .th-act-head { padding-top: 24px; }
-  .th-act2-hand { margin-bottom: 24px; }
-  /* The acts are wider than the rest of the page and give the stage two
-     thirds: the text keeps a reading column, the demo gets the room. */
-  .th-wrap.th-grid, .th-wrap.th-act-head { max-width: 1480px; }
-  .th-grid { display: grid; grid-template-columns: 150px minmax(300px, 3fr) minmax(0, 7fr); gap: 40px; align-items: start; }
-  .th-rail {
-    position: sticky; top: 40px; display: flex; flex-direction: column; gap: 2px; padding-top: 6px;
-    border-right: 1.5px solid var(--margin); padding-right: 18px;
-  }
-  .th-rail a {
-    display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 14px; line-height: 1.25;
-    padding: 8px 0; min-height: 28px; color: var(--muted); transition: color 0.25s;
-  }
-  .th-rail a .dot {
-    width: 7px; height: 7px; border-radius: 50%; flex: none; border: 1.5px solid currentColor; transition: background 0.25s, transform 0.25s;
-  }
-  .th-rail a[aria-current="step"] { color: var(--ink); font-weight: 600; }
-  .th-rail a[aria-current="step"] .dot { background: var(--pen); border-color: var(--pen); transform: scale(1.25); }
-  .th-step {
-    min-height: 560px; box-sizing: border-box; padding: 24px 0 72px; display: flex; flex-direction: column;
-    justify-content: center; gap: 14px; scroll-margin-top: 0;
-  }
-  .th-step-note {
-    margin: 0; font-family: var(--hand); font-size: 28px; line-height: 1; color: var(--pen);
-    transform: rotate(-1.5deg); transform-origin: left;
-  }
-  .th-step-body { margin: 0; font-size: 18px; color: var(--muted); max-width: 26em; }
-  .th-step-extra { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
-  .th-step-credit { margin: 4px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
-  .th-step-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-  .th-closing { margin-top: 10px; }
-  .th-chore {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 6px 0 0;
-    font-family: var(--hand); font-size: 26px; line-height: 1.15;
-  }
-  .th-chore .old { color: var(--red); text-decoration: line-through; text-decoration-thickness: 1.5px; }
-  .th-chore .arrow { color: var(--muted); font-family: "Stilera Sora Text", system-ui, sans-serif; font-size: 16px; }
-  .th-chore .new { color: var(--pen); }
-  .th-pill { display: inline-flex; align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; border-radius: 999px; padding: 4px 11px; }
-  .th-pill-act-free { background: #3e4a2e; color: #dcebc4; }
-  .th-pill-act-mentor { background: #2f3b66; color: #d6e0ff; }
-  .th-pill-more-free { background: #e2ecd2; color: #2e4a1a; }
-  .th-pill-more-mentor { background: #dce4fb; color: #1e3a8a; }
-  .th-pill-more-anywhere { background: #f2e4cc; color: #6a4312; }
-  .th-stage { position: sticky; top: 40px; height: min(760px, calc(100vh - 80px)); }
-  .th-layer {
-    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 18px; transition: opacity 0.45s ease, transform 0.45s ease; opacity: 0;
-  }
-  .th-layer.is-on { opacity: 1; transform: none; }
-  .th-layer.is-before { transform: translateY(-16px) scale(0.97); }
-  .th-layer.is-after { transform: translateY(16px) scale(0.97); }
-  .th-layer:not(.is-on) { pointer-events: none; }
-  .th-cap { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
 
   .th-dark {
     --bg: #2a251c; --card: #332d23; --ink: #f2ece0; --muted: #b9b2a3; --hair: #463e31; --pen: #a9bfff; --red: #f0a08c; --margin: #6b4a40;
     color-scheme: dark; background: var(--bg); color: var(--ink);
   }
-  .th-act2-tail { height: 96px; }
-  /* The link to the «What you can do» page (queue 300), at the end of each act. */
-  .th-all { margin: 0; padding-top: 8px; padding-bottom: 56px; }
-  .th-more-in .th-all { padding-bottom: 0; margin-top: 40px; }
-  .th-all a {
-    font-size: 17px; font-weight: 600; color: var(--pen) !important; text-decoration: underline;
-    text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center;
-  }
 
-  /* ── bridge ── */
-  .th-bridge { background: linear-gradient(#faf8f2 0%, #f2ede2 60%, #2a251c 100%); }
-  .th-bridge-in { padding-top: 112px; padding-bottom: 220px; display: flex; flex-direction: column; gap: 24px; }
-  .th-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-  .th-chip { font-size: 15px; border: 1px solid #e5dece; background: #fffdf8; border-radius: 999px; padding: 9px 16px; }
-  .th-bridge-body { color: #4f483b; max-width: 34em; }
+  /* ── the sections ── */
+  .th-in { padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; }
+  .th-line { border-top: 1px solid var(--hair); }
+  .th-text { display: flex; flex-direction: column; gap: 18px; }
+  .th-text .th-h2-68 { max-width: 7em; }
+  .th-step-credit { margin: 4px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+  .th-step-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .th-pill { display: inline-flex; align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; border-radius: 999px; padding: 4px 11px; }
+  .th-pill-free-dark { background: #3e4a2e; color: #dcebc4; }
+  .th-pill-mentor { background: #dce4fb; color: #1e3a8a; }
 
-  /* ── and then, there's this too ── */
-  .th-more { border-top: 1px solid var(--hair); }
-  .th-more-in { padding-top: 104px; padding-bottom: 96px; }
-  .th-head { display: flex; flex-direction: column; gap: 16px; }
-  .th-head-14 { gap: 14px; }
-  .th-more-hand { margin-bottom: 12px; }
-  .th-player { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; margin-top: 36px; }
-  .th-vsteps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
-  .th-vstep {
-    width: 100%; text-align: left; border: 0; border-left: 2px solid var(--hair); background: transparent; color: var(--ink);
-    font: inherit; cursor: pointer; padding: 16px 18px; min-height: 44px; box-sizing: border-box; border-radius: 0 14px 14px 0;
-    display: flex; flex-direction: column; gap: 10px; transition: background 0.2s, border-color 0.2s;
-  }
-  .th-vstep:hover { background: var(--card); }
-  .th-vstep[aria-pressed="true"] { border-left-color: var(--pen); background: var(--card); }
-  .th-vstep[aria-pressed="false"] .th-vbody { display: none; }
-  .th-vrow { display: flex; align-items: baseline; gap: 14px; }
-  .th-vrow .n { font-family: var(--serif); font-size: 26px; line-height: 1; color: var(--pen); flex: none; width: 26px; }
-  .th-vrow .t { font-size: 18px; font-weight: 600; line-height: 1.3; }
-  .th-vbody { display: flex; flex-direction: column; gap: 10px; padding-left: 40px; font-size: 16px; color: var(--muted); }
-  .th-vmedia { margin: 0; position: sticky; top: 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .th-vbar { display: flex; gap: 6px; width: 100%; max-width: 640px; }
-  .th-vbar span { flex: 1; height: 3px; border-radius: 2px; background: var(--hair); transition: background 0.25s; }
-  .th-vbar span.is-on { background: var(--pen); }
-  .th-vcap {
-    align-self: flex-end; font-family: var(--hand); font-size: 24px; line-height: 1.1; color: var(--red);
-    transform: rotate(-2deg); text-align: right;
-  }
+  /* 2 · take notes */
+  .th-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+  .th-two .th-dev-laptop { margin: 0 auto 14px; }
+  .th-ways { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between; border-top: 1.5px solid var(--margin); }
+  .th-ways a { display: flex; flex-direction: column; gap: 1px; padding: 14px 0 4px; min-height: 44px; text-decoration: none; }
+  .th-ways b { font-size: 16px; font-weight: 600; line-height: 1.3; text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 5px; }
+  .th-ways a:hover b { text-decoration-color: var(--pen); }
+  .th-ways i { font-style: normal; font-family: var(--hand); font-size: 22px; line-height: 1.2; color: var(--pen); }
 
-  /* ── pricing ── */
-  .th-pricing { border-top: 1px solid var(--hair); }
-  .th-pricing-in { padding-top: 96px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 28px; }
-  .th-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .th-plan {
-    background: var(--card); border: 1px solid #e5dece; border-radius: 20px; padding: 24px 22px;
-    display: flex; flex-direction: column; gap: 6px;
-  }
-  .th-plan.is-highlighted { border: 2px solid #1d4ed8; }
-  .th-plan-name { margin: 0; font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0; line-height: 1.55; }
-  .th-plan-price { margin: 0; font-family: var(--serif); font-size: 44px; line-height: 1; }
-  .th-plan-per { margin: 0; font-size: 13px; color: var(--muted); }
-  .th-plan-what { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
-  .th-pricing-note { margin: -12px 0 0; font-size: 13px; color: var(--muted); }
-  /* The link to the plan comparison page (queue 248). */
-  .th-compare {
-    align-self: flex-start; margin-top: -8px; font-size: 15px; font-weight: 600; color: var(--pen) !important;
-    text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center;
-  }
+  /* 3 · the veil */
+  .th-veil { padding-top: 96px; padding-bottom: 96px; }
+  .th-veil .th-hand-40 { margin-bottom: 14px; }
+  .th-veil-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: end; }
+  .th-veil-head .th-h2 { font-size: 84px; line-height: .98; letter-spacing: -.02em; }
+  .th-veil-head .th-text { gap: 14px; padding-bottom: 8px; }
+  .th-method { align-self: flex-start; padding: 6px 0; font-size: 16px; font-weight: 600; text-underline-offset: 4px; }
+  .th-veil .th-dev-tablet { max-width: none; margin-top: 44px; }
+  .th-steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .th-steps li { display: flex; gap: 14px; align-items: flex-start; }
+  .th-steps b { display: block; font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .th-steps p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .th-also { margin: 40px 0 0; padding-top: 22px; border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 26px; font-size: 16px; }
+  .th-also ul { display: contents; list-style: none; }
+  .th-also-k { margin: 0; font-family: var(--hand); font-size: 26px; line-height: 1.2; color: var(--pen); }
+  .th-also a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--muted); }
+  .th-all a { color: var(--pen); font-weight: 600; }
 
-  /* ── privacy ── */
-  .th-privacy { background: #f2ede2; border-top: 1px solid var(--hair); }
-  .th-privacy-in { padding-top: 80px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 32px; }
-  .th-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-  .th-point-title { margin: 0; font-family: inherit; font-size: 17px; font-weight: 600; letter-spacing: 0; line-height: 1.55; }
-  .th-point-body { margin: 6px 0 0; color: var(--muted); }
+  /* 4 · the exam */
+  .th-exam-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: end; }
+  .th-exam-head .th-text { gap: 14px; }
+  .th-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 56px; margin-top: 44px; align-items: end; }
+  .th-pair figure { margin: 0; display: contents; }
+  .th-pair .th-dev { grid-row: 1; }
+  .th-pair figcaption { grid-row: 2; align-self: start; font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 34em; }
+  .th-pair figure + figure figcaption { width: 264px; }
+  .th-pair figcaption b { display: block; color: var(--ink); font-size: 18px; font-weight: 600; }
+  .th-pair .th-dev-phone { height: 546px; }
 
-  /* ── download ── */
-  .th-download { border-top: 1px solid var(--hair); }
-  .th-download-in { position: relative; padding-top: 88px; padding-bottom: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-  /* Wide page: big, in the half the text leaves empty. The paper tile is the
-     page's own colour, so a hairline and a soft shadow lift it off the page. */
+  /* 5 · free, and the door to the prices */
+  .th-band { padding-top: 64px; padding-bottom: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px 56px; }
+  .th-band .th-lead { margin-top: 12px; max-width: 40em; }
+  .th-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none; color: var(--ink); }
+
+  /* 6 · privacy and the beta, together */
+  .th-end { background: #f2ede2; border-top: 1px solid var(--hair); }
+  .th-end-in { padding-top: 88px; padding-bottom: 88px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .th-points { display: flex; flex-direction: column; gap: 22px; margin-top: 30px; }
+  .th-beta { background: var(--bg); border: 1px solid var(--hair); border-radius: 28px; padding: 44px 44px 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; position: relative; }
+  /* The paper tile is the page's own colour: a hairline and a soft shadow
+     lift it off the card. */
   .th-appicon {
-    position: absolute; right: 9%; top: 50%; transform: translateY(-50%); margin: 0;
-    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    position: absolute; right: 40px; top: 44px; margin: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
   }
   .th-appicon img {
-    display: block; width: 200px; height: 200px; border-radius: 22.5%;
+    display: block; width: 104px; height: 104px; border-radius: 22.5%;
     box-shadow: 0 0 0 1px rgba(35, 33, 27, 0.07), 0 2px 4px rgba(35, 33, 27, 0.06), 0 18px 40px -12px rgba(35, 33, 27, 0.28);
   }
   .th-appicon figcaption { font-family: "Stilera Sora Text", sans-serif; font-weight: 500; font-size: 14px; color: var(--ink); }
-  /* Narrower than text (640) + icon: the icon opens the section, smaller. */
-  @container th (max-width: 1100px) {
-    .th-appicon { position: static; transform: none; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-    .th-appicon img { width: 76px; height: 76px; }
-    .th-appicon figcaption { font-size: 12px; width: 76px; text-align: center; }
-  }
-  .th-download-hand { transform: rotate(-2deg); }
-  .th-download-beta { margin: 0; max-width: 560px; }
-  .th-cta-beta { margin-left: 0; margin-bottom: 10px; }
+  .th-beta .th-lead { font-size: 17px; }
+  .th-beta .th-cta { margin: 4px 0 8px; max-width: 100%; white-space: normal; text-align: center; }
+
+  .th-point-title { margin: 0; font-family: inherit; font-size: 17px; font-weight: 600; letter-spacing: 0; line-height: 1.55; }
+  .th-point-body { margin: 6px 0 0; color: var(--muted); }
+  .th-beta-hand { transform: rotate(-2deg); }
 
   /* ── footer ── */
   .th-footer { border-top: 1px solid var(--hair); background: var(--bg); }
@@ -992,8 +792,7 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .th-layer, .th-rail a, .th-rail a .dot, .th-vstep, .th-vbar span { transition: none; }
-    .th-hero-top > *, .th-path, .th-tour-row, .th-hero-figure { animation: none; }
+    .th-hero-top > *, .th-path, .th-go, .th-hero-figure { animation: none; }
     .th-scene-note { transition: none; }
   }
 
@@ -1009,11 +808,23 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
     .th-nav { display: none; }
   }
 
+  @container th (max-width: 1100px) {
+    .th-ways { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 24px; }
+    .th-veil-head .th-h2 { font-size: 64px; }
+    .th-end-in { gap: 40px; }
+    .th-pair { gap: 20px 36px; }
+    .th-pair .th-dev-phone { height: 380px; }
+    .th-pair figure + figure figcaption { width: 180px; }
+    .th-beta { padding: 32px 28px; }
+    .th-beta .th-appicon { position: static; }
+    .th-beta .th-appicon img { width: 76px; height: 76px; }
+  }
+
   /* ── one column, below 760 px of page width ── */
   @container th (max-width: 760px) {
     .th-wrap { padding-left: 20px; padding-right: 20px; }
     .th-nav { display: none; }
-    .th-hero-section { padding-top: 36px; padding-bottom: 56px; }
+    .th-hero-section { padding-top: 36px; padding-bottom: 48px; }
     .th-hero-top { display: contents; }
     .th-hero-titles { order: 1; }
     .th-h1 { font-size: 52px; }
@@ -1024,39 +835,33 @@ const deviceOf = (step: ActStep) => (step.clip ? CLIPS[step.clip].device : STILL
     .th-hero-dev { padding: 6px 6px 10px; }
     .th-scene-notes, .th-hand-cap { display: none; }
     .th-scene-line { display: block; margin: 2px 4px 0; font-family: var(--hand); font-size: 22px; line-height: 1.15; color: var(--red); transform: rotate(-1deg); }
-    .th-tour-row { order: 3; margin-top: 18px; }
     .th-hero-side { order: 4; margin-top: 22px; padding-bottom: 0; }
     .th-lead-hero { font-size: 17px; }
-    .th-path { order: 5; margin-top: 26px; grid-template-columns: 1fr; gap: 4px; }
-    .th-stop a { padding: 8px 0; }
-    .th-stop-join { display: none; }
-    .th-hero-stores { order: 6; }
     .th-h2 { font-size: 40px; }
-    .th-grid { grid-template-columns: 1fr; gap: 0; }
-    .th-rail { display: none; }
-    .th-stage { order: -1; top: 0; height: 360px; z-index: 3; margin: 0 -20px; padding: 14px 10px 0; background: var(--bg); }
-    .th-stage::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -28px; height: 28px;
-      background: linear-gradient(var(--bg), transparent); pointer-events: none;
-    }
-    .th-dev-phone, .th-stage .th-dev-phone { height: 300px; padding: 8px; }
+    .th-dev-phone { padding: 8px; }
     .th-dev-phone .th-screen { border-radius: 24px; }
-    .th-dev-tablet { max-width: none; }
-    .th-dev-laptop { width: 84%; max-width: none; }
-    .th-step { min-height: 460px; padding: 56px 0 40px; justify-content: flex-start; }
-    .th-cap { display: none; }
-    .th-plans { grid-template-columns: 1fr; }
-    .th-three { grid-template-columns: 1fr; gap: 24px; }
-    .th-stores { max-width: none; }
-    .th-stores4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .th-player { grid-template-columns: 1fr; gap: 20px; margin-top: 24px; }
-    .th-vmedia { order: -1; position: static; }
-    .th-dev.th-dev-bare { max-width: 340px; }
-    .th-vbar { max-width: 340px; }
-    .th-vcap { font-size: 21px; }
-    .th-vstep { padding: 12px 14px; }
-    .th-vrow .n { font-size: 22px; width: 22px; }
-    .th-vrow .t { font-size: 17px; }
-    .th-vbody { padding-left: 36px; font-size: 15px; }
+    .th-in, .th-veil { padding-top: 56px; padding-bottom: 56px; }
+    .th-go { order: 3; margin-top: 18px; }
+    .th-go .th-cta { width: 100%; justify-content: center; }
+    .th-path { display: none; }
+    .th-two, .th-veil-head, .th-exam-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .th-two .th-dev-laptop { width: 87%; margin-top: 6px; }
+    .th-ways { margin-top: 34px; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .th-ways a { padding: 10px 0 2px; }
+    .th-veil-head .th-h2 { font-size: 48px; }
+    .th-veil .th-hand-40 { font-size: 32px; margin-bottom: 8px; }
+    .th-veil .th-dev-tablet { margin-top: 26px; }
+    .th-dev-tablet { border-radius: 18px; padding: 8px; }
+    .th-dev-tablet .th-screen { border-radius: 11px; }
+    .th-steps { grid-template-columns: 1fr; gap: 18px; margin-top: 28px; }
+    .th-also { margin-top: 28px; flex-direction: column; gap: 0; }
+    .th-pair { display: flex; flex-direction: column; align-items: stretch; gap: 34px; margin-top: 26px; }
+    .th-pair figure { display: flex; flex-direction: column; gap: 14px; }
+    .th-pair figure + figure { flex-direction: row; align-items: center; gap: 20px; }
+    .th-pair figure + figure figcaption { width: auto; font-size: 15px; }
+    .th-pair .th-dev-phone { height: 340px; flex: none; }
+    .th-band { flex-direction: column; align-items: stretch; padding-top: 48px; padding-bottom: 48px; }
+    .th-end-in { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 56px; padding-bottom: 48px; }
+    .th-beta { padding: 28px 22px; }
   }
 </style>

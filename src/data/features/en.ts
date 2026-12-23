@@ -1,13 +1,10 @@
 import type { FeaturesCopy } from "./types";
-import home from "../twoActHome/en";
-
-const creditsOf = (step: string) => home.act1.steps.find((s) => s.id === step)?.credits;
 
 const copy: FeaturesCopy = {
   meta: {
-    title: "What you can do with Stilera — automatic lecture transcripts, review, exam and oral prep",
+    title: "What you can do with Stilera — automatic lecture write-ups, review, exam and oral prep",
     description:
-      "Automatic lecture transcripts, notes by pen or keyboard, free review, mock exams and oral exam practice: everything Stilera does, with the plan each needs.",
+      "Automatic lecture write-ups, notes by pen or keyboard, free review, written and oral practice exams: everything Stilera does, with the plan each needs.",
   },
   kicker: "Stilera, one thing at a time",
   title: "What you can do",
@@ -23,19 +20,22 @@ const copy: FeaturesCopy = {
   indexTitle: "Contents",
   count: (n) => (n === 1 ? "1 thing" : `${n} things`),
   up: "↑ Contents",
-  creditsLabel: "In the picture:",
+  watch: "Watch",
+  closeClip: "Close the clip",
+  seconds: (n) => `${n} s`,
+  creditsLabel: "In the pictures:",
   sections: {
     lesson: {
       anchor: "class",
       nav: "In class",
       title: "In class",
-      intro: "Take notes however suits you: by pen, by keyboard, with a photo or with the lecturer’s slides. It all ends up on the same canvas.",
+      intro: "Take notes however suits you: by pen, by keyboard, with a photo or with your professor’s slides. It all ends up on the same canvas.",
     },
     transcript: {
       anchor: "transcripts",
-      nav: "Transcripts",
-      title: "Lecture transcripts",
-      intro: "Record the lecture and the transcript lands on your canvas by itself, ready to study.",
+      nav: "Write-ups",
+      title: "Lecture write-ups",
+      intro: "Record the lecture and the write-up lands on your canvas by itself, ready to study.",
     },
     web: {
       anchor: "web",
@@ -53,7 +53,7 @@ const copy: FeaturesCopy = {
       anchor: "exams",
       nav: "Exams and orals",
       title: "Exams and orals",
-      intro: "Before the real exam, a mock one with questions born from your notes: written or out loud.",
+      intro: "Before the real exam, a practice one with questions taken from your notes: written or out loud.",
     },
     subjects: {
       anchor: "maths",
@@ -71,7 +71,7 @@ const copy: FeaturesCopy = {
       anchor: "classmates",
       nav: "With classmates",
       title: "With classmates",
-      intro: "Share the canvas, and the transcript too.",
+      intro: "Share the canvas, and the write-up too.",
     },
     devices: {
       anchor: "devices",
@@ -87,9 +87,9 @@ const copy: FeaturesCopy = {
     },
   },
   privacyPoints: [
-    { title: "Encrypted on your device", line: "The database of your canvases is encrypted on your phone, tablet and computer." },
-    { title: "No ads", line: "No adverts and no ad tracking." },
-    { title: "Works without AI too", line: "The canvas, every way of taking notes (with 4 transcripts a month) and review work with no subscription." },
+    { title: "What you write is encrypted on your device", line: "On phone, tablet and computer. Photos, PDFs and recordings are separate files, which Stilera does not encrypt." },
+    { title: "No ads", line: "No adverts and no ad tracking: Stilera lives on subscriptions, not on your data." },
+    { title: "Works without AI too", line: "The canvas, every way of taking notes (with 4 lecture write-ups a month) and review work with no subscription." },
     { title: "Your voice stays on the device", line: "In the oral exam your voice isn’t recorded: only the text of your answer goes to the AI." },
   ],
   features: {
@@ -97,36 +97,46 @@ const copy: FeaturesCopy = {
       title: "By pen",
       line: "Write the lecture by hand, on a tablet or on a computer with a pen; Stilera files it in the right course.",
       alt: "Thermodynamics notes handwritten on the canvas: the title “Thermodynamics”, the first law ΔU = Q − W and a diagram.",
+      clipAlt: "On a tablet, the note “Thermodynamics” is written with a pen on the Stilera canvas (first law, ΔU = Q − W, the gas diagram). While writing, the tools and the minimap stay faded and come back a second after the pen lifts. Then two fingers pinch the view out: the note becomes the Thermodynamics course, next to five other courses, each with its own name.",
     },
     keyboard: {
       title: "By keyboard",
       line: "No tablet? Type: the text joins the same courses and the same review.",
       alt: "On the same canvas, next to the handwritten notes, a typed block: “Second law”, with a bullet list and a ticked box.",
+      clipAlt: "Stilera on a computer: next to handwritten thermodynamics notes you click and type. “Second law” becomes a heading, a dash becomes a bulleted list that continues with Enter, “e = 1 − Tc/Th” between two dollar signs becomes a formula, and “[]” becomes a checkbox that, clicked, ticks and strikes through “read chapter 4”.",
     },
     board: {
       title: "A photo of the whiteboard",
-      line: "Stilera cleans up the photo and files it in the course. With Mentor it also reads formulas and concepts.",
+      line: "Stilera cleans up the photo and files it in the course. With Mentor it also reads formulas and concepts, which go into your review.",
       alt: "On a phone, the photo of a physics whiteboard and below it the panel “Read from the board” with the formulas and concepts it found.",
+      clipAlt: "On a phone, Stilera’s viewfinder in Board mode photographs a physics chalkboard: the photo becomes a clean page, goes onto the canvas in the Physics course, and Stilera reads two formulas and two concepts from it, which go into the review like the notes.",
     },
     slides: {
-      title: "The lecturer’s slides",
+      title: "Your professor’s slides",
       line: "PowerPoint or Word turn into a PDF you write on with the pen.",
       alt: "A slide “The second law” with three points; the formula ΔS ≥ 0 is circled by pen with the note “only goes up!”.",
+      clipAlt: "Stilera on a computer: from the Insert menu you choose “Word or PowerPoint”, the slides of a thermodynamics lecture (.pptx) become a PDF next to the handwritten notes, open in the reader, and with the pen ΔS ≥ 0 is boxed and “only goes up!” is written.",
+    },
+    "drag-in": {
+      title: "Drag files and photos in",
+      line: "On a computer, drag a photo or a PDF onto the canvas: it stays where you drop it.",
+      alt: "A canvas on a computer with a drawing of a mitochondrion and the PDF “Lecture 4”; while “Lecture 5.pdf” is dragged in, a dashed blue border runs around the canvas.",
     },
     cuts: {
       title: "The course splits into concepts",
       line: "Your notes cut themselves into concepts; if it gets one wrong, you fix it. With Mentor each one also gets a name.",
       alt: "Biochemistry notes split into boxes, each with its name: “Glycolysis”, “Krebs cycle”, “Electron transport”.",
+      clipAlt: "Handwritten biochemistry notes: with “Fix the cuts” the outline and the name of each note appear; two cuts are merged, the one that is too big is split with a line, and all of them get a name.",
     },
     transcript: {
-      title: "Record, and the transcript is ready",
-      line: "The transcript arrives on the canvas ready to write on. 4 a month free, unlimited with Mentor.",
-      alt: "A lecture transcript on the canvas, split into chapters with the minutes of the recording.",
+      title: "Record, and the write-up is ready",
+      line: "Tap the microphone on the canvas; after the lecture the write-up lands there, ready to write on. 4 a month free, unlimited with Mentor.",
+      alt: "A lecture write-up on the canvas, split into chapters with the minutes of the recording.",
     },
     "exam-asks": {
       title: "It’s on the exam",
-      line: "The sentences where the lecturer says something will be on the exam, gathered with their minute. One tap covers them with a box, and in review they come first.",
-      alt: "The transcript reader with the “On the exam” tab open: three sentences from the lecturer, each with its minute, and the “On the exam” mark in the margin.",
+      line: "The sentences where your professor says something will be on the exam, gathered with their minute. One tap covers them with a box, and in review they come first.",
+      alt: "The write-up reader with the “On the exam” tab open: three sentences from the professor, each with its minute, and the “On the exam” mark in the margin.",
     },
     "hear-again": {
       title: "Hear how they said it",
@@ -137,7 +147,12 @@ const copy: FeaturesCopy = {
       title: "A sentence from the web, with its source",
       line: "Lasso a sentence on the page with the pen and it lands in your notes, with the link it came from.",
       alt: "On a computer, the “Phagocytosis” canvas on the left and Stilonda with the Wikipedia page on the right: the lassoed sentence is in the notes and highlighted on the page.",
-      credits: creditsOf("web"),
+      clipAlt: "Stilera on a computer: on the left, the canvas with the title “Phagocytosis”; on the right, Stilonda with the Wikipedia page “Phagocytosis”. The pen circles the sentence “Phagocytosis is old in evolutionary terms, being present even in invertebrates.” with the lasso, taps “Add to note”, and the sentence flies into the canvas under the title; on the page it stays highlighted in yellow and the bar reads “1 mark”.",
+      credits: [
+        { work: "the video of a neutrophil by Andrei Savitsky", href: "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D0%B9%D1%82%D1%80%D0%BE%D1%84%D0%B8%D0%BB_%D0%BA%D1%80%D0%BE%D0%B2%D0%B8_%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%D0%B0_%D1%84%D0%B0%D0%B3%D0%BE%D1%86%D0%B8%D1%82%D0%B8%D1%80%D1%83%D0%B5%D1%82_%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D1%8E.webm", license: "CC BY 4.0", licenseHref: "https://creativecommons.org/licenses/by/4.0/" },
+        { work: "the micrograph by Volker Brinkmann", href: "https://commons.wikimedia.org/wiki/File:Neutrophil_with_anthrax_copy.jpg", license: "CC BY 2.5", licenseHref: "https://creativecommons.org/licenses/by/2.5/" },
+        { work: "the Wikipedia article “Phagocytosis”", href: "https://en.wikipedia.org/wiki/Phagocytosis", license: "CC BY-SA 4.0", licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+      ],
     },
     lens: {
       title: "Search with Google Lens",
@@ -147,59 +162,71 @@ const copy: FeaturesCopy = {
     },
     "video-corner": {
       title: "The video lecture in a corner",
-      line: "The video stays in a corner and keeps playing while you write; one tap puts that minute in your notes.",
+      line: "The video stays in a corner and keeps playing while you write; one tap puts that minute in your notes, and it reopens the lecture there.",
       alt: "Handwritten “Water cycle” notes; top right, the water-cycle video keeps playing in a small window, and the notes hold a “▶ 0:18” card.",
-      credits: creditsOf("video-lectures"),
+      clipAlt: "Stilera on a computer: on the left, the handwritten notes “Water cycle”; on the right, Stilonda with NASA’s video of the water cycle playing. With “Full canvas” the canvas is whole again and the video keeps playing in a small window at the top right; the pen writes “4. runoff” in the notes, and a tap on “Add to note at this minute” places the card “▶ 0:18 · NASA Scientific Visualization Studio | The Water Cycle” on the canvas.",
+      credits: [
+        { work: "“The Water Cycle”, NASA/Goddard Space Flight Center", href: "https://svs.gsfc.nasa.gov/10501", license: "public domain" },
+      ],
     },
     "lecture-ear": {
-      title: "Transcripts of video lectures",
-      line: "On some recorded-lecture platforms, the lecture you watch in Stilonda turns into a transcript. Not on Linux yet.",
-      alt: "Stilonda on a recorded-lecture portal: under the video, the strip that shows the transcript is listening.",
+      title: "Write-ups of video lectures",
+      line: "On some recorded-lecture platforms, the lecture you watch in Stilonda turns into a write-up. Not on Linux yet.",
+      alt: "Stilonda on a recorded-lecture portal: under the video, the strip that shows Stilonda is listening.",
     },
     veil: {
       title: "Your notes get covered",
-      line: "Say what stuck, tap the veil and look; review decides when to bring it back.",
+      line: "Answer out loud, in your head or in writing, then tap the veil and look; review decides when to bring it back.",
       alt: "Review of “One turn of the Krebs cycle”: some words of the notes are covered, next to them the written answer and the buttons to say how it went.",
+      clipAlt: "On the canvas of the Biochemistry course the review starts: veils cover the handwritten notes, the pen writes the answer “acetyl-CoA → citrate” in the panel, then a finger uncovers “Krebs cycle” to compare; the same with a box on the photo (“Matrix”) and one on the PDF page (“citrate”).",
     },
     boxes: {
       title: "Cover part of a photo or a page",
-      line: "A box on a photo, a slide or a PDF: tomorrow it comes back in review, covered.",
+      line: "A box on a photo, a slide or a PDF, or your own highlights: you’ll see them again tomorrow in review, covered. Or try right away.",
       alt: "A photo with three boxes, Evaporation, Condensation and Precipitation, and a note saying they’ll come back tomorrow in review, covered.",
+      clipAlt: "On the canvas there is a photo of a slide on the water cycle: “Reconstruct” opens the ritual, a finger draws three boxes over the names of the steps, and “Save the boxes” sends them to tomorrow’s review, covered.",
     },
     rewrite: {
       title: "Rewrite the course without looking",
       line: "Your notes get covered one after another: write what you remember and compare by eye.",
       alt: "“Compare by eye”: the “Glycolysis” and “Krebs cycle” notes on the right, space to rewrite them on the left and the buttons “Yes”, “Partly”, “No”.",
+      clipAlt: "At the end of the review Stilera offers to rewrite the whole course without looking: the notes are covered, what you remember is written with the pen on the veil and then compared by eye, choosing “Partly” on your own.",
     },
     where: {
       title: "Where did you write it?",
       line: "Tap the spot on the canvas where you think you wrote it. It’s a game, with no score.",
       alt: "The game “Where did you write it?” asks for “Glycolysis” and invites you to tap the spot on the canvas where it was written.",
+      clipAlt: "Stilera’s “Where did you write it?” game: from the biochemistry course page you tap “Play”, the canvas is shown from above with every note veiled and the panel names “Glycolysis”; a finger taps where the student thinks they wrote it, the camera flies there, “It was right here”, and the veil lifts over the handwritten notes.",
     },
     "next-day": {
       title: "The next day, one question",
       line: "One invitation a day, and on your phone the “To review today” widget. No points, no streaks to keep.",
       alt: "On a phone, the next-day invitation: “Part of it stayed with you”, offering a round of “where did you write it”.",
+      clipAlt: "On the phone, the next day: opening the canvas, a message at the top asks “What stayed with you? Yesterday you wrote ‘Glycolysis’.”; with “Try” yesterday’s note is covered, the student writes with the pen what they remember, uncovers their notes, chooses “Partly”, and the closing sheet invites them to the “Where did you write it?” game.",
     },
     tutor: {
       title: "Ask me questions",
-      line: "The tutor asks you to explain what you wrote; it won’t give you the answer.",
+      line: "The tutor asks you to explain what you wrote; it won’t give you the answer, it only helps if you get stuck.",
       alt: "Next to the “Glycolysis” notes, a tutor question born from the notes and the answer written by pen.",
+      clipAlt: "The tutor asks a question in the margin of the notes and the answer is written with the pen",
     },
     exam: {
-      title: "The mock exam",
+      title: "The practice exam",
       line: "Closed book, with questions from your notes; say how sure you are and at the end see where you went wrong.",
-      alt: "The end of a mock exam: the score and the list of questions, each with how it went.",
+      alt: "The end of a practice exam: the score and the list of questions, each with how it went.",
+      clipAlt: "An exam question with the answer written by hand",
     },
     oral: {
       title: "The oral exam, out loud",
-      line: "Answer by speaking; at the end you get the report, and an estimated grade on your country’s scale if you sit it like the real exam.",
+      line: "Answer by speaking; if you stop halfway, it asks a follow-up. At the end you get the report, and an estimated grade on your country’s scale if you sit it like the real exam.",
       alt: "On a phone, an oral-exam question about glycolysis, the answer being written as you speak and the “I’m done” button.",
+      clipAlt: "On a phone, Mentor's oral exam: Stilera reads the question on glycolysis out loud, the spoken answer turns into text one whole sentence at a time, then a follow-up question comes, and the report with what you knew.",
     },
     solve: {
       title: "Solve with me",
-      line: "Stuck on an exercise? One hint at a time; you write the solution.",
+      line: "It checks the step you wrote and gives you one hint at a time; you write the solution.",
       alt: "The equation 2x + 3 = 11 solved by hand: one step is marked and next to it is “Recheck this step”.",
+      clipAlt: "Solve with me: a correct step is marked in the margin, a wrong step is sent back with “Check the signs”",
     },
     "past-exams": {
       title: "Past exam papers",
@@ -210,6 +237,7 @@ const copy: FeaturesCopy = {
       title: "Handwritten formulas",
       line: "Write a formula by hand and it becomes a real formula. Without Mentor you type it in LaTeX.",
       alt: "Under the handwritten “Area under x²”, the integral from 0 to 1 of x² set as a formula, equal to 1/3.",
+      clipAlt: "An integral written with the pen becomes a typeset formula, titled “Definite integral”",
     },
     graphs: {
       title: "From formula to graph",
@@ -219,7 +247,7 @@ const copy: FeaturesCopy = {
     "graphs-3d": {
       title: "Graphs in space",
       line: "Surfaces and curves in 3D, to turn with your finger.",
-      alt: "A saddle-shaped surface coloured from bottom to top, with a hint to drag it to turn it.",
+      alt: "A saddle-shaped surface colored from bottom to top, with a hint to drag it to turn it.",
     },
     molecules: {
       title: "Molecules",
@@ -235,21 +263,24 @@ const copy: FeaturesCopy = {
       title: "Write on your PDFs",
       line: "Textbooks and slides open in the reader: highlight and write in the margin, your device’s voice reads them to you sentence by sentence, and on the canvas the card shows the page you were on.",
       alt: "A textbook page on the water cycle with two highlighted sentences and two pen notes in the margin.",
+      clipAlt: "In Stilera’s PDF reader: a highlighter over two lines, margin notes and a diagram of the water cycle written with the pen",
     },
     lasso: {
       title: "Move it, and the rest makes room",
-      line: "Lasso part of your notes and take it where it’s needed; the notes nearby move by themselves. A diagram drawn by hand goes into the transcript as a sharp figure, and a tap on the figure takes you back to it on the canvas.",
+      line: "Lasso part of your notes and take it where it’s needed; the notes nearby move by themselves. A diagram drawn by hand goes into the write-up as a sharp figure, and a tap on the figure takes you back to it on the canvas.",
       alt: "Biochemistry notes: the “Electron transport” block is lassoed, with the command bar below.",
+      clipAlt: "The lasso circles “Electron transport” and drags it above “Krebs cycle”, and Krebs cycle moves down on its own to make room",
     },
     export: {
       title: "Export to PDF",
-      line: "The transcript becomes a PDF: with your marks for you, clean for others, or in LaTeX for Overleaf.",
+      line: "The write-up becomes a PDF: with your marks for you, clean for others, or in LaTeX for Overleaf.",
       alt: "The export window with three choices: for me, for classmates and for Overleaf.",
     },
     timelapse: {
       title: "Watch how you wrote it",
       line: "The time-lapse replays the page stroke by stroke, and you export it as a video.",
       alt: "The video editor: the “Photosynthesis” page rewrites itself stroke by stroke, with the playback bar below.",
+      clipAlt: "The time-lapse editor: the page on photosynthesis rewrites itself, then the Stilera signature",
     },
     together: {
       title: "Write together",
@@ -257,14 +288,15 @@ const copy: FeaturesCopy = {
       alt: "A shared canvas: next to the notes, a classmate’s pen with her name.",
     },
     "for-classmates": {
-      title: "The transcript for classmates",
+      title: "The write-up for classmates",
       line: "Export it as a clean PDF, without your marks, and send it to whoever you like.",
-      alt: "On a phone, the window to export the transcript with the choices for me, for classmates and for review.",
+      alt: "On a phone, the window to export the write-up with the choices for me, for classmates and for review.",
     },
     devices: {
       title: "The same canvas, everywhere",
-      line: "Your canvases are the same on every device, free up to 500 MB; with Anywhere 20 or 60 GB. It works offline too.",
+      line: "Your canvases are the same on every device, free up to 500 MB; with Anywhere 20 or 60 GB, with your lectures’ audio too. It works offline too.",
       alt: "The same “Thermodynamics” canvas open on a computer, a tablet and a phone.",
+      clipAlt: "The thermodynamics note is written on the tablet and appears the same on laptop, tablet and phone",
     },
   },
   end: {

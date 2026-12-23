@@ -1,6 +1,6 @@
 import type { ComparePlansCopy } from "./types";
 
-// The words are the app's: the comparison "Free and Anywhere, line by line"
+// The words are the app's: the comparison "Free and Anywhere, side by side"
 // (`piani_cf*` in the engine's ARB files) and the Mentor lines
 // (`piani_ctxFuoriTesto`, `piani_meQuota`). Where each row comes from: `types.ts`.
 const copy: ComparePlansCopy = {
@@ -29,12 +29,13 @@ const copy: ComparePlansCopy = {
       "No ads",
     ],
   },
+  mentorTrial: "Try 14 days free",
   groups: [
     {
       title: "On your devices",
       rows: [
         {
-          label: "Cloud space",
+          label: "Cloud storage",
           values: { free: "500 MB", cloud: "20 or 60 GB", ia: "500 MB", cloud_ia: "20 or 60 GB" },
         },
         {
@@ -49,38 +50,38 @@ const copy: ComparePlansCopy = {
         {
           label: "Play a recorded lecture on another device",
           values: {
-            free: "No: it stays where you recorded it",
+            free: "No, it stays on the device you recorded it on",
             cloud: true,
-            ia: "No: it stays where you recorded it",
+            ia: "No, it stays on the device you recorded it on",
             cloud_ia: true,
           },
         },
         {
-          label: "Make lecture notes from a lecture",
-          note: "Recording and transcribing are not counted, and neither is redoing lecture notes. The count starts again on the 1st of the month.",
+          label: "Make a lecture write-up",
+          note: "Recording and transcribing don’t count, and neither does redoing a write-up. The count starts again on the 1st of the month.",
           values: { free: "4 a month", cloud: "4 a month", ia: "Unlimited", cloud_ia: "Unlimited" },
         },
         {
-          label: "Share your canvas and write together",
+          label: "Share a canvas and write on it together",
           note: "Whoever you invite can be on any plan, the free one too.",
           values: { free: false, cloud: true, ia: false, cloud_ia: true },
         },
         {
-          label: "When the space runs out",
+          label: "When you run out of space",
           values: {
-            free: "New things stay on the device. Nothing is lost.",
-            cloud: "New things stay on the device, or you switch to 60 GB",
-            ia: "New things stay on the device. Nothing is lost.",
-            cloud_ia: "New things stay on the device, or you switch to 60 GB",
+            free: "New work stays on your device. Nothing is lost.",
+            cloud: "New work stays on your device, or you can upgrade to 60 GB",
+            ia: "New work stays on your device. Nothing is lost.",
+            cloud_ia: "New work stays on your device, or you can upgrade to 60 GB",
           },
         },
         {
           label: "If you stop paying",
           values: {
             free: "There is nothing to pay",
-            cloud: "6 months to download everything. The ink stays forever.",
+            cloud: "You have 6 months to download everything. Your handwritten notes stay forever.",
             ia: "Mentor stops. Your notes, review and courses stay.",
-            cloud_ia: "6 months to download everything. The ink stays forever.",
+            cloud_ia: "You have 6 months to download everything. Your handwritten notes stay forever.",
           },
         },
       ],
@@ -110,7 +111,7 @@ const copy: ComparePlansCopy = {
         },
         {
           label: "Mentor’s work on all your devices",
-          note: "Lecture notes, exams, titles and review: what it does on one device is on the others.",
+          note: "Lecture write-ups, exams, titles and review: what it does on one device is on the others.",
           values: {
             free: false,
             cloud: false,
@@ -131,6 +132,7 @@ const copy: ComparePlansCopy = {
       ],
     },
   ],
+  priceNote: "Prices for Italy, in euros. Your app store shows the price for your country.",
   notes: [
     "Prices include VAT. You subscribe in the app, on your phone or tablet; the plan then works on all your devices, computers included. You cancel from Google Play or the App Store.",
   ],

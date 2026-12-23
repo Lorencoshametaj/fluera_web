@@ -1,7 +1,4 @@
 import type { FeaturesCopy } from "./types";
-import home from "../twoActHome/it";
-
-const creditsOf = (step: string) => home.act1.steps.find((s) => s.id === step)?.credits;
 
 const copy: FeaturesCopy = {
   meta: {
@@ -23,7 +20,10 @@ const copy: FeaturesCopy = {
   indexTitle: "Indice",
   count: (n) => (n === 1 ? "1 cosa" : `${n} cose`),
   up: "↑ Indice",
-  creditsLabel: "Nell’immagine:",
+  watch: "Guarda",
+  closeClip: "Chiudi il filmato",
+  seconds: (n) => `${n} s`,
+  creditsLabel: "Nelle immagini:",
   sections: {
     lesson: {
       anchor: "lezione",
@@ -87,8 +87,8 @@ const copy: FeaturesCopy = {
     },
   },
   privacyPoints: [
-    { title: "Cifrato sul tuo dispositivo", line: "Il database dei tuoi canvas è cifrato sul telefono, sul tablet e sul computer." },
-    { title: "Niente pubblicità", line: "Nessun annuncio e nessun tracciamento pubblicitario." },
+    { title: "Quello che scrivi è cifrato sul dispositivo", line: "Vale su telefono, tablet e computer. Foto, PDF e registrazioni sono file a parte, che Stilera non cifra." },
+    { title: "Niente pubblicità", line: "Nessun annuncio e nessun tracciamento pubblicitario: Stilera vive degli abbonamenti, non dei tuoi dati." },
     { title: "Funziona anche senza IA", line: "Il canvas, gli appunti in tutti i modi (con 4 sbobine al mese) e il ripasso funzionano senza abbonamento." },
     { title: "La voce resta sul dispositivo", line: "All’orale la tua voce non si registra: all’IA va solo il testo della risposta." },
   ],
@@ -97,30 +97,40 @@ const copy: FeaturesCopy = {
       title: "A penna",
       line: "Scrivi la lezione a mano, sul tablet o sul computer con una penna; Stilera la mette nel corso giusto.",
       alt: "Appunti di termodinamica scritti a penna sul canvas: il titolo «Thermodynamics», il primo principio ΔU = Q − W e uno schema.",
+      clipAlt: "Su un tablet si scrive a penna sul canvas di Stilera la nota “Thermodynamics” (prima legge, ΔU = Q − W, lo schema del gas). Mentre si scrive, gli strumenti e la minimappa restano sbiaditi e tornano pieni un secondo dopo che la penna si alza. Poi due dita allontanano la vista col pizzico: la nota diventa il corso Thermodynamics, accanto ad altri cinque corsi, ognuno col suo nome.",
     },
     keyboard: {
       title: "Con la tastiera",
       line: "Niente tablet? Scrivi con la tastiera: il testo entra negli stessi corsi e nello stesso ripasso.",
       alt: "Sullo stesso canvas, accanto agli appunti a penna, un blocco scritto a tastiera: «Second law», con un elenco puntato e una casella spuntata.",
+      clipAlt: "Stilera sul computer: accanto agli appunti a mano di termodinamica si clicca e si scrive con la tastiera. “Second law” diventa un titolo, il trattino diventa un elenco puntato che continua con Invio, “e = 1 − Tc/Th” scritta fra due dollari diventa una formula, e “[]” diventa una casella che con un clic spunta e barra “read chapter 4”.",
     },
     board: {
       title: "La foto della lavagna",
-      line: "Stilera pulisce la foto e la mette nel corso. Con Mentore legge anche formule e concetti.",
+      line: "Stilera pulisce la foto e la mette nel corso. Con Mentore legge anche formule e concetti, che entrano nel ripasso.",
       alt: "Sul telefono, la foto di una lavagna di fisica e sotto il pannello «Letto dalla lavagna» con le formule e i concetti trovati.",
+      clipAlt: "Sul telefono il mirino di Stilera, in modalità Lavagna, fotografa una lavagna a gesso di fisica: la foto diventa una pagina pulita, entra nella tela nel corso Physics e Stilera ne legge due formule e due concetti, che entrano nel ripasso come gli appunti.",
     },
     slides: {
       title: "Le slide del prof",
       line: "PowerPoint o Word diventano un PDF su cui scrivi con la penna.",
       alt: "Una slide «The second law» con tre punti; a penna è cerchiata la formula ΔS ≥ 0 con la nota «only goes up!».",
+      clipAlt: "Stilera sul computer: dal menu Inserisci si sceglie “Word or PowerPoint”, le slide di una lezione di termodinamica (.pptx) diventano un PDF accanto agli appunti a mano, si aprono nel lettore e con la penna si incornicia ΔS ≥ 0 e si scrive “only goes up!”.",
+    },
+    "drag-in": {
+      title: "Trascina dentro file e foto",
+      line: "Sul computer trascini una foto o un PDF sul canvas: resta nel punto in cui lo lasci.",
+      alt: "Un canvas sul computer con il disegno di un mitocondrio e il PDF «Lecture 4»; mentre si trascina dentro «Lecture 5.pdf», un bordo blu tratteggiato gira intorno al canvas.",
     },
     cuts: {
       title: "Il corso si divide in concetti",
       line: "Gli appunti si ritagliano da soli in concetti; se sbaglia, lo correggi tu. Con Mentore ognuno ha anche un nome.",
       alt: "Appunti di biochimica divisi in riquadri, ognuno col suo nome: «Glycolysis», «Krebs cycle», «Electron transport».",
+      clipAlt: "Appunti di biochimica scritti a penna: con “Correggi i ritagli” compaiono il contorno e il nome di ogni appunto; due ritagli si uniscono, quello troppo grande si divide con una linea e tutti ricevono un nome.",
     },
     transcript: {
       title: "Registra, e la sbobina è pronta",
-      line: "La sbobina arriva sul canvas già pronta e ci scrivi sopra. Gratis 4 al mese, con Mentore senza limiti.",
+      line: "Tocchi il microfono sul canvas; dopo la lezione arriva la sbobina e ci scrivi sopra. Gratis 4 al mese, con Mentore senza limiti.",
       alt: "La sbobina di una lezione sul canvas, divisa in capitoli con i minuti della registrazione.",
     },
     "exam-asks": {
@@ -137,7 +147,12 @@ const copy: FeaturesCopy = {
       title: "Una frase dal web, con la sua fonte",
       line: "Col lazo della penna una frase della pagina va negli appunti, con il link da cui viene.",
       alt: "Sul computer, a sinistra il canvas «Phagocytosis», a destra Stilonda con la pagina Wikipedia: la frase presa col lazo è negli appunti ed è evidenziata nella pagina.",
-      credits: creditsOf("web"),
+      clipAlt: "Stilera sul computer, con l'interfaccia in inglese: a sinistra il canvas con il titolo “Phagocytosis”, a destra Stilonda con la pagina di Wikipedia “Phagocytosis”. La penna cerchia col lazo la frase “Phagocytosis is old in evolutionary terms, being present even in invertebrates.”, tocca “Add to note” e la frase vola nel canvas sotto il titolo; sulla pagina resta evidenziata in giallo e la barra segna “1 mark”.",
+      credits: [
+        { work: "il video di un neutrofilo di Andrei Savitsky", href: "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D0%B9%D1%82%D1%80%D0%BE%D1%84%D0%B8%D0%BB_%D0%BA%D1%80%D0%BE%D0%B2%D0%B8_%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%D0%B0_%D1%84%D0%B0%D0%B3%D0%BE%D1%86%D0%B8%D1%82%D0%B8%D1%80%D1%83%D0%B5%D1%82_%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D1%8E.webm", license: "CC BY 4.0", licenseHref: "https://creativecommons.org/licenses/by/4.0/deed.it" },
+        { work: "la foto al microscopio di Volker Brinkmann", href: "https://commons.wikimedia.org/wiki/File:Neutrophil_with_anthrax_copy.jpg", license: "CC BY 2.5", licenseHref: "https://creativecommons.org/licenses/by/2.5/deed.it" },
+        { work: "la voce «Phagocytosis» di Wikipedia", href: "https://en.wikipedia.org/wiki/Phagocytosis", license: "CC BY-SA 4.0", licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/deed.it" },
+      ],
     },
     lens: {
       title: "Cerca con Google Lens",
@@ -147,9 +162,12 @@ const copy: FeaturesCopy = {
     },
     "video-corner": {
       title: "La videolezione in un angolo",
-      line: "Il video resta in un angolo e va avanti mentre scrivi; con un tocco quel minuto entra negli appunti.",
+      line: "Il video resta in un angolo e va avanti mentre scrivi; con un tocco quel minuto entra negli appunti, e da lì lo riapri.",
       alt: "Appunti «Water cycle» scritti a penna; in alto a destra il video sul ciclo dell’acqua continua in una piccola finestra, e negli appunti c’è la scheda «▶ 0:18».",
-      credits: creditsOf("videolezione"),
+      clipAlt: "Stilera sul computer, con l'interfaccia in inglese: a sinistra gli appunti a mano “Water cycle”, a destra Stilonda con il video della NASA sul ciclo dell'acqua che va. Con “Full canvas” il canvas torna intero e il video continua in una finestrella in alto a destra; la penna scrive “4. runoff” negli appunti e un tocco su “Add to note at this minute” posa sul canvas la scheda “▶ 0:18 · NASA Scientific Visualization Studio | The Water Cycle”.",
+      credits: [
+        { work: "«The Water Cycle», NASA/Goddard Space Flight Center", href: "https://svs.gsfc.nasa.gov/10501", license: "pubblico dominio" },
+      ],
     },
     "lecture-ear": {
       title: "La sbobina della videolezione",
@@ -158,48 +176,57 @@ const copy: FeaturesCopy = {
     },
     veil: {
       title: "Gli appunti si coprono",
-      line: "Dici cosa ti è rimasto, tocchi il velo e guardi; il ripasso decide quando riproportelo.",
+      line: "Rispondi a voce, a mente o scrivendo, poi tocchi il velo e guardi; il ripasso decide quando riproportelo.",
       alt: "Il ripasso di «One turn of the Krebs cycle»: alcune parole degli appunti sono coperte, e accanto la risposta scritta e i tasti per dire com’è andata.",
+      clipAlt: "Sul canvas del corso Biochemistry parte il ripasso: i veli coprono gli appunti a mano, la penna scrive nel pannello la risposta “acetyl-CoA → citrate” e poi il dito scopre “Krebs cycle” per confrontarla; lo stesso con un riquadro della foto (“Matrix”) e uno della pagina del PDF (“citrate”).",
     },
     boxes: {
       title: "Copri un pezzo di foto o di pagina",
-      line: "Un riquadro su una foto, una slide o un PDF: domani torna nel ripasso, coperto.",
+      line: "Un riquadro su una foto, una slide o un PDF, o le tue evidenziature: domani tornano nel ripasso, coperti. Oppure provi subito.",
       alt: "Una foto con tre riquadri, Evaporation, Condensation e Precipitation, e la scritta che dice che torneranno domani nel ripasso, coperti.",
+      clipAlt: "Sulla tela c'è la foto di una slide sul ciclo dell'acqua: con “Ricostruisci” si apre il rito, il dito traccia tre riquadri sui nomi dei passi e “Salva i riquadri” li rimanda al ripasso di domani, coperti.",
     },
     rewrite: {
       title: "Riscrivi il corso senza guardare",
       line: "Gli appunti si coprono uno dopo l’altro: scrivi quello che ricordi e confronti tu, a occhio.",
       alt: "«Compare by eye»: a destra gli appunti «Glycolysis» e «Krebs cycle», a sinistra lo spazio per riscriverli e i tasti «Yes», «Partly», «No».",
+      clipAlt: "Alla fine del ripasso Stilera propone di riscrivere tutto il corso senza guardare: gli appunti si coprono, si scrive a penna sul velo quello che è rimasto e poi si confronta a occhio, scegliendo da soli “In parte”.",
     },
     where: {
       title: "Dove l’avevi scritto?",
       line: "Tocchi il punto del canvas dove pensi di averlo scritto. È un gioco, senza voto.",
       alt: "Il gioco «Where did you write it?» chiede «Glycolysis» e invita a toccare il punto del canvas dove era scritto.",
+      clipAlt: "Il gioco “Dove l'avevi scritto?” di Stilera: dalla pagina del corso di biochimica si tocca “Play”, la tela si mostra dall'alto con tutti gli appunti velati e il pannello nomina “Glycolysis”; il dito tocca il punto dove lo studente pensa di averlo scritto, la camera vola lì, “It was right here”, e il velo si alza sugli appunti a mano.",
     },
     "next-day": {
       title: "Il giorno dopo, una domanda",
       line: "Un invito al giorno, e sul telefono il widget «Da ripassare oggi». Niente punti, niente serie da tenere.",
       alt: "Sul telefono, l’invito del giorno dopo: «Part of it stayed with you», con la proposta di giocare a «dove l’avevi scritto».",
+      clipAlt: "Sul telefono, il giorno dopo: aprendo la tela un messaggio in alto chiede “What stayed with you? Yesterday you wrote ‘Glycolysis’.”; con “Try” l'appunto di ieri si copre, lo studente scrive a penna quello che ricorda, scopre i suoi appunti, sceglie “Partly” e il foglio finale lo invita al gioco “Dove l'avevi scritto?”.",
     },
     tutor: {
       title: "Fammi domande",
-      line: "Il tutor ti chiede di spiegare quello che hai scritto; la risposta non te la dà.",
+      line: "Il tutor ti chiede di spiegare quello che hai scritto; la risposta non te la dà, ti aiuta solo se ti blocchi.",
       alt: "Accanto agli appunti «Glycolysis», una domanda del tutor nata dagli appunti e la risposta scritta a penna.",
+      clipAlt: "Il tutor fa una domanda a margine degli appunti e la risposta è scritta a penna",
     },
     exam: {
       title: "La prova d’esame",
       line: "A libro chiuso, con domande dai tuoi appunti; dici quanto sei sicuro e alla fine vedi dove sbagliavi.",
       alt: "La fine di una prova d’esame: il punteggio e l’elenco delle domande, ognuna con com’è andata.",
+      clipAlt: "Una domanda d'esame con la risposta scritta a mano",
     },
     oral: {
       title: "L’orale, a voce",
-      line: "Rispondi parlando; alla fine il verbale, e un voto stimato nella scala del tuo paese se fai l’orale come all’esame.",
+      line: "Rispondi parlando; se resti a metà, ti rilancia una domanda. Alla fine il verbale, e un voto stimato nella scala del tuo paese se fai l’orale come all’esame.",
       alt: "Sul telefono, una domanda dell’orale sulla glicolisi, la risposta che si scrive mentre parli e il tasto «I’m done».",
+      clipAlt: "Sul telefono, l'esame orale del Mentore: Stilera legge a voce la domanda sulla glicolisi, la risposta detta diventa testo una frase intera alla volta, poi arriva una domanda di rilancio e il verbale con quello che sapevi.",
     },
     solve: {
       title: "Risolvi con me",
-      line: "Sull’esercizio bloccato, un aiuto alla volta; la soluzione la scrivi tu.",
+      line: "Controlla il passo che hai scritto e ti dà un aiuto alla volta; la soluzione la scrivi tu.",
       alt: "L’equazione 2x + 3 = 11 risolta a mano: un passo è segnato e accanto c’è «Recheck this step».",
+      clipAlt: "Risolvi con me: un passo giusto si segna a margine, un passo sbagliato viene rimandato con «Check the signs»",
     },
     "past-exams": {
       title: "Gli esami degli anni scorsi",
@@ -210,6 +237,7 @@ const copy: FeaturesCopy = {
       title: "Formule scritte a mano",
       line: "Scrivi la formula a mano e diventa una formula vera. Senza Mentore la scrivi in LaTeX con la tastiera.",
       alt: "Sotto la scritta a mano «Area under x²», l’integrale da 0 a 1 di x² composto come formula, uguale a 1/3.",
+      clipAlt: "Un integrale scritto a penna diventa una formula composta, con il titolo «Definite integral»",
     },
     graphs: {
       title: "Dalla formula al grafico",
@@ -235,11 +263,13 @@ const copy: FeaturesCopy = {
       title: "Scrivi sui tuoi PDF",
       line: "Il libro e le slide si aprono nel lettore: evidenzi e scrivi a margine, la voce del dispositivo te li legge frase per frase, e sul canvas la scheda ti dice a che pagina eri.",
       alt: "Una pagina di un libro sul ciclo dell’acqua con due frasi evidenziate e due note a penna a margine.",
+      clipAlt: "Nel lettore PDF di Stilera: evidenziatore su due righe, note a margine e uno schema del ciclo dell’acqua scritti a penna",
     },
     lasso: {
       title: "Sposti, e il resto fa spazio",
       line: "Col lazo porti una parte di appunti dove serve; quelli vicini si spostano da soli. Uno schema fatto a mano entra nella sbobina come figura nitida, e un tocco sulla figura ti riporta lì sul canvas.",
       alt: "Appunti di biochimica: il blocco «Electron transport» è preso col lazo, con la barra dei comandi sotto.",
+      clipAlt: "Col lazo si cerchia «Electron transport», lo si porta sopra «Krebs cycle» e Krebs cycle scende da solo per fare posto",
     },
     export: {
       title: "Esporta in PDF",
@@ -250,6 +280,7 @@ const copy: FeaturesCopy = {
       title: "Rivedi come l’hai scritto",
       line: "Il time-lapse ripercorre la pagina tratto per tratto, e lo esporti in un video.",
       alt: "L’editor del video: la pagina «Photosynthesis» si riscrive tratto per tratto, con la barra di riproduzione sotto.",
+      clipAlt: "L’editor del time-lapse: la pagina sulla fotosintesi si riscrive da sola, poi la firma Stilera",
     },
     together: {
       title: "Scrivete insieme",
@@ -263,8 +294,9 @@ const copy: FeaturesCopy = {
     },
     devices: {
       title: "Lo stesso canvas, ovunque",
-      line: "I tuoi canvas sono gli stessi su tutti i dispositivi, gratis fino a 500 MB; con Ovunque 20 o 60 GB. Funziona anche senza connessione.",
+      line: "I tuoi canvas sono gli stessi su tutti i dispositivi, gratis fino a 500 MB; con Ovunque 20 o 60 GB, anche con la voce delle lezioni. Funziona anche senza connessione.",
       alt: "Lo stesso canvas «Thermodynamics» aperto su un computer, un tablet e un telefono.",
+      clipAlt: "La nota di termodinamica si scrive sul tablet e compare uguale su portatile, tablet e telefono",
     },
   },
   end: {

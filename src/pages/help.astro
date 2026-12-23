@@ -1,0 +1,15 @@
+---
+// «Help» (queue 395, 22/12/2026): how to begin, and what to do when something
+// does not work. The support address of the two stores.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import HelpPage from "@/components/HelpPage.astro";
+import home from "@/data/twoActHome/en";
+import copy from "@/data/help/en";
+import { HELP_PATH } from "@/data/help/types";
+---
+
+<BaseLayout title={copy.meta.title} description={copy.meta.description} locale="en" bodyClass="th-body" alternates={HELP_PATH}>
+  <main id="main-content" tabindex="-1">
+    <HelpPage locale="en" copy={copy} home={home} />
+  </main>
+</BaseLayout>

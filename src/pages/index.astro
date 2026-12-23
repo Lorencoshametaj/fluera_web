@@ -2,7 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import TwoActHome from "@/components/TwoActHome.astro";
 import { SITE } from "@/lib/site";
-import pricing from "@/data/pricing/en";
+import features from "@/data/features/en";
 import copy from "@/data/twoActHome/en";
 
 const jsonLd = [{
@@ -40,6 +40,6 @@ const jsonLd = [{
   {/* The same landmark the page always had: the home brings its own header
       and footer, inside it. */}
   <main id="main-content" tabindex="-1">
-    <TwoActHome locale="en" pricing={pricing} copy={copy} />
+    <TwoActHome locale="en" features={features} copy={copy} />
   </main>
 </BaseLayout>

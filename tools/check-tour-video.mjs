@@ -11,6 +11,10 @@
  *      language, on from the start only where the language is not the video's.
  *   3. X, Esc and a tap outside close it; the focus stays in, then goes back.
  *   4. Reduced motion: the video waits. No JavaScript: the link to the file.
+ *   5. «What you can do» (queue 392): its clips weigh nothing until their
+ *      button is pressed; a press loads that clip only, over its own picture,
+ *      and a second one closes it. Same rules without motion and scripts.
+ * English and Italian run side by side, each in a browser of its own.
  *
  * Needs Chrome or Chromium: CHROME_PATH, or the usual places. Without one it
  * fails: a check that did not run is not a green one.
@@ -61,22 +65,24 @@ const server = createServer((req, res) => {
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
 const origin = `http://127.0.0.1:${server.address().port}`;
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-first-run", "--disable-gpu", "--mute-audio"] });
+const launch = () => puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-first-run", "--disable-gpu", "--mute-audio"] });
 
 /** A page of its own (no cache shared), with the video's requests written down. */
-async function visit(route, { width = 1180, height = 820, still = false, js = true } = {}) {
+async function visit(browser, route, { width = 1180, height = 820, still = false, js = true } = {}) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
   const asked = [];
+  const films = []; // every clip, whichever it is
   page.on("request", (request) => {
     const path = new URL(request.url()).pathname;
     if (path.includes("/whole-round.")) asked.push(path.split("whole-round.")[1]);
+    if (path.startsWith("/video/")) films.push(path);
   });
   await page.setViewport({ width, height });
   await page.setJavaScriptEnabled(js);
   await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: still ? "reduce" : "no-preference" }]);
   await page.goto(origin + route, { waitUntil: "load" });
-  return { page, asked, close: () => context.close() };
+  return { page, asked, films, close: () => context.close() };
 }
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 /** Waits for a condition in the page; false, not an exception, when it never comes. */
@@ -84,10 +90,10 @@ const becomes = (page, test, ...args) => page.waitForFunction(test, { timeout: 8
 const isOpen = (page) => page.$eval("[data-tour-window]", (dialog) => dialog.open);
 const onButton = (page) => page.evaluate(() => document.activeElement === document.querySelector("[data-tour-open]"));
 
-async function run() {
-  for (const { route, lang } of [{ route: "/", lang: "en" }, { route: "/it/", lang: "it" }]) {
+async function checkHome(browser, route, lang) {
+  {
     const name = `/${lang} home`;
-    const { page, asked, close } = await visit(route);
+    const { page, asked, close } = await visit(browser, route);
 
     // 1. The whole page, read to the bottom, with time for anything delayed.
     const clips = await page.evaluate(async () => {
@@ -148,8 +154,9 @@ async function run() {
     check(`${name}: 24 Tabs never leave the window`, leaks.length === 0, leaks[0] ?? "");
     await page.focus("[data-tour-close]");
     await page.keyboard.press("Escape");
+    // The window's «close» event comes a moment after it is closed.
     const resting = () => document.querySelector("[data-tour-window] video").paused;
-    check(`${name}: Esc closes it, stops the video, gives the focus back`, !(await isOpen(page)) && (await page.evaluate(resting)) && (await onButton(page)));
+    check(`${name}: Esc closes it, stops the video, gives the focus back`, !(await isOpen(page)) && (await becomes(page, resting)) && (await onButton(page)));
     await page.keyboard.press("Space");
     check(`${name}: the keyboard opens it again`, await isOpen(page));
     await page.click("[data-tour-close]");
@@ -166,7 +173,7 @@ async function run() {
     await close();
 
     // Fingers: 48 px at least, on the phone too.
-    const phone = await visit(route, { width: 390, height: 844 });
+    const phone = await visit(browser, route, { width: 390, height: 844 });
     await phone.page.click("[data-tour-open]");
     const small = await phone.page.$$eval("[data-tour-open], [data-tour-close], [data-tour-at]", (all) => all
       .map((el) => ({ el: el.textContent.trim().slice(0, 20), w: el.getBoundingClientRect().width, h: el.getBoundingClientRect().height }))
@@ -176,7 +183,7 @@ async function run() {
     await phone.close();
 
     // 4. Reduced motion: it opens and waits. No JavaScript: the link.
-    const still = await visit(route, { still: true });
+    const still = await visit(browser, route, { still: true });
     await still.page.click("[data-tour-open]");
     const ready = await becomes(still.page, () => document.querySelector("[data-tour-window] video").readyState > 0);
     await pause(1500);
@@ -186,11 +193,75 @@ async function run() {
     });
     check(`${name}, reduced motion: no fade, the video waits for play`, ready && waits);
     await still.close();
-    const plain = await visit(route, { js: false });
+    const plain = await visit(browser, route, { js: false });
     const href = await plain.page.$eval("[data-tour-open]", (el) => el.getAttribute("href"));
     check(`${name}, no JavaScript: the button is a link to the file`, href === "/video/home/whole-round.mp4" && existsSync(resolve(DIST, `.${href}`)) && plain.asked.length === 0, href);
     await plain.close();
   }
+}
+
+async function checkCards(browser, route, lang) {
+  const { page, films, close } = await visit(browser, route);
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 900) {
+      window.scrollTo(0, y);
+      await new Promise((done) => setTimeout(done, 40));
+    }
+  });
+  await pause(1500);
+  check(`${route}: scrolled to the end, no clip is fetched`, films.length === 0, films.join(", ") || "0 requests");
+
+  // What each button should play is written in the page as it was built.
+  const built = await (await fetch(origin + route)).text();
+  const files = [...built.matchAll(/<a class="ft-watch" href="([^"]+)"/g)].map((m) => m[1]);
+  const buttons = await page.$$("button[data-ft-watch]");
+  check(`${route}: with JavaScript every link is a button`, files.length >= 21 && buttons.length === files.length, `${buttons.length} of ${files.length}`);
+  // Two presses on two cards: the first clip gives way to the second.
+  const pressed = [0, buttons.length - 1];
+  for (const index of pressed) {
+    const said = await buttons[index].evaluate((el) => (el.scrollIntoView({ block: "center" }), el.textContent.trim()));
+    await buttons[index].click();
+    const plays = await becomes(page, (i, file) => {
+      const card = document.querySelectorAll("button[data-ft-watch]")[i].closest(".ft-card");
+      const all = document.querySelectorAll("video");
+      return all.length === 1 && card.contains(all[0]) && all[0].src.endsWith(file) && !all[0].paused && all[0].currentTime > 0.1 && all[0].ariaLabel;
+    }, index, files[index]);
+    const now = await buttons[index].evaluate((el) => el.textContent.trim());
+    check(`${route}: the button of ${files[index]} plays it alone, on its card, and now offers to close it`, plays && now !== said, `«${said}» → «${now}»`);
+  }
+  check(`${route}: only the clips pressed are fetched`, films.length > 0 && pressed.every((i) => films.includes(files[i])) && new Set(films).size === 2, [...new Set(films)].join(", "));
+  await page.keyboard.press("Enter"); // the focus stayed on the button
+  check(`${route}: the same button closes the clip, from the keyboard`, await becomes(page, () => document.querySelectorAll("video").length === 0));
+  await close();
+
+  const phone = await visit(browser, route, { width: 390, height: 844, still: true });
+  const small = await phone.page.$$eval("[data-ft-watch]", (all) => all.map((el) => el.getBoundingClientRect()).filter((r) => r.width < 48 || r.height < 48).length);
+  const sideways = await phone.page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  check(`${route}, phone: every button is at least 48 px, nothing sticks out`, small === 0 && sideways <= 0, `${small} small, ${sideways} px`);
+  await phone.page.click("[data-ft-watch]");
+  await becomes(phone.page, () => document.querySelector("video")?.readyState > 0);
+  await pause(1200);
+  const waits = await phone.page.$eval("video", (el) => el.paused && el.currentTime === 0 && el.controls && el.poster !== "").catch(() => false);
+  check(`${route}, reduced motion: the clip opens and waits for play`, waits);
+  await phone.close();
+
+  const plain = await visit(browser, route, { js: false });
+  const hrefs = await plain.page.$$eval("a[data-ft-watch]", (all) => all.map((el) => el.getAttribute("href")));
+  check(`${route}, no JavaScript: every button is a link to its file`, hrefs.length === files.length && hrefs.length >= 21
+    && hrefs.every((href) => existsSync(resolve(DIST, `.${href}`))) && plain.films.length === 0, `${hrefs.length} links (${lang})`);
+  await plain.close();
+}
+
+async function run() {
+  await Promise.all([["/", "/features/", "en"], ["/it/", "/it/features/", "it"]].map(async ([home, cards, lang]) => {
+    const browser = await launch();
+    try {
+      await checkHome(browser, home, lang);
+      await checkCards(browser, cards, lang);
+    } finally {
+      await browser.close();
+    }
+  }));
 }
 
 try {
@@ -198,7 +269,6 @@ try {
 } catch (error) {
   check("the check ran to the end", false, error.message);
 } finally {
-  await browser.close();
   server.closeAllConnections();
   server.close();
 }
@@ -206,4 +276,4 @@ if (failures.length) {
   console.error(`\n✗ demo video: ${failures.length} failed\n${failures.map((f) => `  - ${f}`).join("\n")}`);
   process.exit(1);
 }
-console.log("\n✓ demo video: nothing is fetched before the button, and the window works");
+console.log("\n✓ demo video and clips of the cards: nothing is fetched before the button, and the button works");

@@ -28,6 +28,8 @@
  * the right plan.
  */
 
+import type { ClipId } from "../twoActHome/clips";
+
 /** The plan a feature needs: the pill beside it. */
 export type FeaturePlan = "free" | "mentor" | "anywhere";
 
@@ -65,6 +67,8 @@ export interface FeatureRow {
   /** `GatedFeature` values that need Anywhere. */
   cloud: string[];
   image: FeatureImage;
+  /** The demo clip the card opens with its «Watch» button (queue 392). */
+  clip?: ClipId;
 }
 
 /** The sections, in the order of the day. Privacy has no feature rows: its
@@ -88,11 +92,12 @@ const fit = (name: string, width: number, height: number): FeatureImage => ({ sr
 
 export const FEATURES: FeatureRow[] = [
   // ── 1 · in class
-  { id: "pen", section: "lesson", plan: "free", gates: [], mentor: [], cloud: [], image: wide("pen") },
-  { id: "keyboard", section: "lesson", plan: "free", gates: [], mentor: [], cloud: [], image: wide("keyboard") },
-  { id: "board", section: "lesson", plan: "free", gates: ["lavagnaDallaFoto"], mentor: ["lavagna"], cloud: [], image: tall("board", 284) },
-  { id: "slides", section: "lesson", plan: "free", gates: ["officeImport"], mentor: [], cloud: [], image: wide("slides") },
-  { id: "cuts", section: "lesson", plan: "free", gates: [], mentor: ["titoli"], cloud: [], image: wide("cuts") },
+  { id: "pen", section: "lesson", plan: "free", gates: [], mentor: [], cloud: [], image: wide("pen"), clip: "pen" },
+  { id: "keyboard", section: "lesson", plan: "free", gates: [], mentor: [], cloud: [], image: wide("keyboard"), clip: "keyboard" },
+  { id: "board", section: "lesson", plan: "free", gates: ["lavagnaDallaFoto"], mentor: ["lavagna"], cloud: [], image: tall("board", 284), clip: "whiteboard" },
+  { id: "slides", section: "lesson", plan: "free", gates: ["officeImport"], mentor: [], cloud: [], image: wide("slides"), clip: "slides" },
+  { id: "drag-in", section: "lesson", plan: "free", gates: [], mentor: [], cloud: [], image: wide("drag-in") },
+  { id: "cuts", section: "lesson", plan: "free", gates: [], mentor: ["titoli"], cloud: [], image: wide("cuts"), clip: "conceptCuts" },
 
   // ── 2 · the transcript
   { id: "transcript", section: "transcript", plan: "free", gates: [], mentor: ["sbobine"], cloud: [], image: { src: "/img/home/transcript.webp", width: 720, height: 450, shape: "wide" } },
@@ -100,44 +105,44 @@ export const FEATURES: FeatureRow[] = [
   { id: "hear-again", section: "transcript", plan: "free", gates: ["studyBlocks"], mentor: [], cloud: [], image: tall("hear-again", 277) },
 
   // ── 3 · the web, with Stilonda
-  { id: "web", section: "web", plan: "free", gates: ["inAppBrowser"], mentor: [], cloud: [], image: wide("web") },
+  { id: "web", section: "web", plan: "free", gates: ["inAppBrowser"], mentor: [], cloud: [], image: wide("web"), clip: "web" },
   { id: "lens", section: "web", plan: "free", gates: ["inAppBrowser", "multiview"], mentor: [], cloud: [], image: { ...wide("lens"), it: "/img/features/lens-it.webp" } },
-  { id: "video-corner", section: "web", plan: "free", gates: ["inAppBrowser"], mentor: [], cloud: [], image: wide("video-corner") },
+  { id: "video-corner", section: "web", plan: "free", gates: ["inAppBrowser"], mentor: [], cloud: [], image: wide("video-corner"), clip: "videoLecture" },
   { id: "lecture-ear", section: "web", plan: "free", gates: ["inAppBrowser"], mentor: ["sbobine"], cloud: [], image: wide("lecture-ear") },
 
   // ── 4 · when you study
-  { id: "veil", section: "study", plan: "free", gates: ["studyBlocks"], mentor: [], cloud: [], image: wide("veil") },
-  { id: "boxes", section: "study", plan: "free", gates: ["imageReconstruction", "imageRiteRegion"], mentor: [], cloud: [], image: wide("boxes") },
-  { id: "rewrite", section: "study", plan: "free", gates: ["senzaLaTela", "ripassoNelPercorso"], mentor: [], cloud: [], image: wide("rewrite") },
-  { id: "where", section: "study", plan: "free", gates: ["doveLAvevi", "giocoDelDove"], mentor: [], cloud: [], image: wide("where") },
-  { id: "next-day", section: "study", plan: "free", gates: ["invitoDelGiornoDopo"], mentor: [], cloud: [], image: tall("next-day", 284) },
-  { id: "tutor", section: "study", plan: "mentor", gates: [], mentor: ["socratico"], cloud: [], image: wide("tutor") },
+  { id: "veil", section: "study", plan: "free", gates: ["studyBlocks"], mentor: [], cloud: [], image: wide("veil"), clip: "veil" },
+  { id: "boxes", section: "study", plan: "free", gates: ["imageReconstruction", "imageRiteRegion"], mentor: [], cloud: [], image: wide("boxes"), clip: "boxes" },
+  { id: "rewrite", section: "study", plan: "free", gates: ["senzaLaTela", "ripassoNelPercorso"], mentor: [], cloud: [], image: wide("rewrite"), clip: "rewriteCourse" },
+  { id: "where", section: "study", plan: "free", gates: ["doveLAvevi", "giocoDelDove"], mentor: [], cloud: [], image: wide("where"), clip: "whereWasIt" },
+  { id: "next-day", section: "study", plan: "free", gates: ["invitoDelGiornoDopo"], mentor: [], cloud: [], image: tall("next-day", 284), clip: "nextDay" },
+  { id: "tutor", section: "study", plan: "mentor", gates: [], mentor: ["socratico"], cloud: [], image: wide("tutor"), clip: "tutor" },
 
   // ── 5 · exams and orals
-  { id: "exam", section: "exam", plan: "mentor", gates: ["examSession"], mentor: ["esame"], cloud: [], image: wide("exam") },
-  { id: "oral", section: "exam", plan: "mentor", gates: ["examSession"], mentor: ["esameOrale"], cloud: [], image: tall("oral", 284) },
-  { id: "solve", section: "exam", plan: "mentor", gates: ["guidedSolveTutor"], mentor: ["risolvi"], cloud: [], image: wide("solve") },
+  { id: "exam", section: "exam", plan: "mentor", gates: ["examSession"], mentor: ["esame"], cloud: [], image: wide("exam"), clip: "exam" },
+  { id: "oral", section: "exam", plan: "mentor", gates: ["examSession"], mentor: ["esameOrale"], cloud: [], image: tall("oral", 284), clip: "oral" },
+  { id: "solve", section: "exam", plan: "mentor", gates: ["guidedSolveTutor"], mentor: ["risolvi"], cloud: [], image: wide("solve"), clip: "solveWithMe" },
   { id: "past-exams", section: "exam", plan: "free", gates: [], mentor: [], cloud: [], image: tall("past-exams", 277) },
 
   // ── 6 · maths and chemistry
-  { id: "formulas", section: "subjects", plan: "mentor", gates: [], mentor: ["formula"], cloud: [], image: wide("formulas") },
+  { id: "formulas", section: "subjects", plan: "mentor", gates: [], mentor: ["formula"], cloud: [], image: wide("formulas"), clip: "formulas" },
   { id: "graphs", section: "subjects", plan: "free", gates: ["graficoDallaFormulaScritta", "graphAnimate"], mentor: [], cloud: [], image: fit("graphs", 720, 560) },
   { id: "graphs-3d", section: "subjects", plan: "free", gates: ["fieldSpace3d"], mentor: [], cloud: [], image: fit("graphs-3d", 661, 600) },
   { id: "molecules", section: "subjects", plan: "free", gates: ["chemistry"], mentor: ["molecola"], cloud: [], image: fit("molecules", 474, 600) },
   { id: "periodic-table", section: "subjects", plan: "free", gates: ["periodicTable"], mentor: [], cloud: [], image: tall("periodic-table", 277) },
 
   // ── 7 · PDFs and documents
-  { id: "pdf", section: "pdf", plan: "free", gates: [], mentor: [], cloud: [], image: wide("pdf") },
-  { id: "lasso", section: "pdf", plan: "free", gates: [], mentor: [], cloud: [], image: wide("lasso") },
+  { id: "pdf", section: "pdf", plan: "free", gates: [], mentor: [], cloud: [], image: wide("pdf"), clip: "pdf" },
+  { id: "lasso", section: "pdf", plan: "free", gates: [], mentor: [], cloud: [], image: wide("lasso"), clip: "lasso" },
   { id: "export", section: "pdf", plan: "free", gates: [], mentor: [], cloud: [], image: wide("export") },
-  { id: "timelapse", section: "pdf", plan: "free", gates: ["timelapseEndCard"], mentor: [], cloud: [], image: wide("timelapse") },
+  { id: "timelapse", section: "pdf", plan: "free", gates: ["timelapseEndCard"], mentor: [], cloud: [], image: wide("timelapse"), clip: "timelapse" },
 
   // ── 8 · with classmates
   { id: "together", section: "classmates", plan: "anywhere", gates: ["collaboration"], mentor: [], cloud: ["collaboration"], image: { ...wide("together"), it: "/img/features/together-it.webp" } },
   { id: "for-classmates", section: "classmates", plan: "free", gates: [], mentor: [], cloud: [], image: tall("for-classmates", 277) },
 
   // ── 9 · on every device
-  { id: "devices", section: "devices", plan: "free", gates: [], mentor: [], cloud: [], image: wide("devices") },
+  { id: "devices", section: "devices", plan: "free", gates: [], mentor: [], cloud: [], image: wide("devices"), clip: "devices" },
 ];
 
 /** The rows of one section, in order. */

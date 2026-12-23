@@ -1,0 +1,431 @@
+---
+/**
+ * «The method» (/method/ and /it/metodo/, queue 394, 22/12/2026): six ideas
+ * about how we remember, one drawing each, and where they are in the app. One
+ * note (the Krebs cycle) runs through the six drawings: it fades, it is
+ * recalled, it has a place, it comes back, it is corrected, it is rehearsed.
+ *
+ * Words and sources: `src/data/method/<locale>.ts` (rules in `types.ts`).
+ * Days and curves: `src/data/method/reviews.json`, from the app's scheduler.
+ * Drawings: `./method/Drawing.astro`, styles `src/styles/method.css`; header,
+ * title, pills, end and footer are the features page's (`features.css`).
+ *
+ * Each drawing is served finished (step 3). The script rewinds it and plays
+ * its three steps once, when it comes into view; the button stops it or plays
+ * it again, and each step can be pressed. With reduced motion nothing plays by
+ * itself: the finished drawing stays, and the steps still work by hand.
+ */
+import "@/styles/features.css";
+import "@/styles/method.css";
+import Drawing from "@/components/method/Drawing.astro";
+import Hand from "@/components/method/Hand.astro";
+import type { Locale } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
+import { featureHref, featureOf } from "@/data/features/href";
+import type { FeaturesCopy } from "@/data/features/types";
+import { waitsOf } from "@/data/method/hops";
+import reviews from "@/data/method/reviews.json";
+import { HELP_PATH } from "@/data/help/types";
+import { METHOD_FEATURE, METHOD_ORDER, METHOD_PATH } from "@/data/method/types";
+import type { MethodChapterKey, MethodCopy } from "@/data/method/types";
+import type { TwoActHomeCopy } from "@/data/twoActHome/types";
+import { SITE } from "@/lib/site";
+
+export interface Props {
+  locale: Locale;
+  copy: MethodCopy;
+  features: FeaturesCopy;
+  home: TwoActHomeCopy;
+}
+
+const { locale, copy, features, home } = Astro.props;
+const homePath = locale === "en" ? "/" : `/${locale}/`;
+const onHome = (id: string) => `${homePath}#${id}`;
+const ids = home.ids;
+const featuresPath = locale === "en" ? "/features/" : `/${locale}/features/`;
+const pricingPath = locale === "en" ? "/pricing/" : `/${locale}/pricing/`;
+const legal = (doc: "privacy" | "terms") => (locale === "it" ? `/legal/${doc}` : `/legal/${doc}/en`);
+const LANGUAGES: [Locale, string][] = [
+  ["it", "Italiano"],
+  ["en", "English"],
+];
+const year = new Date().getFullYear();
+
+// `{d0}`…`{d3}` in the words are the waits of drawing 4.
+const waits = waitsOf(reviews.waits, "SSN");
+const withDays = (text: string) => text.replace(/\{d(\d)\}/g, (_, i) => String(waits[Number(i)]));
+
+/** The picture of the app in each chapter: `public/img/method/<chapter>.webp`,
+ *  shown whole, in its own shape. Cut from the site's own clips. */
+const PICTURE: Record<MethodChapterKey, [width: number, height: number]> = {
+  forget: [720, 424],
+  recall: [720, 480],
+  palace: [960, 576],
+  when: [556, 424],
+  sure: [432, 272],
+  rehearsal: [720, 520],
+};
+
+const chapters = METHOD_ORDER.map((key, i) => {
+  const plan = featureOf(METHOD_FEATURE[key]).plan;
+  if (plan === "anywhere") throw new Error(`MethodPage: no pill for the plan of «${key}»`);
+  const [width, height] = PICTURE[key];
+  return { key, n: i + 1, words: copy.chapters[key], plan, width, height, href: featureHref(METHOD_FEATURE[key], locale, features) };
+});
+
+/** The six drawings, small, in the index. */
+const SMALL: Record<MethodChapterKey, { d: string; class?: string; dash?: string }[]> = {
+  forget: [
+    { class: "m", dash: "1 5", d: "M4 6 C14 26 30 38 68 42" },
+    { class: "p", d: "M4 6 C7 12 10 15 14 18 V6 C20 12 26 15 34 17 V6 C46 11 56 13 68 14" },
+  ],
+  recall: [
+    { d: "M6 8 H40" },
+    { class: "v", d: "M8 17 H44 A4 4 0 0 1 48 21 V27 A4 4 0 0 1 44 31 H8 A4 4 0 0 1 4 27 V21 A4 4 0 0 1 8 17 Z" },
+    { d: "M6 40 H32" },
+    { class: "p", d: "M54 38 L52 44 L58 42 L70 24 L66 21 Z" },
+  ],
+  palace: [
+    { d: "M8 46 V20 L36 4 L64 20 V46 Z M36 46 V22 M8 32 H26 M46 32 H64" },
+    { class: "f", d: "M17 24 A4 4 0 1 0 25 24 A4 4 0 1 0 17 24 Z" },
+  ],
+  when: [{ class: "p", d: "M4 40 A5 5 0 0 1 14 40 A9 9 0 0 1 32 40 A18 18 0 0 1 68 40" }, { d: "M2 42 H70" }],
+  sure: [
+    { d: "M16 4 H56 V46 H16 Z M26 4 V46" },
+    { class: "r", d: "M33 13 L43 23 M43 13 L33 23" },
+    { class: "p", d: "M33 36 L38 41 L49 31" },
+  ],
+  rehearsal: [{ class: "p", d: "M8 20 V28 M16 12 V36 M24 18 V30 M32 6 V42 M40 14 V34 M48 20 V28 M56 10 V38 M64 19 V29" }],
+};
+---
+
+<div class="ft mt" data-method-page>
+  <a class="ft-skip" href="#method">{t("nav.skipToContent", locale)}</a>
+
+  <header class="ft-header">
+    <div class="ft-wrap ft-header-row">
+      <a class="ft-logo" href={homePath} aria-label={home.header.homeLabel}>
+        <img class="ft-firma" src="/img/brand/stilera-firma.svg" alt="" width="117" height="36" aria-hidden="true" />
+      </a>
+      <nav class="ft-nav" aria-label={home.header.navLabel}>
+        <a href={onHome(ids.act1)}>{home.header.nav.act1}</a>
+        <a href={onHome(ids.act2)}>{home.header.nav.act2}</a>
+        <a href={featuresPath}>{home.header.nav.features}</a>
+        <a href={METHOD_PATH[locale]} aria-current="page">{home.header.nav.method}</a>
+        <a href={pricingPath}>{home.header.nav.pricing}</a>
+        <a href={onHome(ids.privacy)}>{home.header.nav.privacy}</a>
+      </nav>
+      <a class="ft-cta" href={onHome(ids.download)}>{home.header.cta}</a>
+    </div>
+  </header>
+
+  <section id="method" class="ft-wrap ft-hero mt-hero" tabindex="-1">
+    <div class="mt-hero-in">
+      <div>
+        <p class="ft-kicker">{copy.kicker}</p>
+        <h1 class="ft-h1">{copy.title}<span class="ft-hand">{copy.hand}</span></h1>
+        <p class="ft-lead">{copy.lead}</p>
+      </div>
+      <figure class="mt-note">
+        <div class="mt-note-paper"><div class="mt-w"><b>{copy.note.title}</b><Hand text={copy.note.line} /></div></div>
+        <figcaption>{copy.note.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <nav class="ft-wrap mt-index" aria-label={copy.indexLabel}>
+    <ol>
+      {chapters.map(({ key, words }) => (
+        <li>
+          <a href={`#${words.anchor}`}>
+            <svg viewBox="0 0 72 48" aria-hidden="true">{SMALL[key].map((p) => <path class={p.class} d={p.d} stroke-dasharray={p.dash} />)}</svg>
+            {words.short}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  {chapters.map(({ key, n, words, plan, width, height, href }) => (
+    <section id={words.anchor} class="mt-ch" aria-labelledby={`${words.anchor}-title`} tabindex="-1" data-method-chapter={key}>
+      <div class="ft-wrap mt-ch-in">
+        <div class="mt-say">
+          <span class="mt-n" aria-hidden="true">{n}</span>
+          <h2 id={`${words.anchor}-title`} class="ft-h2">{words.title}</h2>
+          <p>{words.say}</p>
+          {words.small && <p class="mt-small">{words.small}</p>}
+        </div>
+
+        <figure
+          class="mt-fig"
+          data-mt-fig
+          data-step="3"
+          data-ms={key === "palace" ? "4200,3600,3800" : undefined}
+          data-waits={key === "when" ? JSON.stringify(reviews.waits) : undefined}
+          data-words={key === "when" ? JSON.stringify({ after: copy.fig.when.after, tomorrow: copy.fig.when.tomorrow, date: copy.fig.when.date, unit: copy.fig.when.unit }) : undefined}
+        >
+          <Drawing which={key} copy={copy} alt={withDays(words.alt)} />
+          <ol class="mt-steps">
+            {words.steps.map((step, i) => (
+              <li><span class="mt-step" data-mt-step><span class="mt-step-n">{i + 1}</span><span class="mt-step-t">{step}</span></span></li>
+            ))}
+          </ol>
+          <div class="mt-foot">
+            {words.note && <p>{words.note}</p>}
+            <button type="button" class="mt-ctl" data-mt-ctl data-stop={copy.controls.stop} data-replay={copy.controls.replay} data-play={copy.controls.play} aria-describedby={`${words.anchor}-title`} hidden>
+              <i aria-hidden="true">
+                <svg class="a" viewBox="0 0 12 12"><path d="M10.4 6 A4.4 4.4 0 1 1 8.8 2.6 M8.9 0.6 V2.9 H6.6" /></svg>
+                <svg class="s" viewBox="0 0 12 12"><path d="M4 2 V10 M8 2 V10" /></svg>
+              </i>
+              <span>{copy.controls.replay}</span>
+            </button>
+          </div>
+        </figure>
+
+        <div class="mt-app">
+          <div class="mt-app-top"><span>{copy.inApp}</span><span class={`ft-pill ft-pill-${plan}`}>{copy.withPlan[plan]}</span></div>
+          <img src={`/img/method/${key}.webp`} alt={words.appAlt} width={width} height={height} loading="lazy" decoding="async" />
+          <p>{words.app} <a href={href} aria-label={`${copy.more}: ${words.title}`}>{copy.more}</a></p>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="mt-honest" aria-labelledby="mt-honest-title">
+    <div class="ft-wrap mt-honest-in">
+      <h2 id="mt-honest-title" class="ft-h2">{copy.honest.title}</h2>
+      <div>
+        <p>{copy.honest.body}</p>
+        <details class="mt-src" data-method-sources>
+          <summary>{copy.sources.summary}</summary>
+          <div class="mt-src-in">
+            <p>{copy.sources.intro}</p>
+            <ul>
+              {copy.sources.list.map((source) => (
+                <li>
+                  <p><span class="mt-src-fig">{copy.sources.figLabel} {source.figs}</span>{source.says}{source.limit && <span class="mt-src-limit"> {source.limit}</span>}</p>
+                  <cite><a href={source.href} rel="noopener">{source.ref}</a></cite>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="ft-end">
+    <div class="ft-wrap ft-end-in">
+      <p class="ft-end-hand">{copy.end.hand}</p>
+      <h2 class="ft-h2">{copy.end.title}</h2>
+      <p class="ft-section-intro">{copy.end.beta}</p>
+      <div class="ft-end-row">
+        <a class="ft-cta" href={SITE.community.discord} rel="noopener">{home.download.beta.button}</a>
+        <a class="ft-ghost" href={featuresPath}>{copy.end.features}</a>
+      </div>
+      <a class="ft-back" href={homePath}>{copy.end.back}</a>
+    </div>
+  </section>
+
+  <footer class="ft-footer">
+    <div class="ft-wrap ft-foot">
+      <span class="ft-foot-copy">© {year} {home.footer.name} · {home.footer.place}</span>
+      <nav class="ft-foot-nav" aria-label={home.footer.navLabel}>
+        <a href={featuresPath}>{home.header.nav.features}</a>
+        <a href={METHOD_PATH[locale]} aria-current="page">{home.header.nav.method}</a>
+        <a href={pricingPath}>{home.header.nav.pricing}</a>
+        <a href={HELP_PATH[locale]}>{home.footer.help}</a>
+        <a href={legal("privacy")}>{home.footer.privacyPolicy}</a>
+        <a href={legal("terms")}>{home.footer.terms}</a>
+        <a href={SITE.community.discord} rel="noopener">Discord</a>
+        <a href={`mailto:${SITE.company.supportEmail}`}>{SITE.company.supportEmail}</a>
+      </nav>
+      <label class="ft-lang">
+        <span>{home.footer.language}</span>
+        <select data-mt-lang>
+          {LANGUAGES.map(([code, name]) => (
+            <option value={METHOD_PATH[code]} lang={code} selected={code === locale}>{name}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+  </footer>
+</div>
+
+<script>
+  import { DRAWN, hopWidths, waitsOf, type Waits } from "@/data/method/hops";
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll<HTMLElement>("[data-mt-fig]").forEach(setUpDrawing);
+
+  function setUpDrawing(fig: HTMLElement) {
+    const ctl = fig.querySelector<HTMLButtonElement>("[data-mt-ctl]")!;
+    const ctlText = ctl.querySelector("span")!;
+    const ms = (fig.dataset.ms ?? "3200,3400,3400").split(",").map(Number);
+    let timer = 0;
+    // Once somebody has touched the drawing it never starts by itself.
+    let touched = false;
+
+    // The three captions become buttons: each one shows its step.
+    const steps = Array.from(fig.querySelectorAll<HTMLElement>("[data-mt-step]")).map((caption, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = caption.className;
+      button.append(...Array.from(caption.childNodes));
+      caption.replaceWith(button);
+      button.addEventListener("click", () => {
+        touched = true;
+        stop();
+        show(i + 1);
+      });
+      return button;
+    });
+    const hops = setUpHops(fig, () => {
+      touched = true;
+      stop();
+      mark(0);
+    });
+
+    function mark(step: number) {
+      steps.forEach((button, i) => {
+        button.toggleAttribute("data-done", i + 1 < step);
+        if (i + 1 === step) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+      });
+    }
+    function show(step: number) {
+      fig.dataset.step = String(step);
+      mark(step);
+      hops?.show(step);
+    }
+    function stop() {
+      window.clearTimeout(timer);
+      delete fig.dataset.playing;
+      ctlText.textContent = ctl.dataset.replay ?? "";
+    }
+    function playFrom(step: number) {
+      fig.style.setProperty("--ms", `${ms[step - 1]}ms`);
+      show(step);
+      timer = window.setTimeout(() => (step < 3 ? playFrom(step + 1) : stop()), ms[step - 1]);
+    }
+    function play() {
+      window.clearTimeout(timer);
+      show(0);
+      void fig.offsetWidth; // step 0 is drawn before step 1 starts to move
+      fig.dataset.playing = "";
+      ctlText.textContent = ctl.dataset.stop ?? "";
+      playFrom(1);
+    }
+    /** The finished drawing, still: with reduced motion, and on paper. */
+    function finish() {
+      stop();
+      show(3);
+    }
+
+    fig.dataset.live = "";
+    ctl.addEventListener("click", () => {
+      touched = true;
+      if ("playing" in fig.dataset) stop();
+      else play();
+    });
+    window.addEventListener("beforeprint", finish);
+    reduced.addEventListener("change", () => {
+      ctl.hidden = reduced.matches;
+      if (reduced.matches) finish();
+    });
+
+    ctl.hidden = reduced.matches;
+    mark(3);
+    if (reduced.matches) return;
+    show(0);
+    ctlText.textContent = ctl.dataset.play ?? "";
+    new IntersectionObserver(
+      (entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        if (!touched && !reduced.matches) play();
+      },
+      { threshold: 0.55 },
+    ).observe(fig.querySelector(".mt-stage")!);
+  }
+
+  // Drawing 4: the three answers of the app move the next date. The days are the
+  // app's own (`data-waits`, from reviews.json).
+  function setUpHops(fig: HTMLElement, onTouch: () => void) {
+    const box = fig.querySelector<HTMLElement>("[data-mt-try]");
+    if (!box) return null;
+    const waits: Waits = JSON.parse(fig.dataset.waits!);
+    const words: Record<"after" | "tomorrow" | "date" | "unit", string> = JSON.parse(fig.dataset.words!);
+    const track = fig.querySelector<HTMLElement>("[data-mt-hops]")!;
+    const next = fig.querySelector<HTMLElement>("[data-mt-next]")!;
+    const nextDays = next.querySelector("b")!;
+    const nextDate = next.querySelector("span")!;
+    const again = box.querySelector<HTMLButtonElement>("[data-mt-again]")!;
+    const votes = Array.from(box.querySelectorAll<HTMLButtonElement>("[data-mt-vote]"));
+    const whole = track.getAttribute("aria-label")!;
+    const day = new Intl.DateTimeFormat(document.documentElement.lang, { weekday: "long", day: "numeric", month: "long" });
+    const longest = Math.max(...Object.keys(waits).map((key) => key.length));
+    let story = "";
+
+    function draw() {
+      const days = waitsOf(waits, story);
+      const widths = hopWidths(waits, days);
+      track.querySelectorAll("i").forEach((hop) => hop.remove());
+      days.forEach((d, i) => {
+        const hop = document.createElement("i");
+        hop.style.setProperty("--w", `${widths[i]}%`);
+        hop.classList.toggle("bad", story[i - 1] === "N");
+        hop.classList.toggle("miss", story[i] === "N");
+        hop.classList.toggle("grow", i === days.length - 1);
+        const label = document.createElement("em");
+        label.textContent = String(d);
+        hop.append(label);
+        track.append(hop);
+      });
+      const last = days[days.length - 1];
+      nextDays.textContent = last === 1 ? words.tomorrow : words.after.replace("{n}", String(last));
+      const when = new Date();
+      when.setDate(when.getDate() + days.reduce((sum, d) => sum + d, 0));
+      nextDate.textContent = words.date.replace("{date}", day.format(when));
+      votes.forEach((vote) => (vote.disabled = story.length >= longest));
+      again.hidden = story === "";
+    }
+    /** The next date is read out only when somebody pressed an answer. */
+    function drawOwn() {
+      next.setAttribute("aria-live", "polite");
+      track.setAttribute("aria-label", `${words.unit}: ${waitsOf(waits, story).join(", ")}`);
+      draw();
+    }
+    votes.forEach((vote) =>
+      vote.addEventListener("click", () => {
+        if (!("own" in fig.dataset)) story = "";
+        fig.dataset.own = "";
+        onTouch();
+        story += vote.dataset.mtVote;
+        drawOwn();
+        if (vote.disabled) again.focus();
+      }),
+    );
+    again.addEventListener("click", () => {
+      story = "";
+      drawOwn();
+      votes[0].focus();
+    });
+    box.hidden = false;
+    return {
+      show(step: number) {
+        delete fig.dataset.own;
+        next.removeAttribute("aria-live");
+        track.setAttribute("aria-label", whole);
+        story = DRAWN.slice(0, step);
+        draw();
+        again.hidden = true;
+      },
+    };
+  }
+
+  document.querySelector<HTMLSelectElement>("[data-mt-lang]")?.addEventListener("change", (event) => {
+    const target = (event.target as HTMLSelectElement).value;
+    if (target) window.location.href = target;
+  });
+</script>

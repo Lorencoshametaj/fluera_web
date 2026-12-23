@@ -1,0 +1,178 @@
+---
+/**
+ * «Help» (/help/ and /it/aiuto/, queue 395, 22/12/2026): three steps to begin,
+ * then the questions a student can have, closed until they are opened. Reached
+ * from the footer of every page (the menu stays short), and the support address
+ * of the App Store and of Google Play.
+ *
+ * Words: `src/data/help/<locale>.ts` (rules in `types.ts`). Styles:
+ * `src/styles/help.css`; header, title, end and footer are the features page's
+ * (`features.css`).
+ *
+ * The questions are plain `<details>`: they work without JavaScript. The script
+ * only opens the one an address points to (/help/#sign-in).
+ */
+import "@/styles/features.css";
+import "@/styles/help.css";
+import type { Locale } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
+import { HELP_PATH } from "@/data/help/types";
+import type { HelpCopy, HelpLink } from "@/data/help/types";
+import { METHOD_PATH } from "@/data/method/types";
+import type { TwoActHomeCopy } from "@/data/twoActHome/types";
+import { SITE } from "@/lib/site";
+
+export interface Props {
+  locale: Locale;
+  copy: HelpCopy;
+  home: TwoActHomeCopy;
+}
+
+const { locale, copy, home } = Astro.props;
+const homePath = locale === "en" ? "/" : `/${locale}/`;
+const onHome = (id: string) => `${homePath}#${id}`;
+const ids = home.ids;
+const featuresPath = locale === "en" ? "/features/" : `/${locale}/features/`;
+const pricingPath = locale === "en" ? "/pricing/" : `/${locale}/pricing/`;
+const legal = (doc: "privacy" | "terms" | "delete-account") => (locale === "it" ? `/legal/${doc}` : `/legal/${doc}/en`);
+const LANGUAGES: [Locale, string][] = [
+  ["it", "Italiano"],
+  ["en", "English"],
+];
+const year = new Date().getFullYear();
+const mail = `mailto:${SITE.company.supportEmail}`;
+
+const LINKS: Record<HelpLink, string> = {
+  discord: SITE.community.discord,
+  support: mail,
+  pricing: pricingPath,
+  deleteAccount: legal("delete-account"),
+  playSubscriptions: "https://play.google.com/store/account/subscriptions",
+  appleSubscriptions: "https://apps.apple.com/account/subscriptions",
+};
+
+/** The words of an answer: names the app shows in bold, links to their place. */
+const words = (text: string) =>
+  text.replace(/«[^»]+»|“[^”]+”|\[([^\]]+)\]\((\w+)\)/g, (all, label?: string, key?: string) => {
+    if (!key) return `<b class="hp-ui">${all}</b>`;
+    const href = LINKS[key as HelpLink];
+    if (!href) throw new Error(`HelpPage: no address for «${key}»`);
+    return `<a href="${href}"${href.startsWith("https:") ? ' rel="noopener"' : ""}>${label}</a>`;
+  });
+---
+
+<div class="ft hp" data-help-page>
+  <a class="ft-skip" href="#help">{t("nav.skipToContent", locale)}</a>
+
+  <header class="ft-header">
+    <div class="ft-wrap ft-header-row">
+      <a class="ft-logo" href={homePath} aria-label={home.header.homeLabel}>
+        <img class="ft-firma" src="/img/brand/stilera-firma.svg" alt="" width="117" height="36" aria-hidden="true" />
+      </a>
+      <nav class="ft-nav" aria-label={home.header.navLabel}>
+        <a href={onHome(ids.act1)}>{home.header.nav.act1}</a>
+        <a href={onHome(ids.act2)}>{home.header.nav.act2}</a>
+        <a href={featuresPath}>{home.header.nav.features}</a>
+        <a href={METHOD_PATH[locale]}>{home.header.nav.method}</a>
+        <a href={pricingPath}>{home.header.nav.pricing}</a>
+        <a href={onHome(ids.privacy)}>{home.header.nav.privacy}</a>
+      </nav>
+      <a class="ft-cta" href={onHome(ids.download)}>{home.header.cta}</a>
+    </div>
+  </header>
+
+  <section id="help" class="ft-wrap ft-hero hp-hero" tabindex="-1">
+    <h1 class="ft-h1">{copy.title}<span class="ft-hand">{copy.hand}</span></h1>
+    <p class="ft-lead">{copy.lead}</p>
+    <p class="hp-write" set:html={words(copy.write)} />
+  </section>
+
+  <section class="ft-wrap hp-start" aria-labelledby="hp-start-title">
+    <h2 id="hp-start-title" class="hp-start-title">{copy.start.title}</h2>
+    <ol class="hp-steps">
+      {copy.start.steps.map((step, i) => (
+        <li>
+          <span class="hp-n" aria-hidden="true">{i + 1}</span>
+          <h3>{step.title}</h3>
+          <p set:html={words(step.line)} />
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {copy.groups.map((group) => (
+    <section id={group.id} class="hp-group" aria-labelledby={`${group.id}-title`} tabindex="-1">
+      <div class="ft-wrap hp-group-in">
+        <h2 id={`${group.id}-title`} class="ft-h2">{group.title}</h2>
+        <div class="hp-list">
+          {group.questions.map((question) => (
+            <details id={question.id}>
+              <summary>{question.q}</summary>
+              <div class="hp-a">
+                {question.a.map((block) =>
+                  typeof block === "string" ? <p set:html={words(block)} /> : <ol>{block.steps.map((step) => <li set:html={words(step)} />)}</ol>,
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="hp-plans">
+    <div class="ft-wrap"><p set:html={words(copy.plans)} /></div>
+  </section>
+
+  <section class="ft-end">
+    <div class="ft-wrap ft-end-in">
+      <p class="ft-end-hand">{copy.end.hand}</p>
+      <h2 class="ft-h2">{copy.end.title}</h2>
+      <p class="ft-section-intro">{copy.end.line}</p>
+      <div class="ft-end-row">
+        <a class="ft-cta" href={mail}>{SITE.company.supportEmail}</a>
+        <a class="ft-ghost" href={SITE.community.discord} rel="noopener">{copy.end.discord}</a>
+      </div>
+      <a class="ft-back" href={homePath}>{copy.end.back}</a>
+    </div>
+  </section>
+
+  <footer class="ft-footer">
+    <div class="ft-wrap ft-foot">
+      <span class="ft-foot-copy">© {year} {home.footer.name} · {home.footer.place}</span>
+      <nav class="ft-foot-nav" aria-label={home.footer.navLabel}>
+        <a href={featuresPath}>{home.header.nav.features}</a>
+        <a href={METHOD_PATH[locale]}>{home.header.nav.method}</a>
+        <a href={pricingPath}>{home.header.nav.pricing}</a>
+        <a href={HELP_PATH[locale]} aria-current="page">{home.footer.help}</a>
+        <a href={legal("privacy")}>{home.footer.privacyPolicy}</a>
+        <a href={legal("terms")}>{home.footer.terms}</a>
+        <a href={SITE.community.discord} rel="noopener">Discord</a>
+        <a href={`mailto:${SITE.company.supportEmail}`}>{SITE.company.supportEmail}</a>
+      </nav>
+      <label class="ft-lang">
+        <span>{home.footer.language}</span>
+        <select data-hp-lang>
+          {LANGUAGES.map(([code, name]) => (
+            <option value={HELP_PATH[code]} lang={code} selected={code === locale}>{name}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // /help/#sign-in opens that answer (a browser scrolls to it, but leaves it closed).
+  function openAsked() {
+    const asked = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (asked instanceof HTMLDetailsElement) asked.open = true;
+  }
+  openAsked();
+  window.addEventListener("hashchange", openAsked);
+
+  document.querySelector<HTMLSelectElement>("[data-hp-lang]")?.addEventListener("change", (event) => {
+    const target = (event.target as HTMLSelectElement).value;
+    if (target) window.location.href = target;
+  });
+</script>
