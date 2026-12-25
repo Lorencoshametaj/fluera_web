@@ -3,7 +3,7 @@ lang: "it"
 slug: "privacy"
 title: "Informativa Privacy"
 versione: "1.10.0"
-aggiornato: "22 dicembre 2026"
+aggiornato: "25 dicembre 2026"
 sommario: "Informativa sul trattamento dei dati personali degli utenti dell'applicazione Stilera, redatta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (**GDPR**) e del D.Lgs. 196/2003 come novellato dal D.Lgs. 101/2018."
 fonte: "Fluera/assets/legal/privacy_it.md"
 ---
@@ -94,13 +94,16 @@ Solo se l'utente ha prestato consenso alla categoria **Report dei crash**:
 
 ### 2.8 Componenti software third-party (on-device)
 
-Stilera include alcuni SDK third-party embedded che processano dati **esclusivamente sul tuo dispositivo**, senza inviare nulla ai loro produttori. Per trasparenza:
+Stilera include alcuni componenti di altri produttori, che lavorano **sul tuo dispositivo**. Nessuno di loro manda i tuoi appunti al suo produttore. Uno, Google ML Kit, manda a Google dati tecnici sul proprio funzionamento. Per trasparenza:
 
-- **Google ML Kit** (riconoscimento on-device di scrittura a mano e testo — Digital Ink & Text Recognition) — il riconoscimento avviene localmente sul dispositivo; inchiostri e immagini non vengono inviati a Google per queste API on-device (i modelli di riconoscimento vengono scaricati da Google). Google non riceve alcun contenuto del canvas da Stilera tramite ML Kit.
+- **Google ML Kit** (solo su Android, iPhone e iPad: riconosce la scrittura a mano e il testo nelle immagini). Il riconoscimento avviene sul dispositivo: l'inchiostro, le immagini e il testo riconosciuto **non vengono inviati a Google**. I modelli di riconoscimento si scaricano da Google.
+- **Che cosa riceve Google:** quando il componente lavora, manda a Google dati tecnici su di sé: produttore e modello del dispositivo, versione del sistema, nome e versione dell'app, un codice dell'installazione che secondo Google non serve a identificare te o il tuo dispositivo, tempi di esecuzione, impostazioni e lingua del riconoscimento, tipo di operazione (per esempio un modello scaricato) e codici di errore.
+- **A che cosa servono:** Google li usa per la diagnostica e per le statistiche d'uso del componente, per mantenerlo e migliorarlo e per scoprire gli abusi. Noi non li riceviamo. L'elenco di Google: https://developers.google.com/ml-kit/ios-data-disclosure e https://developers.google.com/ml-kit/android-data-disclosure
+- **Si può spegnere?** Il componente non ha un interruttore per questi dati, e non dipendono dalle scelte che fai in *Impostazioni → Privacy e telemetria*. Base giuridica al §3, destinatario al §4.
 - **sqlite3mc** — il motore del database locale, che realizza la cifratura ChaCha20-Poly1305 descritta al §2.2. La chiave gliela fornisce l'app prendendola dal portachiavi del tuo dispositivo; sqlite3mc di suo non invia nulla da nessuna parte. Tutta l'elaborazione è on-device.
 - **Sentry SDK** (Functional Software Inc.) — solo la libreria embedded; vedi §4 per il responsabile del trattamento e §3 per la base giuridica del trasferimento di crash report (consenso, opt-in).
 
-Questi componenti non sono **responsabili del trattamento** ai sensi dell'art. 28 GDPR perché non ricevono dati personali. Sono **componenti software** di terze parti come qualsiasi altra libreria utilizzata per costruire l'app.
+sqlite3mc e la libreria di Sentry sono **componenti software** come qualsiasi altra libreria usata per costruire l'app: da soli non trasmettono dati personali, e per i report dei crash vale quanto scritto ai §2.6 e §4. Per i dati tecnici di ML Kit, Google agisce come titolare autonomo (§4).
 
 ### 2.9 Memoria cognitiva (indicizzazione sul dispositivo)
 
@@ -503,6 +506,7 @@ Ogni volta che dai o togli un consenso (Analytics di prodotto, Funzioni AI, Clou
 - **Cloud Sync**: consenso esplicito e revocabile (art. 6.1.a GDPR)
 - **Analytics di prodotto**: consenso esplicito e revocabile (art. 6.1.a GDPR)
 - **Report dei crash**: consenso esplicito e revocabile (art. 6.1.a GDPR)
+- **Dati tecnici di Google ML Kit** (§2.8, solo Android, iPhone e iPad): legittimo interesse (art. 6.1.f GDPR) a far funzionare sul tuo dispositivo il riconoscimento della scrittura, senza mandare i tuoi appunti a nessuno. Puoi opporti (art. 21 GDPR) scrivendoci come indicato al §8
 - **Dataset di riconoscimento della scrittura** (§2.10): consenso esplicito e revocabile (art. 6.1.a GDPR), separato dalle Funzioni AI
 - **Catalogo e condivisione delle schede** (§2.11): esecuzione del contratto (art. 6.1.b GDPR), su tua richiesta esplicita — nessuna scheda viene caricata senza che tu lo chieda
 - **Moderazione dei contenuti condivisi, gestione delle segnalazioni e prevenzione degli abusi** (§2.11): obbligo legale (art. 6.1.c GDPR, Regolamento UE 2022/2065 «DSA») e legittimo interesse (art. 6.1.f GDPR) a impedire che il servizio veicoli contenuti illeciti. Rientra qui anche la registrazione della versione dei Termini che accetti e della tua dichiarazione sui diritti relativi al contenuto, che è ciò che rende dimostrabile a quali condizioni hai condiviso
@@ -529,6 +533,8 @@ I responsabili del trattamento, vincolati da contratto ex art. 28 GDPR, sono:
 **Fornitori che trattano come titolari autonomi.** stilera.app è ospitato su GitHub Pages: GitHub Inc. registra i dati tecnici delle visite (indirizzo IP, ora, pagina richiesta) per la sicurezza del proprio servizio, come titolare autonomo e secondo la propria informativa — https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement. Lo stesso vale per i caratteri tipografici che share.stilera.app carica da stilera.app (§2.13).
 
 **Apple e Google, per l'accesso e gli acquisti in-app.** Se usi Sign in with Apple o Sign in with Google, o ti abboni tramite App Store o Google Play, Apple e Google non sono responsabili del trattamento dei dati di Stilera: agiscono come titolari autonomi per i dati delle loro piattaforme, e quel rapporto è regolato dai termini e dalle informative delle loro piattaforme — https://www.apple.com/legal/privacy/ e https://policies.google.com/privacy. Da loro riceviamo solo quanto descritto ai §2.1, §2.7 e §2.17 (il referrer d'installazione di Google Play).
+
+**Google, per ML Kit.** Su Android, iPhone e iPad Google riceve i dati tecnici del componente che riconosce la scrittura (§2.8), mai i tuoi appunti. Li tratta per le proprie finalità, come titolare autonomo, secondo i termini di ML Kit e la propria informativa — https://developers.google.com/ml-kit/terms e https://policies.google.com/privacy.
 
 **Allarmi interni.** Per gli avvisi di servizio — i costi e le segnalazioni sulla sicurezza dei minori — usiamo Discord. I messaggi non contengono dati personali: né identificativi di account, né contenuti, né chi ha segnalato o chi è stato segnalato; solo il tipo di avviso, la fascia di abbonamento, gli importi e il numero interno dell'avviso o della segnalazione.
 
@@ -557,7 +563,7 @@ Le condizioni di trattamento ex art. 28 di ciascun responsabile si applicano a n
 
 Alcuni responsabili — Sentry, RevenueCat, Deno — hanno sede negli Stati Uniti. Il trasferimento verso di essi avviene sulla base delle Clausole Contrattuali Standard approvate dalla Commissione Europea (art. 46 GDPR) e, ove applicabile, dell'adesione del fornitore al EU-US Data Privacy Framework.
 
-Apple e Google, per l'accesso e gli acquisti in-app, sono titolari autonomi (§4): ciò che ricevono, compreso un eventuale trasferimento fuori dall'UE, è regolato dai loro termini e dalle loro informative.
+Apple e Google, per l'accesso e gli acquisti in-app, e Google per i dati tecnici di ML Kit (§2.8), sono titolari autonomi (§4): ciò che ricevono, compreso un eventuale trasferimento fuori dall'UE, è regolato dai loro termini e dalle loro informative.
 
 **L'inferenza AI non lascia l'UE.** I contenuti del canvas inviati alle funzioni AI sono elaborati da Google Vertex AI esclusivamente nell'Unione Europea (regioni europe-west4 Paesi Bassi ed europe-west1 Belgio, o endpoint multi-regione UE di Vertex AI, che resta negli Stati membri dell'UE) e non vengono trasferiti negli Stati Uniti.
 
@@ -649,7 +655,7 @@ Residenti della **California** beneficiano dei diritti del *California Consumer 
 
 **Do Not Sell or Share Notice**: Stilera **non vende, condivide o cede** i tuoi dati personali per advertising cross-context behavioral o qualsiasi altro scopo commerciale. Onoriamo i segnali *Global Privacy Control* (GPC) ove tecnicamente rilevanti.
 
-**Categorie di informazioni raccolte** (Cal. Civ. Code §1798.130): identificatori (user_id pseudonimo; il codice casuale del dispositivo che il segnale del marketplace usava prima, §2.11; il codice casuale d'installazione dei link d'invito, §2.17), informazioni commerciali (subscription tier), attività internet (telemetria di prodotto se consentita), informazioni inferite (preferenze d'uso). Nessun dato sensibile ai sensi CCPA.
+**Categorie di informazioni raccolte** (Cal. Civ. Code §1798.130): identificatori (user_id pseudonimo; il codice casuale del dispositivo che il segnale del marketplace usava prima, §2.11; il codice casuale d'installazione dei link d'invito, §2.17; il codice d'installazione che Google ML Kit manda a Google, §2.8), informazioni commerciali (subscription tier), attività internet (telemetria di prodotto se consentita), informazioni inferite (preferenze d'uso). Nessun dato sensibile ai sensi CCPA.
 
 Diritti analoghi si applicano in **Virginia (CDPA)**, **Colorado (CPA)**, **Connecticut (CTDPA)**, **Utah (UCPA)** e nelle nuove leggi 2024-2025 (Texas, Oregon, Delaware, Iowa, New Hampshire, Montana). Per esercitarli usa lo stesso canale `lorenco@stilera.app`.
 
