@@ -23,7 +23,7 @@ const copy: ComparePlansCopy = {
       "The same canvases on phone, tablet and computer, with the same account",
       "The infinite canvas: pen, keyboard, voice, whiteboard photos and slides",
       "PDFs and Stilonda, the browser beside your notes",
-      "The review, courses and Recall",
+      "The review, courses and “Quiz me”",
       "Brushes and export",
       "It works without a connection, on the device",
       "No ads",

@@ -23,7 +23,7 @@ const copy: ComparePlansCopy = {
       "Gli stessi canvas su telefono, tablet e computer, con lo stesso account",
       "Il canvas infinito: penna, tastiera, voce, foto della lavagna e slide",
       "I PDF e Stilonda, il browser accanto agli appunti",
-      "Il ripasso, i corsi e il Richiamo",
+      "Il ripasso, i corsi e «Interrogami»",
       "I pennelli e l’export",
       "Senza rete funziona lo stesso, sul dispositivo",
       "Senza pubblicità",
