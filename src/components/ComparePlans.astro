@@ -21,7 +21,7 @@ import type { ComparePlansCopy, CellValue } from "@/data/comparePlans/types";
 import type { TwoActHomeCopy } from "@/data/twoActHome/types";
 import { HELP_PATH } from "@/data/help/types";
 import { METHOD_PATH } from "@/data/method/types";
-import { SITE } from "@/lib/site";
+import { DOWNLOADS_OPEN, SITE } from "@/lib/site";
 
 export interface Props {
   locale: Locale;
@@ -177,7 +177,9 @@ const year = new Date().getFullYear();
     <div class="cp-wrap cp-end-in">
       <p class="cp-end-hand">{copy.end.hand}</p>
       <h2 class="cp-h2">{copy.end.title}</h2>
-      <a class="cp-cta" href={SITE.community.discord} rel="noopener">{copy.end.button}</a>
+      {DOWNLOADS_OPEN
+        ? <a class="cp-cta" href={onHome(ids.download)}>{home.download.open.go}</a>
+        : <a class="cp-cta" href={SITE.community.discord} rel="noopener">{copy.end.button}</a>}
       <a class="cp-back" href={homePath}>{copy.end.back}</a>
     </div>
   </section>

@@ -44,6 +44,7 @@ const mail = `mailto:${SITE.company.supportEmail}`;
 
 const LINKS: Record<HelpLink, string> = {
   discord: SITE.community.discord,
+  download: onHome(ids.download),
   support: mail,
   pricing: pricingPath,
   deleteAccount: legal("delete-account"),
@@ -53,7 +54,8 @@ const LINKS: Record<HelpLink, string> = {
 
 /** The words of an answer: names the app shows in bold, links to their place. */
 const words = (text: string) =>
-  text.replace(/«[^»]+»|“[^”]+”|\[([^\]]+)\]\((\w+)\)/g, (all, label?: string, key?: string) => {
+  text.replace(/`([^`]+)`|«[^»]+»|“[^”]+”|\[([^\]]+)\]\((\w+)\)/g, (all, code?: string, label?: string, key?: string) => {
+    if (code) return `<code class="hp-code">${code}</code>`;
     if (!key) return `<b class="hp-ui">${all}</b>`;
     const href = LINKS[key as HelpLink];
     if (!href) throw new Error(`HelpPage: no address for «${key}»`);

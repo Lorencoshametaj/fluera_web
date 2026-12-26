@@ -223,7 +223,9 @@ console.log("\nThe English and Italian homepages are the two-act home");
     check(`/${page.label} home shows no price`, amounts.length === 0, amounts.join(", "));
     // Lorenco, 22/12/2026: a short home. It had 1,703 words, now about 600;
     // under 800 is the measure he gave, so a new thing goes on «What you can do».
-    const body = markup.slice(markup.indexOf("<body")).replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]*>/g, " ");
+    const body = markup.slice(markup.indexOf("<body")).replace(/<style[\s\S]*?<\/style>/g, "")
+      // The steps after a download are hidden until a file is pressed.
+      .replace(/<div data-th-get-after="\w+" hidden[^>]*>[\s\S]*?<\/div>/g, "").replace(/<[^>]*>/g, " ");
     const length = body.split(/\s+/).filter((word) => /[\p{L}\d]/u.test(word)).length;
     check(`/${page.label} home stays short: under 800 words`, length > 200 && length < 800, `${length} words`);
     const bandId = page.label === "it" ? "prezzi" : "pricing";
@@ -294,27 +296,31 @@ console.log("\nThe English and Italian homepages are the two-act home");
     check(`/${page.label} home carries none of the canvas's work labels`, leaked.length === 0, leaked.join(", "));
     const wrongWords = page.forbidden.filter((re) => re.test(markup)).map(String);
     check(`/${page.label} home says canvas, never notebook`, wrongWords.length === 0, wrongWords.join(", "));
-    // A store button may say "Get it on …" only when it points at a real store
-    // listing; until STORE_LINKS has the URL it says "Soon on …" and goes to the
-    // page's own download section (14/12/2026: there is no /download page).
-    const stores = [...html.matchAll(/<a class="th-store"[^>]*href="([^"]*)"[^>]*>\s*<span class="th-store-k"[^>]*>([^<]*)</g)];
-    const falseLive = stores.filter(([, href, label]) => page.live.includes(label.trim()) && !/^https:\/\//.test(href));
-    const soonNotDownload = stores.filter(([, href, label]) => label.trim() === page.soon && href !== `#${page.download}`);
-    check(`/${page.label} home: 4 store buttons, none claims a listing it doesn't link`,
-      stores.length === 4 && falseLive.length === 0 && soonNotDownload.length === 0,
-      `${stores.length} buttons, ${falseLive.length} false, ${soonNotDownload.length} soon→elsewhere`);
-    // Queue 149: the computer download appears only once a file is published
-    // in DESKTOP_DOWNLOADS (site.ts), and every link of it is the https file.
-    const siteTs = readFileSync(resolve(__dirname, "..", "src", "lib", "site.ts"), "utf8");
-    const deskBlock = (siteTs.match(/DESKTOP_DOWNLOADS[^=]*=\s*\{([\s\S]*?)\n\};/) || ["", ""])[1];
-    const published = (deskBlock.match(/url:/g) || []).length;
-    const deskLinks = [...html.matchAll(/<a class="th-desk-btn"[^>]*href="([^"]*)"|<span class="th-desk-item"[^>]*><a href="([^"]*)"/g)]
-      .map((m) => m[1] ?? m[2]);
-    const deskButtons = (html.match(/class="th-desk-btn"/g) || []).length;
-    check(`/${page.label} home: computer download only for published files, https only`,
-      deskBlock !== "" && deskButtons === published && deskLinks.length === 2 * published
-        && deskLinks.every((u) => /^https:\/\//.test(u)),
-      `${published} published, ${deskButtons} buttons, ${deskLinks.length} links`);
+    // Lorenco, 25/12/2026: one downloads from the site, Discord is a community.
+    // Until a door of DOWNLOADS (site.ts) opens, four stores «soon» that stay on
+    // the page; from then on a tile for each device, and a link only where there
+    // is something to install.
+    const { DOWNLOADS } = await import("../src/lib/site.ts");
+    const doors = Object.values(DOWNLOADS).filter(Boolean).map((door) => door.url).sort();
+    const hrefs = (re) => [...html.matchAll(re)].map((m) => m[1].replace(/&amp;/g, "&")).sort();
+    const soon = hrefs(/<a class="th-store"[^>]*href="([^"]*)"/g);
+    const tiles = hrefs(/<a class="th-get-tile"[^>]*href="([^"]*)"/g);
+    const buttons = hrefs(/<a class="th-get-btn"[^>]*href="([^"]*)"/g);
+    // Every computer file has its steps for the moment it is pressed, and they
+    // lead to the help (Lorenco, 25/12/2026).
+    const files = ["windows", "macos", "linux"].filter((id) => DOWNLOADS[id]);
+    const steps = [...html.matchAll(/<div data-th-get-after="(\w+)" hidden[^>]*>([\s\S]*?)<\/div>/g)];
+    check(`/${page.label} home: each computer file says what to do once pressed`,
+      steps.map((m) => m[1]).join() === files.join()
+        && steps.every((m) => (m[2].match(/<li/g) || []).length >= 2 && /href="\/(help|it\/aiuto)\/#computer"/.test(m[2])),
+      `${files.length} files, ${steps.length} with steps`);
+    const waiting = (html.match(/<span class="th-get-tile th-get-soon"/g) || []).length;
+    check(`/${page.label} home: what can be installed is exactly what site.ts says, https only`,
+      doors.length === 0
+        ? soon.length === 4 && soon.every((u) => u === `#${page.download}`) && tiles.length + buttons.length === 0
+        : soon.length === 0 && tiles.join() === doors.join() && buttons.join() === doors.join()
+          && tiles.length + waiting === 5 && doors.every((u) => /^https:\/\//.test(u)),
+      `${doors.length} open, ${tiles.length} tiles, ${buttons.length} buttons, ${soon.length} soon, ${waiting} waiting`);
   }
 }
 
@@ -544,7 +550,7 @@ console.log("\nHelp (queue 395)");
   // of buttons and rows are quoted in the copy and bold on the page
   // (HelpPage.astro): here they are looked up in the app's own texts, so a
   // renamed button turns this red instead of sending a student to look for it.
-  const { STORE_LINKS, DESKTOP_DOWNLOADS } = await import("../src/lib/site.ts");
+  const { DOWNLOADS_OPEN } = await import("../src/lib/site.ts");
   const PAGES = [
     { route: "help/index.html", href: "/help/", label: "en", lang: 'lang="en"', word: "Help", price: "/pricing/", remove: "/legal/delete-account/en/",
       footers: ["index.html", "features/index.html", "method/index.html", "pricing/index.html", "help/index.html"] },
@@ -582,10 +588,9 @@ console.log("\nHelp (queue 395)");
     check(`${at}: no price, no old name, no unfinished link`, wrong.length === 0, wrong.slice(0, 4).join(", "));
     if (page.label === "it") check(`${at}: «IA», never «AI»`, !/\bAI\b/.test(text));
 
-    // It says «the beta, through Discord». The day a store or a download opens
-    // (src/lib/site.ts) that is no longer how one installs Stilera.
-    const open = [...Object.entries(STORE_LINKS), ...Object.entries(DESKTOP_DOWNLOADS)].filter(([, v]) => v !== null).map(([k]) => k);
-    check(`${at}: how to install is still the beta, as long as no store or download is open`, open.length === 0 || !/<details id="beta"/.test(main), open.length ? `open now: ${open.join(", ")} — rewrite the first group in src/data/help/` : "");
+    // Once something can be installed from the site, Discord is no longer the way.
+    const how = (main.match(/<details id="beta"[\s\S]*?<\/details>/) || [""])[0];
+    check(`${at}: how to install is what the site offers today`, how !== "" && DOWNLOADS_OPEN === /href="[^"]*#(download|scarica)"/.test(how));
 
     const door = new RegExp(`<a [^>]*href="${page.href}"[^>]*>\\s*${page.word}\\s*</a>`, "g");
     const doors = page.footers.filter((route) => {

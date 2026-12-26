@@ -1,3 +1,4 @@
+import { DOWNLOADS_OPEN } from "../../lib/site.ts";
 import type { HelpCopy } from "./types";
 
 const copy: HelpCopy = {
@@ -26,26 +27,44 @@ const copy: HelpCopy = {
         {
           id: "beta",
           q: "Come entro nella beta?",
-          a: [
-            "La beta è aperta a tutti e passa da Discord. Ti serve un account Discord, che è gratis.",
-            { steps: ["Entra nel [Discord di Stilera](discord).", "All’ingresso scegli il dispositivo che usi.", "Si apre il canale beta del tuo dispositivo. Il link per installare Stilera è lì."] },
-            "Se nel canale il link non c’è ancora, la versione per il tuo dispositivo non è pronta. Quando esce, la trovi lì.",
-          ],
+          a: DOWNLOADS_OPEN
+            ? [
+              "La beta è aperta a tutti. Vai a [scaricare Stilera](download) e scegli il tuo dispositivo.",
+              "Se accanto al tuo dispositivo c’è scritto che è in arrivo, la sua versione non è ancora pronta. Quando esce, la trovi lì.",
+              "Discord non serve per installarla. Se vuoi fare domande o parlare con chi la usa, [siamo anche lì](discord).",
+            ]
+            : [
+              "La beta è aperta a tutti e passa da Discord. Ti serve un account Discord, che è gratis.",
+              { steps: ["Entra nel [Discord di Stilera](discord).", "All’ingresso scegli il dispositivo che usi.", "Si apre il canale beta del tuo dispositivo. Il link per installare Stilera è lì."] },
+              "Se nel canale il link non c’è ancora, la versione per il tuo dispositivo non è pronta. Quando esce, la trovi lì.",
+            ],
         },
         {
           id: "android",
           q: "Su Android",
-          a: ["Il link è nel canale beta-android. Apre la prova di Stilera su Google Play: accetti di partecipare, poi installi l’app come tutte le altre.", "Serve Android 7 o più recente."],
+          a: DOWNLOADS_OPEN
+            ? ["[Scarica Stilera](download) da Google Play: accetti di partecipare alla prova, poi installi l’app come tutte le altre.", "Serve Android 7 o più recente."]
+            : ["Il link è nel canale beta-android. Apre la prova di Stilera su Google Play: accetti di partecipare, poi installi l’app come tutte le altre.", "Serve Android 7 o più recente."],
         },
         {
           id: "iphone-ipad",
           q: "Su iPhone e iPad",
-          a: ["Il link è nel canale beta-iphone-ipad. Prima installa TestFlight dall’App Store: è l’app gratuita di Apple per provare le app non ancora uscite. Poi apri il link sul tuo iPhone o iPad.", "Serve iOS 16 o iPadOS 16, o più recente."],
+          a: DOWNLOADS_OPEN
+            ? ["Prima installa TestFlight dall’App Store: è l’app gratuita di Apple per provare le app non ancora uscite. Poi [scarica Stilera](download) dal tuo iPhone o iPad.", "Serve iOS 16 o iPadOS 16, o più recente."]
+            : ["Il link è nel canale beta-iphone-ipad. Prima installa TestFlight dall’App Store: è l’app gratuita di Apple per provare le app non ancora uscite. Poi apri il link sul tuo iPhone o iPad.", "Serve iOS 16 o iPadOS 16, o più recente."],
         },
         {
           id: "computer",
           q: "Sul computer",
-          a: ["Nel canale beta-computer trovi il file da scaricare, quando è pronto per il tuo sistema: Windows, Mac o Linux.", "Su Mac serve macOS 13.4 o più recente."],
+          a: DOWNLOADS_OPEN
+            ? [
+              "[Scarica Stilera](download) per Windows, Mac o Linux e apri il file.",
+              "Windows: serve Windows 10 o più recente. Il browser può fermare il file: in Edge si sceglie Conserva. Poi Windows può mostrare un avviso: si preme Ulteriori informazioni, poi Esegui comunque. Succede perché l’app è nuova e il file non ha ancora una firma a pagamento.",
+              "Mac: serve macOS 13.4 o più recente. Apri il file, trascina Stilera nella cartella Applicazioni e aprila da lì.",
+              "Linux: serve Flatpak, che su alcuni sistemi va installato prima. Apri il file con il tuo programma per installare le app. La prima volta può scaricare altri componenti, quindi serve internet.",
+              "Se su Linux il file non si apre, usa il terminale nella cartella dove l’hai scaricato: `flatpak install --user app.stilera.Stilera.flatpak`",
+            ]
+            : ["Nel canale beta-computer trovi il file da scaricare, quando è pronto per il tuo sistema: Windows, Mac o Linux.", "Su Mac serve macOS 13.4 o più recente."],
         },
       ],
     },

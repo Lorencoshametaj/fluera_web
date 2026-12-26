@@ -1,0 +1,184 @@
+---
+/**
+ * «Take it here» of the two-act home (Lorenco, 25/12/2026: one downloads from
+ * the site, Discord is a community and never a door). One big button for the
+ * visitor's own device, a tile for each of the others, Discord last and only
+ * for who feels like talking.
+ *
+ * - Rendered only once a door of DOWNLOADS (src/lib/site.ts) is open; a device
+ *   whose door is still closed has a tile without a link, «coming soon».
+ * - The moment a computer's file is pressed, its steps take the place of the
+ *   short line (Lorenco, 25/12/2026), with a way to the help.
+ * - Without JavaScript there are the five tiles; the script brings the button
+ *   out when it recognizes the device, and puts that device's tile away.
+ */
+import { DOWNLOADS, SITE, type Device } from "@/lib/site";
+import type { TwoActHomeCopy } from "@/data/twoActHome/types";
+
+export interface Props {
+  copy: TwoActHomeCopy["download"]["open"];
+  /** The «On a computer» answer of the help page. */
+  helpHref: string;
+  /** This section, for the link a phone sends to its owner's computer. */
+  here: string;
+}
+
+const { copy, helpHref, here } = Astro.props;
+
+const NAMES: Record<Device, string> = { windows: "Windows", macos: "Mac", linux: "Linux", android: "Android", ios: copy.ios };
+const PLACES = { googlePlay: "Google Play", testFlight: "TestFlight", appStore: "App Store" };
+
+const devices = (Object.keys(NAMES) as Device[]).map((id) => {
+  const name = NAMES[id];
+  const door = DOWNLOADS[id];
+  if (!door) return { id, name, url: null, under: copy.soon, button: "", note: "" };
+  // A wrong entry stops the build instead of publishing a broken link.
+  if (!/^https:\/\/[^\s"'<>]+$/.test(door.url)) throw new Error(`DOWNLOADS.${id}: url must be https`);
+  if ("place" in door) {
+    const place = PLACES[door.place];
+    return { id, name, url: door.url, under: place, button: copy.install.replace("{place}", place), note: door.place === "testFlight" ? copy.testFlight : "" };
+  }
+  if (!/^\d+\.\d+\.\d+$/.test(door.version)) throw new Error(`DOWNLOADS.${id}: version must be X.Y.Z`);
+  if (!Number.isInteger(door.bytes) || door.bytes <= 0) throw new Error(`DOWNLOADS.${id}: bytes must be a positive integer`);
+  const size = `${Math.max(1, Math.round(door.bytes / 1e6))} MB`;
+  const meta = copy.meta.replace("{version}", door.version).replace("{size}", size);
+  return {
+    id, name, url: door.url, button: copy.button.replace("{os}", name),
+    under: id === "linux" ? `Flatpak · ${size}` : size,
+    note: `${meta}. ${copy.needs[id as keyof typeof copy.needs]}`,
+  };
+});
+---
+
+<div class="th-get" data-th-get>
+  {devices.filter((d) => d.url).map((d) => (
+    <div class="th-get-main" data-th-get-main={d.id} hidden>
+      <a class="th-get-btn" href={d.url} rel="noopener">{d.button}</a>
+      {d.note && <p class="th-get-note">{d.note}</p>}
+      <div class="th-get-said" role="status" data-th-get-said></div>
+    </div>
+  ))}
+  <p class="th-get-k" data-th-get-others hidden>{copy.others}</p>
+  <ul class="th-get-all">
+    {devices.map((d) => (
+      <li data-th-get-tile={d.id}>
+        {d.url ? (
+          <a class="th-get-tile" href={d.url} rel="noopener"><b>{d.name}</b><span>{d.under}</span></a>
+        ) : (
+          <span class="th-get-tile th-get-soon"><b>{d.name}</b><span>{d.under}</span></span>
+        )}
+      </li>
+    ))}
+  </ul>
+  <div class="th-get-said" role="status" data-th-get-said></div>
+  {devices.filter((d) => d.url && d.id in copy.after.steps).map((d) => (
+    <div data-th-get-after={d.id} hidden>
+      <div class="th-get-after">
+        <p>{copy.after.title}</p>
+        <ol>{copy.after.steps[d.id as keyof typeof copy.after.steps].map((step) => <li>{step}</li>)}</ol>
+        <a href={helpHref}>{copy.after.help}</a>
+      </div>
+    </div>
+  ))}
+  {(["windows", "macos", "linux"] as const).some((id) => DOWNLOADS[id]) && (
+    <p class="th-get-send" data-th-get-send={here} hidden>
+      {copy.send.line} <button type="button" data-copied={copy.send.copied}>{copy.send.button}</button>
+      <span role="status"></span>
+    </p>
+  )}
+  <p class="th-get-talk">{copy.talk.before} <a href={SITE.community.discord} rel="noopener">{copy.talk.link}</a>{copy.talk.after}</p>
+</div>
+
+<script>
+  type Ua = Navigator & { userAgentData?: { platform?: string } };
+
+  // The visitor's device, or null when it is not one of the five.
+  function deviceOf(): string | null {
+    const nav = navigator as Ua;
+    const ua = nav.userAgent;
+    const platform = (nav.userAgentData?.platform || nav.platform || "").toLowerCase();
+    if (/cros/i.test(ua)) return null;
+    if (/android/i.test(ua)) return "android";
+    if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+    if (platform.startsWith("win") || /windows nt/i.test(ua)) return "windows";
+    // iPadOS asks for the desktop site as a Mac: a Mac has no touch screen.
+    if (platform.startsWith("mac") || /macintosh/i.test(ua)) return nav.maxTouchPoints > 1 ? "ios" : "macos";
+    if (platform.includes("linux") || /linux|x11/i.test(ua)) return "linux";
+    return null;
+  }
+
+  const mine = deviceOf();
+  for (const get of document.querySelectorAll<HTMLElement>("[data-th-get]")) {
+    // The steps of the pressed file, next to where it was pressed; one at a time.
+    for (const link of get.querySelectorAll<HTMLAnchorElement>("a.th-get-btn, a.th-get-tile")) {
+      link.addEventListener("click", () => {
+        const block = link.closest<HTMLElement>("[data-th-get-main]");
+        const id = block?.dataset.thGetMain ?? link.closest<HTMLElement>("[data-th-get-tile]")?.dataset.thGetTile;
+        const steps = get.querySelector<HTMLElement>(`[data-th-get-after="${id}"]`);
+        for (const said of get.querySelectorAll("[data-th-get-said]")) said.replaceChildren();
+        for (const note of get.querySelectorAll<HTMLElement>(".th-get-note")) note.hidden = !!steps && !!block?.contains(note);
+        if (steps) (block ?? get).querySelector(block ? "[data-th-get-said]" : ":scope > [data-th-get-said]")!.append(steps.firstElementChild!.cloneNode(true));
+      });
+    }
+
+    // From a phone: the page goes to the computer with the phone's own share
+    // sheet. We ask for no address and learn nothing.
+    const send = get.querySelector<HTMLElement>("[data-th-get-send]");
+    if (send && (mine === "android" || mine === "ios")) {
+      send.hidden = false;
+      const button = send.querySelector("button")!;
+      button.addEventListener("click", async () => {
+        const url = new URL(send.dataset.thGetSend!, window.location.href).href;
+        try {
+          if (navigator.share) return await navigator.share({ title: "Stilera", url });
+          await navigator.clipboard.writeText(url);
+          send.querySelector("[role=status]")!.textContent = button.dataset.copied!;
+        } catch {
+          // the sheet was closed: nothing to say
+        }
+      });
+    }
+
+    const main = mine ? get.querySelector<HTMLElement>(`[data-th-get-main="${mine}"]`) : null;
+    if (!main) continue; // no door for this device yet: the five tiles stay
+    main.hidden = false;
+    get.querySelector<HTMLElement>("[data-th-get-others]")!.hidden = false;
+    get.querySelector<HTMLElement>(`[data-th-get-tile="${mine}"]`)!.hidden = true;
+  }
+</script>
+
+<style>
+  .th-get { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; }
+  .th-get [hidden] { display: none; }
+  .th-get-main { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 100%; }
+  .th-get-btn {
+    display: inline-flex; align-items: center; text-decoration: none; background: var(--ink); color: var(--bg) !important;
+    border-radius: 999px; padding: 14px 26px; min-height: 52px; box-sizing: border-box; font-size: 16px; font-weight: 600;
+  }
+  .th-get-btn:hover { background: #000; }
+  .th-get-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 44ch; }
+  .th-get-k { margin: 8px 0 -6px; font-size: 14px; color: var(--muted); }
+  .th-get-all { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+  .th-get-tile {
+    display: flex; flex-direction: column; gap: 2px; box-sizing: border-box; height: 100%; min-height: 64px; background: #fff;
+    border: 1px solid var(--hair); border-radius: 14px; padding: 12px 16px; text-decoration: none; color: var(--ink);
+  }
+  a.th-get-tile:hover { border-color: #23211b; }
+  .th-get-tile b { font-size: 15px; font-weight: 600; }
+  .th-get-tile span { font-size: 12.5px; color: #6e6656; }
+  .th-get-soon { background: none; border-style: dashed; }
+  .th-get-said { width: 100%; }
+  .th-get-said:empty { margin-top: -16px; }
+  .th-get-main .th-get-said:empty { margin-top: -8px; }
+  .th-get-after { background: #f2ede2; border-radius: 14px; padding: 16px 18px; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+  .th-get-after p { margin: 0; font-weight: 600; }
+  .th-get-after ol { margin: 8px 0 12px; padding-left: 20px; list-style: decimal; display: flex; flex-direction: column; gap: 6px; }
+  .th-get-after a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .th-get-send { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .th-get-send button {
+    font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 12px 0; margin: -12px 0; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .th-get-talk { margin: 6px 0 0; border-top: 1px solid var(--hair); width: 100%; padding-top: 16px; font-size: 15px; line-height: 1.55; }
+  .th-get-talk a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+</style>

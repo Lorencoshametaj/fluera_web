@@ -32,8 +32,8 @@ import type { FeaturesCopy } from "@/data/features/types";
 import { featureHref as hrefOfFeature } from "@/data/features/href";
 import { HELP_PATH } from "@/data/help/types";
 import { METHOD_PATH } from "@/data/method/types";
-import { SITE, STORE_LINKS, type StoreId } from "@/lib/site";
-import TwoActHomeDesktop from "@/components/TwoActHomeDesktop.astro";
+import { DOWNLOADS_OPEN, SITE } from "@/lib/site";
+import TwoActHomeGet from "@/components/TwoActHomeGet.astro";
 import TwoActHomeTour from "@/components/TwoActHomeTour.astro";
 
 export interface Props {
@@ -46,23 +46,9 @@ export interface Props {
 const { locale, copy, features } = Astro.props;
 const ids = copy.ids;
 
-const STORES: { id: StoreId; name: string; verb: "getItOn" | "downloadOn" }[] = [
-  { id: "googlePlay", name: "Google Play", verb: "getItOn" },
-  { id: "appStore", name: "App Store", verb: "downloadOn" },
-  { id: "microsoftStore", name: "Microsoft Store", verb: "downloadOn" },
-  { id: "flathub", name: "Flathub", verb: "getItOn" },
-];
-const stores = STORES.map((store) => {
-  const url = STORE_LINKS[store.id];
-  return {
-    name: store.name,
-    // Not public yet: the button leads to the download section of this
-    // page (the old /download page left with the old site).
-    href: url ?? `#${ids.download}`,
-    label: url ? copy.stores[store.verb] : copy.stores.soon,
-    external: url !== null,
-  };
-});
+// While no door is open (DOWNLOADS in site.ts) the four stores are only
+// announced, and their buttons stay on this page.
+const STORES = ["Google Play", "App Store", "Microsoft Store", "Flathub"];
 
 // The hero's path: take notes → it sorts itself (the line about courses and
 // concepts) → study.
@@ -375,17 +361,22 @@ const year = new Date().getFullYear();
         </figure>
         <p class="th-hand th-hand-34 th-beta-hand">{copy.download.hand}</p>
         <h2 class="th-h2 th-h2-60">{copy.download.title}</h2>
-        <p class="th-lead">{copy.download.beta.line}</p>
-        <a class="th-cta" href={SITE.community.discord} rel="noopener">{copy.download.beta.button}</a>
-        <TwoActHomeDesktop copy={copy.desktop} />
-        <div class="th-stores">
-          {stores.map((store) => (
-            <a class="th-store" href={store.href} {...(store.external ? { rel: "noopener" } : {})}>
-              <span class="th-store-k">{store.label}</span>
-              <span class="th-store-n">{store.name}</span>
-            </a>
-          ))}
-        </div>
+        <p class="th-lead">{DOWNLOADS_OPEN ? copy.download.open.line : copy.download.beta.line}</p>
+        {DOWNLOADS_OPEN ? (
+          <TwoActHomeGet copy={copy.download.open} helpHref={`${HELP_PATH[locale]}#computer`} here={`#${ids.download}`} />
+        ) : (
+          <Fragment>
+            <a class="th-cta" href={SITE.community.discord} rel="noopener">{copy.download.beta.button}</a>
+            <div class="th-stores">
+              {STORES.map((name) => (
+                <a class="th-store" href={`#${ids.download}`}>
+                  <span class="th-store-k">{copy.stores.soon}</span>
+                  <span class="th-store-n">{name}</span>
+                </a>
+              ))}
+            </div>
+          </Fragment>
+        )}
       </div>
     </div>
   </section>

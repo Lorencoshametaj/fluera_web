@@ -4,9 +4,9 @@
  * address the two stores ask for.
  *
  * Rules for the words (Lorenco's brief):
- * - short, plain sentences; only what exists today. While `STORE_LINKS` and
- *   `DESKTOP_DOWNLOADS` (`@/lib/site`) are empty the only way in is the beta,
- *   and the page says that a link may not be there yet;
+ * - short, plain sentences; only what exists today. While every
+ *   door of `DOWNLOADS` (`@/lib/site`) is closed the only way in is the beta on
+ *   Discord; the first one that opens turns the answers to the site's own;
  * - every answer was checked in the app's code. A name the app shows (a button,
  *   a row of Settings) goes in «…» in Italian and in “…” in English, and nothing
  *   else does: the page prints it in bold and `tools/test-smoke.mjs` looks for it
@@ -21,7 +21,7 @@ import type { Locale } from "@/lib/i18n";
 export const HELP_PATH: Record<Locale, string> = { en: "/help/", it: "/it/aiuto/" };
 
 /** The only places an answer can lead to. */
-export type HelpLink = "discord" | "support" | "pricing" | "deleteAccount" | "playSubscriptions" | "appleSubscriptions";
+export type HelpLink = "discord" | "download" | "support" | "pricing" | "deleteAccount" | "playSubscriptions" | "appleSubscriptions";
 
 /** A paragraph, or steps to follow in order. */
 export type HelpBlock = string | { steps: string[] };

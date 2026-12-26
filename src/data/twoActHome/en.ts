@@ -26,8 +26,7 @@ const copy: TwoActHomeCopy = {
     nav: { act1: "Take notes", act2: "Study", features: "What you can do", method: "Method", pricing: "Pricing", privacy: "Privacy" },
     cta: "Join the beta",
   },
-  stores: { soon: "Soon on", getItOn: "Get it on", downloadOn: "Download on" },
-  desktop: { button: "Download for {os}", meta: "Version {version} · {mb} MB", also: "Also for:", other: "For your computer:" },
+  stores: { soon: "Soon on" },
   hero: {
     titleBefore: "From lecture to exam,",
     titleMark: "on one canvas",
@@ -151,6 +150,33 @@ const copy: TwoActHomeCopy = {
     beta: {
       line: "The beta is open. On our Discord, the channel for your device has the link to install it.",
       button: "Join the beta on Discord",
+    },
+    open: {
+      line: "The beta is open to everyone. Pick your device and start.",
+      go: "Download Stilera",
+      button: "Download for {os}",
+      install: "Install with {place}",
+      meta: "Version {version} · {size}",
+      needs: {
+        windows: "For Windows 10 or later. If you see a warning, choose “More info”, then “Run anyway”.",
+        macos: "For macOS 13.4 or later. Open the file and drag Stilera to Applications.",
+        linux: "You need Flatpak. Open the file with the program you use to install apps.",
+      },
+      after: {
+        title: "Your download is starting. Now:",
+        steps: {
+          windows: ["If the browser stops the file, choose to keep it.", "Open the file you downloaded.", "If you see a warning, choose “More info”, then “Run anyway”. It shows up because the app is new."],
+          macos: ["Open the file you downloaded.", "Drag Stilera to the Applications folder.", "Open Stilera from there. If your Mac asks you to confirm, choose “Open”."],
+          linux: ["Open the file with the program you use to install apps.", "Stay online: the first time it may download other components."],
+        },
+        help: "Something wrong? See Help",
+      },
+      testFlight: "TestFlight is Apple’s app for trial versions. It’s free.",
+      others: "For your other devices",
+      send: { line: "Want it on your computer too?", button: "Send yourself the link", copied: "Link copied" },
+      ios: "iPhone and iPad",
+      soon: "Coming soon",
+      talk: { before: "Got a question, or something isn’t working?", link: "Come to our Discord", after: ", if you like." },
     },
   },
   footer: {

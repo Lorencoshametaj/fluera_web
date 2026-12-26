@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 export const SITE = {
   name: "Stilera",
   // Since queue 220 (2026-12-14) the site lives on stilera.app; fluera.dev
@@ -23,51 +25,47 @@ export const SITE = {
   },
 };
 
-// ── Store listings ────────────────────────────────────────────────────
-export type StoreId = "googlePlay" | "appStore" | "microsoftStore" | "flathub";
+// ── Where Stilera is taken from ───────────────────────────────────────
+export type Device = "windows" | "macos" | "linux" | "android" | "ios";
+
+/** A phone goes to its store; a computer gets the file. */
+export type Door =
+  | { place: "googlePlay" | "testFlight" | "appStore"; url: string }
+  | {
+      /** The installer itself, https only (a build throws on anything else). */
+      url: string;
+      /** X.Y.Z, the same as the release tag `app/vX.Y.Z+N`. */
+      version: string;
+      /** Size of the file in bytes, shown as "182 MB". */
+      bytes: number;
+    };
 
 /**
- * The app's store pages — the ONE place to write them.
+ * One door for each device — the ONE place the site learns them (Lorenco,
+ * 25/12/2026: whoever does not want Discord downloads from the site).
  *
- * `null` means the listing is not public yet. While a link is `null` the home
- * page says "soon on <store>" and points at its own download section: a button that
- * says "Get it on Google Play" before the app is there would be a false
- * public claim. On launch day, write the four URLs here and every store
- * button on the home switches to "Get it on / Download on".
+ * `null` means that device has nothing to install yet: its tile says «coming
+ * soon» and leads nowhere. While EVERY door is `null` the site still says the
+ * beta runs through Discord; the first door that opens changes the words of the
+ * home, of the help and of every «Join the beta» button by itself.
+ *
+ * Nobody writes them by hand: tools/doors.mjs asks GitHub, Google Play and
+ * TestFlight before every publish and leaves the answer in `.downloads.json`
+ * (not in git; carried to the publish repo like `.lastmod.json`). Without that
+ * file, as in a plain local build, every door is closed.
  */
-export const STORE_LINKS: Record<StoreId, string | null> = {
-  googlePlay: null,
-  appStore: null,
-  microsoftStore: null,
-  flathub: null,
-};
+const CLOSED: Record<Device, Door | null> = { windows: null, macos: null, linux: null, android: null, ios: null };
 
-// ── Computer downloads "from the site" (queue 149, 2026-12-11) ───────
-export type DesktopDownloadId = "windows" | "macos" | "linuxDeb" | "linuxRpm" | "linuxArch";
-
-export interface DesktopDownload {
-  /** The installer itself, https only (a build throws on anything else). */
-  url: string;
-  /** X.Y.Z, the same as the release tag `app/vX.Y.Z+N`. */
-  version: string;
-  /** Size of the file in bytes, shown as "182 MB". */
-  bytes: number;
+function doors(): Record<Device, Door | null> {
+  let raw: string;
+  try {
+    raw = readFileSync("./.downloads.json", "utf8");
+  } catch {
+    return CLOSED;
+  }
+  return { ...CLOSED, ...JSON.parse(raw) };
 }
 
-/**
- * The installers for the computer — the ONE place the site learns them.
- *
- * `null` means the file is not published yet. While EVERY entry is `null` the
- * home shows nothing at all (no dead "Download" button). Fill an entry only
- * AFTER the file is online and `tools/release/pubblica_versione_desktop.sh`
- * has written the same url/version/size to the in-app manifest (migration
- * 383): the site and the app's "new version" notice must name the same file.
- * Order and steps: docs/rami_e_rilasci.md, «Il computer dal sito».
- */
-export const DESKTOP_DOWNLOADS: Record<DesktopDownloadId, DesktopDownload | null> = {
-  windows: null,
-  macos: null,
-  linuxDeb: null,
-  linuxRpm: null,
-  linuxArch: null,
-};
+export const DOWNLOADS = doors();
+
+export const DOWNLOADS_OPEN = Object.values(DOWNLOADS).some((door) => door !== null);

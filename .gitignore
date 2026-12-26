@@ -32,3 +32,5 @@ pnpm-debug.log*
 
 # generated per-deploy by tools/build-lastmod.mjs (dates come from git)
 .lastmod.json
+# what can be installed today, asked per-deploy by tools/doors.mjs
+.downloads.json

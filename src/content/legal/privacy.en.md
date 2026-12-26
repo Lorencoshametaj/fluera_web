@@ -79,8 +79,11 @@ Only if you have consented to the **Cloud Sync** category:
 
 ### 2.6 Diagnostic and crash data
 Only if you have consented to the **Crash reporting** category:
-- Stack trace, OS version, device model, app version
-- No user content in reports (`sendDefaultPii: false`)
+- The app's errors, including those that do not close it: the point in the code (stack trace), OS version, device model, app version
+- For about one technical session in five, how long some of the app's operations take, to find the slow ones
+- The last technical steps before the error, cleaned of free text
+- Your plan type and a code derived from your account identifier (SHA-256 hash): never the identifier in clear, your name or your email
+- The app is set up not to send the content of your notes (`sendDefaultPii: false`)
 - IP addresses are not stored (server-side IP scrubbing enabled in Sentry)
 - Processed via Sentry — privacy policy: https://sentry.io/privacy/
 
@@ -460,6 +463,14 @@ Next to content written by the AI (the questions of Socratic mode and of the Exa
 
 We do not send your answers, your messages or anything else from your notes. Without a connection the report stays on the device, in the app's encrypted database, and leaves as soon as possible; without an account it does not leave. Reports are used to fix wrong or offensive content and to improve what does not sound natural. We read them; no other user sees them, and we accept at most 20 a day per account. You find them in the export of your data.
 
+**"Report a problem".** In *Settings → Help and info* you can write to us that something in the app is wrong. This too leaves only if you tap "Send", whatever your consents are, and it goes to our server (§4), not to Sentry. With the report we send:
+- what you write;
+- the app version, the operating system and its version, the device model (never the name you gave it) and the language;
+- whether you would like an answer: in that case we write to your account's email address;
+- your account identifier, the time and a random code that avoids duplicates.
+
+Nothing from your notes, PDFs or recordings is sent. For the rest the same rules apply: the encrypted queue on the device without a connection, 20 a day, only we read it, you find it in the export.
+
 ### 2.16 The community Discord server
 
 We run a public Discord server: that is where you find news, help and the test (beta) versions of the app.
@@ -495,6 +506,7 @@ Every time you give or withdraw a consent (Product analytics, AI features, Cloud
 - **Catalogue and card sharing** (§2.11): contract performance (Art. 6.1.b GDPR), on your explicit request — no card is uploaded unless you ask for it
 - **Moderation of shared content, handling of reports and abuse prevention** (§2.11): legal obligation (Art. 6.1.c GDPR, EU Regulation 2022/2065 "DSA") and legitimate interest (Art. 6.1.f GDPR) in preventing the service from carrying unlawful content. This also covers recording the version of the Terms you accept and your declaration about the rights in the content, which is what makes the conditions of your sharing demonstrable
 - **Reports of content written by the AI** (§2.15): legitimate interest (Art. 6.1.f GDPR) in fixing the AI-generated content you report to us, at your explicit request; the limit of 20 a day serves to prevent abuse
+- **"Report a problem"** (§2.15): legitimate interest (Art. 6.1.f GDPR) in fixing the defects of the app you report to us and in answering you, at your explicit request
 - **Community Discord server** (§2.16): legitimate interest (Art. 6.1.f GDPR) in running the community and giving the test versions to those who ask for them
 - **Installs from an invite link** (§2.17): legitimate interest (Art. 6.1.f GDPR) in crediting authors with the installs they bring, as for the clicks on invite links (§2.13)
 - **Consent register** (§2.18): legal obligation to be able to demonstrate consent (Art. 6.1.c and Art. 7.1 GDPR)
@@ -559,7 +571,7 @@ Supabase allows region selection: we use the region `eu-north-1` (Stockholm) wit
 - **Sync across your devices data (§2.5):** stays in the cloud until you delete it. Turning the switch off or withdrawing the Cloud Sync consent deletes nothing, except the copies of Stilonda's data (history, favorites, site preferences, tabs), which leave the server when the switch goes off, or when you stop their type in "What travels". If the Cloud plan closes (expiry, refund, plan change or revocation), the server records when and why, and for 6 months from then everything stays and you can download it on any of your devices. After the 6 months we may remove from the cloud the lesson audio, PDFs and photos beyond the 500 MB of the Free plan, oldest first; the ink of your canvases stays, and we remove nothing from a canvas shared with another account or from the cards of your private catalogue. If the Cloud plan comes back before then, the closure is cancelled. A canvas put in the **Trash** is in the Trash on every one of your devices and stays in the cloud as it was; the 30 days of the Trash count from the time it went in, the same on all of them; if you write in it again from another device, it comes out. A discarded exam answer leaves the cloud as soon as the device is online. A photo or a PDF removed from a canvas, by you or by someone who shares it with you, stays in the cloud as long as the canvas, one of its backup copies or a change not yet merged uses it: so whoever still has it on screen does not lose it. Once nothing uses it any more, the server removes it after 7 days, with its daily round. Only a canvas's owner removes a file of that canvas; someone who shares it with you removes only the recordings of their own lessons. The backup copies of each canvas (the last five versions, at least 10 minutes apart) stay on our servers for at most 30 days from when a newer version replaces them. When the owner of a shared canvas deletes a collaborator's contributions, they disappear from the canvas and from the members' devices at the next sync, and from the backup copies within 30 days. Of a deleted folder only its identifier and the time stay in the cloud, so that it does not come back; the canvases it held stay. "Delete forever" on a canvas (in the Trash) removes it from the cloud together with what belongs to it: strokes, photos, PDFs, lessons, review cards with their answers, concepts, titles, study, recognised text and the ink of its exams. "Delete all my data from the cloud" (*Settings → Privacy and telemetry*) removes every canvas with the same things, the lessons, the exam ink, the settings that travel and the folders, and turns the switch off on all your devices; only the record of the switch stays (when you turned it on, with the version of this policy, and when you turned it off), as proof of consent. "Delete account" (*Settings → Account*) deletes that too. The copies on your devices stay until you delete them there; "Delete account" removes at once the one on the device you delete it from
 - **Telemetry events:** 180 days
 - **Counted lecture notes (§2.7):** on the server until you delete your account; the count on the device until you clear the app's data
-- **Reports of content written by the AI (§2.15):** 12 months, then a scheduled job on our servers deletes them; earlier, if you delete your account
+- **Reports of content written by the AI and "Report a problem" (§2.15):** 12 months, then a scheduled job on our servers deletes them; earlier, if you delete your account
 - **Crash-report events:** 30 days in Sentry. Encrypted backup copies are deleted within 90 days of their creation
 - **AI usage logs (`ai_usage_events`):** 24 months
 - **Measures of how much you remember of catalogue cards (§2.3):** until you withdraw the Analytics consent, turn the Marketplace signal off, use "Delete all my data from the cloud" or delete the account

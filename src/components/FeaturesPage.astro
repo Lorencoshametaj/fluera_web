@@ -24,7 +24,7 @@ import { CLIPS, clipFile } from "@/data/twoActHome/clips";
 import type { TwoActHomeCopy } from "@/data/twoActHome/types";
 import { HELP_PATH } from "@/data/help/types";
 import { METHOD_PATH } from "@/data/method/types";
-import { SITE } from "@/lib/site";
+import { DOWNLOADS_OPEN, SITE } from "@/lib/site";
 
 export interface Props {
   locale: Locale;
@@ -176,9 +176,11 @@ const year = new Date().getFullYear();
     <div class="ft-wrap ft-end-in">
       <p class="ft-end-hand">{copy.end.hand}</p>
       <h2 class="ft-h2">{copy.end.title}</h2>
-      <p class="ft-section-intro">{copy.end.beta}</p>
+      <p class="ft-section-intro">{DOWNLOADS_OPEN ? home.download.open.line : copy.end.beta}</p>
       <div class="ft-end-row">
-        <a class="ft-cta" href={SITE.community.discord} rel="noopener">{home.download.beta.button}</a>
+        {DOWNLOADS_OPEN
+          ? <a class="ft-cta" href={onHome(ids.download)}>{home.download.open.go}</a>
+          : <a class="ft-cta" href={SITE.community.discord} rel="noopener">{home.download.beta.button}</a>}
         <a class="ft-ghost" href={pricingPath}>{copy.compare}</a>
       </div>
       <a class="ft-back" href={homePath}>{copy.end.back}</a>

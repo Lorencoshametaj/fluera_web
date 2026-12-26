@@ -27,8 +27,7 @@ const copy: TwoActHomeCopy = {
     nav: { act1: "Prendi appunti", act2: "Studia", features: "Cosa puoi fare", method: "Metodo", pricing: "Prezzi", privacy: "Privacy" },
     cta: "Entra nella beta",
   },
-  stores: { soon: "Presto su", getItOn: "Disponibile su", downloadOn: "Scarica da" },
-  desktop: { button: "Scarica per {os}", meta: "Versione {version} · {mb} MB", also: "Anche per:", other: "Per il computer:" },
+  stores: { soon: "Presto su" },
   hero: {
     titleBefore: "Dalla lezione all’esame,",
     titleMark: "in un canvas solo",
@@ -152,6 +151,33 @@ const copy: TwoActHomeCopy = {
     beta: {
       line: "La beta è aperta. Nel nostro Discord, nel canale del tuo dispositivo, trovi il link per installarla.",
       button: "Entra nella beta su Discord",
+    },
+    open: {
+      line: "La beta è aperta a tutti. Scegli il tuo dispositivo e comincia.",
+      go: "Scarica Stilera",
+      button: "Scarica per {os}",
+      install: "Installa con {place}",
+      meta: "Versione {version} · {size}",
+      needs: {
+        windows: "Per Windows 10 o più recente. Se compare un avviso, premi «Ulteriori informazioni» e poi «Esegui comunque».",
+        macos: "Per macOS 13.4 o più recente. Apri il file e trascina Stilera in Applicazioni.",
+        linux: "Serve Flatpak. Apri il file con il tuo programma per installare le app.",
+      },
+      after: {
+        title: "Il download sta partendo. Adesso:",
+        steps: {
+          windows: ["Se il browser ferma il file, scegli di conservarlo.", "Apri il file scaricato.", "Se compare un avviso, premi «Ulteriori informazioni» e poi «Esegui comunque». Succede perché l’app è nuova."],
+          macos: ["Apri il file scaricato.", "Trascina Stilera nella cartella Applicazioni.", "Apri Stilera da lì. Se il Mac chiede conferma, premi «Apri»."],
+          linux: ["Apri il file con il tuo programma per installare le app.", "Resta collegato a internet: la prima volta può scaricare altri componenti."],
+        },
+        help: "Qualcosa non va? Guarda l’Aiuto",
+      },
+      testFlight: "TestFlight è l’app di Apple per le versioni di prova. È gratis.",
+      others: "Per gli altri dispositivi",
+      send: { line: "La vuoi anche sul computer?", button: "Mandati il link", copied: "Link copiato" },
+      ios: "iPhone e iPad",
+      soon: "In arrivo",
+      talk: { before: "Vuoi fare domande, o dirci cosa non va?", link: "Vieni su Discord", after: ", se ti va." },
     },
   },
   footer: {

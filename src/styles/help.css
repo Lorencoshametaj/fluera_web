@@ -23,6 +23,7 @@
 .hp-steps p { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
 /* A name the app shows: a button, a row of Settings. */
 .hp-ui { font-weight: 600; color: var(--ink); }
+.hp-code { display: inline-block; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; background: #f2ede2; border-radius: 8px; padding: 4px 10px; font-family: ui-monospace, monospace; font-size: 0.88em; color: var(--ink); user-select: all; }
 
 /* ── the questions ── */
 .hp-group { border-top: 1px solid var(--hair); }

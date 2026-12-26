@@ -79,8 +79,11 @@ Solo se l'utente ha prestato consenso alla categoria **Cloud Sync**:
 
 ### 2.6 Dati di diagnostica e crash
 Solo se l'utente ha prestato consenso alla categoria **Report dei crash**:
-- Stack trace, versione OS, modello dispositivo, versione app
-- Nessun contenuto utente nei report (`sendDefaultPii: false`)
+- Gli errori dell'app, anche quelli che non la fanno chiudere: il punto del codice (stack trace), versione OS, modello dispositivo, versione app
+- Per circa una sessione tecnica su cinque, quanto tempo impiegano alcune operazioni dell'app, per trovare quelle lente
+- Gli ultimi passaggi tecnici prima dell'errore, ripuliti dai testi liberi
+- Il tuo tipo di piano e un codice ricavato dall'identificativo del tuo account (hash SHA-256): mai l'identificativo in chiaro, il nome o l'email
+- L'app è impostata per non mandare i contenuti dei tuoi appunti (`sendDefaultPii: false`)
 - Gli indirizzi IP non vengono memorizzati (scrubbing IP lato server attivo su Sentry)
 - Processati tramite Sentry — privacy policy: https://sentry.io/privacy/
 
@@ -476,6 +479,14 @@ Accanto a un contenuto scritto dall'IA (le domande del Socratico e dell'Esame, i
 
 Non mandiamo le tue risposte, i tuoi messaggi né altro dei tuoi appunti. Senza rete la segnalazione resta sul dispositivo, nel database cifrato dell'app, e parte appena possibile; senza un account non parte. Le segnalazioni servono a correggere i contenuti sbagliati o offensivi e a migliorare quelli che non suonano naturali. Le leggiamo noi, nessun altro utente le vede, e ne accettiamo al massimo 20 al giorno per account. Le trovi nell'esportazione dei tuoi dati.
 
+**«Segnala un problema».** In *Impostazioni → Aiuto e informazioni* puoi scriverci che qualcosa nell'app non va. Anche questa parte solo se premi «Manda», qualunque siano i tuoi consensi, e arriva al nostro server (§4), non a Sentry. Con la segnalazione mandiamo:
+- quello che scrivi;
+- la versione dell'app, il sistema operativo e la sua versione, il modello del dispositivo (mai il nome che gli hai dato) e la lingua;
+- se vuoi una risposta: in quel caso ti scriviamo all'email del tuo account;
+- l'identificativo del tuo account, l'ora e un codice casuale che evita i doppioni.
+
+Dei tuoi appunti, dei PDF e delle registrazioni non parte niente. Per il resto valgono le stesse regole: la coda cifrata sul dispositivo senza rete, 20 al giorno, la leggiamo solo noi, la trovi nell'esportazione.
+
 ### 2.16 Il server Discord della community
 
 Abbiamo un server Discord pubblico, gestito da noi: è lì che trovi le novità, l'aiuto e le versioni di prova (beta) dell'app.
@@ -511,6 +522,7 @@ Ogni volta che dai o togli un consenso (Analytics di prodotto, Funzioni AI, Clou
 - **Catalogo e condivisione delle schede** (§2.11): esecuzione del contratto (art. 6.1.b GDPR), su tua richiesta esplicita — nessuna scheda viene caricata senza che tu lo chieda
 - **Moderazione dei contenuti condivisi, gestione delle segnalazioni e prevenzione degli abusi** (§2.11): obbligo legale (art. 6.1.c GDPR, Regolamento UE 2022/2065 «DSA») e legittimo interesse (art. 6.1.f GDPR) a impedire che il servizio veicoli contenuti illeciti. Rientra qui anche la registrazione della versione dei Termini che accetti e della tua dichiarazione sui diritti relativi al contenuto, che è ciò che rende dimostrabile a quali condizioni hai condiviso
 - **Segnalazioni dei contenuti scritti dall'IA** (§2.15): legittimo interesse (art. 6.1.f GDPR) a correggere i contenuti generati dall'IA che ci segnali, su tua richiesta esplicita; il limite di 20 al giorno serve a prevenire gli abusi
+- **«Segnala un problema»** (§2.15): legittimo interesse (art. 6.1.f GDPR) a correggere i difetti dell'app che ci segnali e a risponderti, su tua richiesta esplicita
 - **Server Discord della community** (§2.16): legittimo interesse (art. 6.1.f GDPR) a gestire la community e a dare le versioni di prova a chi le chiede
 - **Installazioni da un link d'invito** (§2.17): legittimo interesse (art. 6.1.f GDPR) a riconoscere agli autori le installazioni che portano, come per i clic sui link d'invito (§2.13)
 - **Registro dei consensi** (§2.18): obbligo legale di poter dimostrare il consenso (art. 6.1.c e art. 7.1 GDPR)
@@ -575,7 +587,7 @@ Supabase consente di scegliere la regione del database: utilizziamo la regione `
 - **Dati della sincronizzazione fra i tuoi dispositivi (§2.5):** restano nel cloud finché non li cancelli tu. Spegnere l'interruttore o togliere il consenso Cloud Sync non cancellano niente, tranne le copie dei dati di Stilonda (cronologia, preferiti, preferenze dei siti, schede), che lasciano il server allo spegnimento, o quando ne fermi il tipo in «Cosa viaggia». Se il piano Cloud si chiude (scadenza, rimborso, cambio di piano o revoca), il server registra quando e perché, e per 6 mesi da quel momento resta tutto e lo puoi scaricare su ogni tuo dispositivo. Dopo i 6 mesi possiamo togliere dal cloud l'audio delle lezioni, i PDF e le foto che superano i 500 MB del piano Free, cominciando dai più vecchi; l'inchiostro dei canvas resta, e non togliamo niente da un canvas condiviso con un altro account né dalle schede del catalogo privato. Se il Cloud torna attivo prima, la chiusura si annulla. Un canvas messo nel **Cestino** è nel Cestino su ogni tuo dispositivo e resta nel cloud com'era; i 30 giorni del Cestino contano dall'ora in cui ci è entrato, la stessa su tutti; se ci scrivi ancora da un altro dispositivo, ne esce. Una risposta d'esame scartata lascia il cloud appena il dispositivo è in rete. Una foto o un PDF tolti da un canvas, da te o da chi lo condivide con te, restano nel cloud finché il canvas, una delle sue copie di sicurezza o una modifica non ancora riunita li usa: così chi li ha ancora sullo schermo non li perde. Quando nessuno li usa più, il server li toglie dopo 7 giorni, con il suo giro di ogni giorno. Un file di un canvas lo toglie solo il suo proprietario; chi lo condivide con te toglie solo le registrazioni delle sue lezioni. Le copie di sicurezza di ogni canvas (le ultime cinque versioni, a distanza di almeno 10 minuti l'una dall'altra) restano sui nostri server al più 30 giorni da quando una versione più nuova le sostituisce. Quando il proprietario di un canvas condiviso cancella i contributi di un collaboratore, questi spariscono dal canvas e dai dispositivi dei membri alla sincronizzazione successiva, e dalle copie di sicurezza entro 30 giorni. Di una cartella eliminata resta nel cloud solo il suo identificativo con l'ora, perché non torni; i canvas che conteneva restano. «Elimina definitivamente» su un canvas (nel Cestino) lo toglie dal cloud insieme a ciò che gli appartiene: tratti, foto, PDF, lezioni, carte del ripasso con le risposte, concetti, titoli, studio, testo riconosciuto e l'inchiostro dei suoi esami. «Cancella tutti i miei dati dal cloud» (*Impostazioni → Privacy e telemetria*) toglie tutti i canvas con le stesse cose, le lezioni, l'inchiostro degli esami, le impostazioni che viaggiano e le cartelle, e spegne l'interruttore su tutti i tuoi dispositivi; resta solo la registrazione dell'interruttore (quando l'hai acceso, con la versione di questa informativa, e quando l'hai spento), che è la prova del consenso. «Cancella l'account» (*Impostazioni → Account*) cancella anche quella. Le copie sui tuoi dispositivi restano finché non le elimini lì; «Cancella l'account» toglie subito quella del dispositivo da cui lo cancelli
 - **Eventi di telemetria:** 180 giorni
 - **Sbobine contate (§2.7):** sul server finché non cancelli l'account; il conto sul dispositivo finché non cancelli i dati dell'app
-- **Segnalazioni dei contenuti scritti dall'IA (§2.15):** 12 mesi, poi le cancella un job pianificato sui nostri server; prima, se cancelli l'account
+- **Segnalazioni dei contenuti scritti dall'IA e «Segnala un problema» (§2.15):** 12 mesi, poi le cancella un job pianificato sui nostri server; prima, se cancelli l'account
 - **Eventi dei report di crash:** 30 giorni in Sentry. Le copie di backup cifrate vengono eliminate entro 90 giorni dalla loro creazione
 - **Log di utilizzo AI (`ai_usage_events`):** 24 mesi
 - **Misure di quanto ricordi delle schede del catalogo (§2.3):** finché non togli il consenso Analytics, non spegni il Segnale del marketplace, non usi «Cancella tutti i miei dati dal cloud» o non cancelli l'account
