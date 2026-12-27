@@ -66,7 +66,7 @@ const copy: MethodCopy = {
       short: "You correct it",
       title: "Sure, but wrong.",
       say: "The mistakes you were sure about are the most useful to find: once you correct them, the right answer sticks more easily. That’s why you say how sure you are before you know how it went.",
-      steps: ["You answer, and say how sure you are.", "It was wrong: it gets marked.", "You rewrite it in your own words. Then it comes back in review."],
+      steps: ["You answer, and say how sure you are.", "It was wrong: it gets marked.", "You rewrite it in your own words. Then it comes back in review, before the others."],
       app: "At the end of the test you see how often you were sure, and how often you were right.",
       alt: "An exam sheet: “Where in the cell does the Krebs cycle take place?”. The answer in pen is “in the cytoplasm”, given as “Sure”. The sheet marks it: wrong, you were sure. Below, rewritten: “in the mitochondria”.",
       appAlt: "The end of a test in the app: “When you were sure, 2 answers out of 3 were right”, and the topics that come back sooner in review.",

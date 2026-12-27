@@ -66,7 +66,7 @@ const copy: MethodCopy = {
       short: "Si corregge",
       title: "Sicuro, ma sbagliato.",
       say: "Gli errori di cui eri sicuro sono i più utili da scoprire: quando li correggi, la risposta giusta resta più facilmente. Per questo dici quanto sei sicuro prima di sapere com’è andata.",
-      steps: ["Rispondi, e dici quanto ne sei sicuro.", "Era sbagliata: te lo segna.", "La riscrivi con parole tue. Poi torna nel ripasso."],
+      steps: ["Rispondi, e dici quanto ne sei sicuro.", "Era sbagliata: te lo segna.", "La riscrivi con parole tue. Poi torna nel ripasso, prima delle altre."],
       app: "Alla fine della prova vedi quante volte eri sicuro, e quante avevi ragione.",
       alt: "Un foglio d’esame: «In quale parte della cellula avviene il ciclo di Krebs?». La risposta a penna è «nel citoplasma», data come «Sicuro». Il foglio la segna: sbagliata, eri sicuro. Sotto, riscritta: «nei mitocondri».",
       appAlt: "La fine di una prova nell’app, in inglese: «When you were sure, 2 answers out of 3 were right», e gli argomenti che tornano prima nel ripasso.",
