@@ -5,7 +5,8 @@
  * from the footer of every page (the menu stays short), and the support address
  * of the App Store and of Google Play.
  *
- * Words: `src/data/help/<locale>.ts` (rules in `types.ts`). Styles:
+ * Words: `src/data/help/<locale>.ts` (rules in `types.ts`); what does not work yet:
+ * `src/data/help/known-problems.ts` (queue 473), one group before «cancel». Styles:
  * `src/styles/help.css`; header, title, end and footer are the features page's
  * (`features.css`).
  *
@@ -16,6 +17,7 @@ import "@/styles/features.css";
 import "@/styles/help.css";
 import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
+import { KNOWN_PROBLEMS } from "@/data/help/known-problems";
 import { HELP_PATH } from "@/data/help/types";
 import type { HelpCopy, HelpLink } from "@/data/help/types";
 import { METHOD_PATH } from "@/data/method/types";
@@ -47,10 +49,14 @@ const LINKS: Record<HelpLink, string> = {
   download: onHome(ids.download),
   support: mail,
   pricing: pricingPath,
+  knownProblems: `#${copy.known.id}`,
   deleteAccount: legal("delete-account"),
   playSubscriptions: "https://play.google.com/store/account/subscriptions",
   appleSubscriptions: "https://apps.apple.com/account/subscriptions",
 };
+
+const problems = KNOWN_PROBLEMS.problems.map((problem) => problem[locale]);
+const about = copy.known.about.replace("{build}", `${KNOWN_PROBLEMS.version} (build ${KNOWN_PROBLEMS.build})`);
 
 /** The words of an answer: names the app shows in bold, links to their place. */
 const words = (text: string) =>
@@ -86,7 +92,7 @@ const words = (text: string) =>
   <section id="help" class="ft-wrap ft-hero hp-hero" tabindex="-1">
     <h1 class="ft-h1">{copy.title}<span class="ft-hand">{copy.hand}</span></h1>
     <p class="ft-lead">{copy.lead}</p>
-    <p class="hp-write" set:html={words(copy.write)} />
+    <p class="hp-write" set:html={words(problems.length ? `${copy.lookFirst} ${copy.write}` : copy.write)} />
   </section>
 
   <section class="ft-wrap hp-start" aria-labelledby="hp-start-title">
@@ -102,24 +108,51 @@ const words = (text: string) =>
     </ol>
   </section>
 
-  {copy.groups.map((group) => (
-    <section id={group.id} class="hp-group" aria-labelledby={`${group.id}-title`} tabindex="-1">
-      <div class="ft-wrap hp-group-in">
-        <h2 id={`${group.id}-title`} class="ft-h2">{group.title}</h2>
-        <div class="hp-list">
-          {group.questions.map((question) => (
-            <details id={question.id}>
-              <summary>{question.q}</summary>
-              <div class="hp-a">
-                {question.a.map((block) =>
-                  typeof block === "string" ? <p set:html={words(block)} /> : <ol>{block.steps.map((step) => <li set:html={words(step)} />)}</ol>,
-                )}
+  {copy.groups.map((group, i) => (
+    <>
+      {/* What does not work yet, just before the last group (cancel and delete). */}
+      {problems.length > 0 && i === copy.groups.length - 1 && (
+        <section id={copy.known.id} class="hp-group hp-known" aria-labelledby={`${copy.known.id}-title`} tabindex="-1">
+          <div class="ft-wrap hp-group-in">
+            <div>
+              <h2 id={`${copy.known.id}-title`} class="ft-h2">{copy.known.title}</h2>
+              <p class="hp-about">{about}</p>
+            </div>
+            <div>
+              <div class="hp-list">
+                {problems.map((problem) => (
+                  <details id={problem.id}>
+                    <summary>{problem.q}</summary>
+                    <div class="hp-a">
+                      <p set:html={words(problem.happens)} />
+                      <p class="hp-meanwhile"><strong>{copy.known.meanwhile}</strong> <Fragment set:html={words(problem.meanwhile)} /></p>
+                    </div>
+                  </details>
+                ))}
               </div>
-            </details>
-          ))}
+              <p class="hp-report" set:html={words(copy.known.report)} />
+            </div>
+          </div>
+        </section>
+      )}
+      <section id={group.id} class="hp-group" aria-labelledby={`${group.id}-title`} tabindex="-1">
+        <div class="ft-wrap hp-group-in">
+          <h2 id={`${group.id}-title`} class="ft-h2">{group.title}</h2>
+          <div class="hp-list">
+            {group.questions.map((question) => (
+              <details id={question.id}>
+                <summary>{question.q}</summary>
+                <div class="hp-a">
+                  {question.a.map((block) =>
+                    typeof block === "string" ? <p set:html={words(block)} /> : <ol>{block.steps.map((step) => <li set:html={words(step)} />)}</ol>,
+                  )}
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   ))}
 
   <section class="hp-plans">

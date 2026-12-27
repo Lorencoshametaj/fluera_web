@@ -29,6 +29,7 @@ const { locale = "en", bodyClass = "", alternates, ...headProps } = Astro.props;
 <html lang={locale} dir="ltr" class="scroll-smooth">
   <head>
     <Head {...headProps} alternates={alternates} locale={locale} />
+    <slot name="head" />
   </head>
   <body class={`min-h-screen bg-ink-950 text-paper-100 antialiased overflow-x-hidden ${bodyClass}`}>
     <slot />

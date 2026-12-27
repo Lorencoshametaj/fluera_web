@@ -10,6 +10,7 @@ const copy: HelpCopy = {
   title: "Help",
   hand: "one thing at a time",
   lead: "How to begin, and what to do when something isn’t working.",
+  lookFirst: "Something wrong? Look at the [known problems](knownProblems) first.",
   write: "Can’t find the answer? Write to [support@stilera.app](support).",
   start: {
     title: "Start in three steps",
@@ -186,6 +187,13 @@ const copy: HelpCopy = {
       ],
     },
   ],
+  known: {
+    id: "known-problems",
+    title: "Known problems",
+    about: "What doesn’t work yet in Stilera {build}, and what to do meanwhile.",
+    meanwhile: "Meanwhile:",
+    report: "Found something else? Tell us from the app: open “Settings”, then “Help and info”, and tap “Report a problem”.",
+  },
   plans: "Questions about plans, the trial or refunds? The answers are on the [pricing page](pricing).",
   end: {
     hand: "we’re here",

@@ -81,6 +81,9 @@ async function visit(browser, route, { width = 1180, height = 820, still = false
   await page.setViewport({ width, height });
   await page.setJavaScriptEnabled(js);
   await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: still ? "reduce" : "no-preference" }]);
+  // Each page as its own reader: the English home sends an Italian browser to /it/ (queue 482).
+  const cdp = await page.createCDPSession();
+  await cdp.send("Emulation.setUserAgentOverride", { userAgent: await browser.userAgent(), acceptLanguage: route.startsWith("/it/") ? "it-IT,it" : "en-US,en" });
   await page.goto(origin + route, { waitUntil: "load" });
   return { page, asked, films, close: () => context.close() };
 }

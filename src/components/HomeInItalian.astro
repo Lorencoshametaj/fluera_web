@@ -1,0 +1,40 @@
+---
+/**
+ * Whoever has the phone in Italian and opens stilera.app lands on the Italian
+ * home (Lorenco, 25/12/2026; queue 482). In the <head> of the English home and
+ * nowhere else, before anything is drawn.
+ *
+ * - The browser's FIRST language decides; everyone else stays here. Crawlers
+ *   ask in English, and without JavaScript nothing happens.
+ * - Who comes from a page of this site stays too: they picked English in the
+ *   footer, or were already reading in English. Nothing is stored for that.
+ *   The addresses of the old site are not such pages: they bounce here by
+ *   themselves, so an Italian who opens one still gets the Italian home.
+ * - The query (an invite's `?i=`) and the section asked for go along; `#download`
+ *   becomes `#scarica`, and so on for every id, paired from the two copies.
+ */
+import en from "@/data/twoActHome/en";
+import it from "@/data/twoActHome/it";
+
+const sections: Record<string, string> = {};
+const pair = (a: unknown, b: unknown, key = "", isId = false) => {
+  if (typeof a === "string") {
+    if ((isId || key === "id" || key === "cutsId") && a !== b) sections[a] = b as string;
+  } else if (a && b && typeof a === "object") {
+    for (const [k, v] of Object.entries(a)) pair(v, (b as Record<string, unknown>)[k], k, key === "ids");
+  }
+};
+pair(en, it);
+if (sections.download !== it.ids.download) throw new Error("HomeInItalian: the sections of the two homes are not paired");
+---
+
+<script is:inline define:vars={{ sections }}>
+  (function () {
+    var first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    if (!/^it\b/i.test(first)) return;
+    var site = location.origin;
+    if (document.referrer.indexOf(site + "/") === 0 && /^\/($|(it|features|method|pricing|help|legal)\/)/.test(document.referrer.slice(site.length).split(/[?#]/)[0])) return;
+    var asked = location.hash.slice(1);
+    location.replace("/it/" + location.search + (asked ? "#" + (Object.prototype.hasOwnProperty.call(sections, asked) ? sections[asked] : asked) : ""));
+  })();
+</script>

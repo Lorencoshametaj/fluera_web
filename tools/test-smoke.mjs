@@ -551,6 +551,7 @@ console.log("\nHelp (queue 395)");
   // (HelpPage.astro): here they are looked up in the app's own texts, so a
   // renamed button turns this red instead of sending a student to look for it.
   const { DOWNLOADS_OPEN } = await import("../src/lib/site.ts");
+  const { KNOWN_PROBLEMS } = await import("../src/data/help/known-problems.ts");
   const PAGES = [
     { route: "help/index.html", href: "/help/", label: "en", lang: 'lang="en"', word: "Help", price: "/pricing/", remove: "/legal/delete-account/en/",
       footers: ["index.html", "features/index.html", "method/index.html", "pricing/index.html", "help/index.html"] },
@@ -587,6 +588,30 @@ console.log("\nHelp (queue 395)");
     const wrong = text.match(/Fluer\w*|notebook|quadern\w*|assistent\w*|assistant\w*|[€$]\s?\d|\d\s?€|\]\(|\{\w+\}/gi) || [];
     check(`${at}: no price, no old name, no unfinished link`, wrong.length === 0, wrong.slice(0, 4).join(", "));
     if (page.label === "it") check(`${at}: «IA», never «AI»`, !/\bAI\b/.test(text));
+
+    // What does not work yet (queue 473): every problem of the list is on the
+    // page with what to do meanwhile, under the build it is about; an empty
+    // list leaves nothing behind. No date is promised and no job is named.
+    const list = KNOWN_PROBLEMS.problems.map((p) => p[page.label]);
+    const known = page.label === "it"
+      ? { id: "problemi-noti", meanwhile: "Intanto:", report: "«Segnala un problema»" }
+      : { id: "known-problems", meanwhile: "Meanwhile:", report: "“Report a problem”" };
+    const group = (main.match(new RegExp(`<section id="${known.id}"[\\s\\S]*?<\\/section>`)) || [""])[0];
+    const linked = main.includes(`href="#${known.id}"`);
+    if (list.length === 0) check(`${at}: no known problems, no empty group and no link to it`, group === "" && !linked);
+    else {
+      const rows = [...group.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/g)];
+      const poor = list.filter((p) => {
+        const row = rows.find((r) => r[1].includes(`id="${p.id}"`));
+        const paragraphs = row ? [...row[2].matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map((m) => wordsOf(m[1]).trim()) : [];
+        return paragraphs.length !== 2 || paragraphs[0].length < 40 || !paragraphs[1].startsWith(known.meanwhile) || paragraphs[1].length < 40;
+      });
+      check(`${at}: 1–8 known problems, each with what happens and what to do meanwhile`, linked && list.length <= 8 && rows.length === list.length && poor.length === 0, poor.map((p) => p.id).join(", ") || `${rows.length} problems`);
+      const said = wordsOf(group);
+      check(`${at}: the known problems say which build they are about, and where to report another`, said.includes(`${KNOWN_PROBLEMS.version} (build ${KNOWN_PROBLEMS.build})`) && said.includes(known.report));
+      const promised = said.match(/\b20\d\d\b|\b(?:presto|prossim\w+|soon|next (?:version|week|build)|gennaio|febbraio|marzo|January|February|March)\b|\b(?:lavoro|job|queue|coda) \d+/gi) || [];
+      check(`${at}: the known problems promise no date and name no job`, promised.length === 0, promised.join(", "));
+    }
 
     // Once something can be installed from the site, Discord is no longer the way.
     const how = (main.match(/<details id="beta"[\s\S]*?<\/details>/) || [""])[0];

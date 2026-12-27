@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import HomeInItalian from "@/components/HomeInItalian.astro";
 import TwoActHome from "@/components/TwoActHome.astro";
 import { SITE } from "@/lib/site";
 import features from "@/data/features/en";
@@ -37,6 +38,7 @@ const jsonLd = [{
 ---
 
 <BaseLayout title={copy.meta.title} description={copy.meta.description} jsonLd={jsonLd} bodyClass="th-body" alternates={{ en: "/", it: "/it/" }}>
+  <HomeInItalian slot="head" />
   {/* The same landmark the page always had: the home brings its own header
       and footer, inside it. */}
   <main id="main-content" tabindex="-1">

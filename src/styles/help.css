@@ -44,6 +44,12 @@
 .hp-a ol { padding: 0; list-style: none; counter-reset: hp; display: grid; gap: 8px; }
 .hp-a li { counter-increment: hp; position: relative; padding-left: 32px; }
 .hp-a li::before { content: counter(hp); position: absolute; left: 2px; top: -1px; font-family: var(--serif); font-size: 24px; line-height: 1.15; color: var(--pen); }
+/* What does not work yet (queue 473): the version beside, what to do meanwhile in ink. */
+.hp-about { margin: 12px 0 0; max-width: 22em; font-size: 16px; color: var(--muted); }
+.hp-meanwhile { color: var(--ink); }
+.hp-meanwhile strong { color: var(--pen); font-weight: 600; }
+.hp-known .hp-code { padding: 1px 7px; }
+.hp-report { margin: 22px 0 0; max-width: 40em; }
 .hp-plans { border-top: 1px solid var(--hair); }
 .hp-plans p { margin: 0; padding: 28px 0; }
 

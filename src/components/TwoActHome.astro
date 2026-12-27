@@ -494,10 +494,31 @@ const year = new Date().getFullYear();
       mark();
     });
 
+    // ── The invite of a classmate (queue 482) ────────────────────────────
+    // `?i=<code>` comes from share.stilera.app/i/<code>, or straight from the
+    // QR on a shared page. Google Play hands its `referrer` to the app it
+    // installs, and the app reads `code` and `seed` there (referral_service.dart):
+    // so the code goes on every Google Play link. No other store or file can
+    // carry it. The code is random; nothing here is stored or sent elsewhere.
+    const invite = new URLSearchParams();
+    const asked = new URLSearchParams(window.location.search);
+    const code = asked.get("i") ?? "";
+    const seed = asked.get("seed") ?? "";
+    if (/^[A-Za-z0-9]{4,16}$/.test(code)) {
+      invite.set("code", code);
+      if (/^[A-Za-z0-9._~-]{1,64}$/.test(seed)) invite.set("seed", seed);
+      home.querySelectorAll<HTMLAnchorElement>('a[href^="https://play.google.com/store/apps/details?"]').forEach((link) => {
+        const url = new URL(link.href);
+        url.searchParams.set("referrer", invite.toString());
+        link.href = url.href;
+      });
+    }
+
     // ── Footer: language picker ──────────────────────────────────────────
+    // The other language keeps the address's query: the invite is in there.
     home.querySelector<HTMLSelectElement>("[data-th-lang]")?.addEventListener("change", (event) => {
       const target = (event.target as HTMLSelectElement).value;
-      if (target) window.location.href = target;
+      if (target) window.location.href = target + window.location.search;
     });
   }
 </script>

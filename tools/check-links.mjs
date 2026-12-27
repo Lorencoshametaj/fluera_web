@@ -297,6 +297,9 @@ if (process.env.CHECK_EXTERNAL !== "0") {
       const t = setTimeout(() => ac.abort(), 20000);
       try {
         const r = await fetch(url, { method, redirect: "follow", signal: ac.signal, headers: { "user-agent": UA } });
+        // Only the status matters: a body left unread keeps the socket, and the
+        // whole check, open for minutes after its verdict.
+        await r.body?.cancel().catch(() => {});
         return r.status;
       } finally { clearTimeout(t); }
     };

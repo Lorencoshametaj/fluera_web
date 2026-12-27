@@ -14,6 +14,8 @@
  * - no prices and none of the questions of the plans page: a link to it.
  *
  * `[words](key)` is a link to one of `HelpLink`.
+ *
+ * What does not work yet is not here: `known-problems.ts`, read again at every release.
  */
 import type { Locale } from "@/lib/i18n";
 
@@ -21,7 +23,7 @@ import type { Locale } from "@/lib/i18n";
 export const HELP_PATH: Record<Locale, string> = { en: "/help/", it: "/it/aiuto/" };
 
 /** The only places an answer can lead to. */
-export type HelpLink = "discord" | "download" | "support" | "pricing" | "deleteAccount" | "playSubscriptions" | "appleSubscriptions";
+export type HelpLink = "discord" | "download" | "support" | "pricing" | "knownProblems" | "deleteAccount" | "playSubscriptions" | "appleSubscriptions";
 
 /** A paragraph, or steps to follow in order. */
 export type HelpBlock = string | { steps: string[] };
@@ -39,8 +41,12 @@ export interface HelpCopy {
   hand: string;
   lead: string;
   write: string;
+  /** Before `write`, while there are known problems: a link to their group. */
+  lookFirst: string;
   start: { title: string; steps: { title: string; line: string }[] };
   groups: { id: string; title: string; questions: HelpQuestion[] }[];
+  /** The frame of `known-problems.ts`; `{build}` is the build the list is about. */
+  known: { id: string; title: string; about: string; meanwhile: string; report: string };
   plans: string;
   end: { hand: string; title: string; line: string; discord: string; back: string };
 }

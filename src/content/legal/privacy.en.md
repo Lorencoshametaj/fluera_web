@@ -2,8 +2,8 @@
 lang: "en"
 slug: "privacy"
 title: "Privacy Policy"
-versione: "1.10.0"
-aggiornato: "December 25, 2026"
+versione: "1.10.1"
+aggiornato: "December 26, 2026"
 sommario: "This policy explains how Stilera processes personal data of its users under Articles 13 and 14 of Regulation (EU) 2016/679 (**GDPR**) and the Italian Legislative Decree 196/2003 as amended by Legislative Decree 101/2018."
 fonte: "Fluera/assets/legal/privacy_en.md"
 ---
@@ -471,6 +471,8 @@ We do not send your answers, your messages or anything else from your notes. Wit
 
 Nothing from your notes, PDFs or recordings is sent. For the rest the same rules apply: the encrypted queue on the device without a connection, 20 a day, only we read it, you find it in the export.
 
+**One question, only once.** If after a week you have opened the app on two days at most, a question may appear in the gallery: what stopped you. You can close it without answering. The answer leaves only if you tap "Send", with what you write (if you write anything) and the same data as "Report a problem"; we do not write to you about it. The days you open the app are counted by the device and stay there, in the encrypted database. When the count says you have used it little, the app asks our server whether it may put the question to you: the server checks whether you used another device in the last seven days and, if the question may be put, records the day, so as not to ask you twice.
+
 ### 2.16 The community Discord server
 
 We run a public Discord server: that is where you find news, help and the test (beta) versions of the app.
@@ -507,6 +509,7 @@ Every time you give or withdraw a consent (Product analytics, AI features, Cloud
 - **Moderation of shared content, handling of reports and abuse prevention** (§2.11): legal obligation (Art. 6.1.c GDPR, EU Regulation 2022/2065 "DSA") and legitimate interest (Art. 6.1.f GDPR) in preventing the service from carrying unlawful content. This also covers recording the version of the Terms you accept and your declaration about the rights in the content, which is what makes the conditions of your sharing demonstrable
 - **Reports of content written by the AI** (§2.15): legitimate interest (Art. 6.1.f GDPR) in fixing the AI-generated content you report to us, at your explicit request; the limit of 20 a day serves to prevent abuse
 - **"Report a problem"** (§2.15): legitimate interest (Art. 6.1.f GDPR) in fixing the defects of the app you report to us and in answering you, at your explicit request
+- **The question to those who use the app little** (§2.15): legitimate interest (Art. 6.1.f GDPR) in understanding what does not work in the app; answering is optional
 - **Community Discord server** (§2.16): legitimate interest (Art. 6.1.f GDPR) in running the community and giving the test versions to those who ask for them
 - **Installs from an invite link** (§2.17): legitimate interest (Art. 6.1.f GDPR) in crediting authors with the installs they bring, as for the clicks on invite links (§2.13)
 - **Consent register** (§2.18): legal obligation to be able to demonstrate consent (Art. 6.1.c and Art. 7.1 GDPR)
@@ -572,6 +575,7 @@ Supabase allows region selection: we use the region `eu-north-1` (Stockholm) wit
 - **Telemetry events:** 180 days
 - **Counted lecture notes (§2.7):** on the server until you delete your account; the count on the device until you clear the app's data
 - **Reports of content written by the AI and "Report a problem" (§2.15):** 12 months, then a scheduled job on our servers deletes them; earlier, if you delete your account
+- **The question to those who use the app little (§2.15):** the answer 12 months, like the reports; the day it was put to you for as long as you have the account, so that it does not come back
 - **Crash-report events:** 30 days in Sentry. Encrypted backup copies are deleted within 90 days of their creation
 - **AI usage logs (`ai_usage_events`):** 24 months
 - **Measures of how much you remember of catalogue cards (§2.3):** until you withdraw the Analytics consent, turn the Marketplace signal off, use "Delete all my data from the cloud" or delete the account

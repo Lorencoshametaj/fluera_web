@@ -2,8 +2,8 @@
 lang: "it"
 slug: "privacy"
 title: "Informativa Privacy"
-versione: "1.10.0"
-aggiornato: "25 dicembre 2026"
+versione: "1.10.1"
+aggiornato: "26 dicembre 2026"
 sommario: "Informativa sul trattamento dei dati personali degli utenti dell'applicazione Stilera, redatta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (**GDPR**) e del D.Lgs. 196/2003 come novellato dal D.Lgs. 101/2018."
 fonte: "Fluera/assets/legal/privacy_it.md"
 ---
@@ -487,6 +487,8 @@ Non mandiamo le tue risposte, i tuoi messaggi né altro dei tuoi appunti. Senza 
 
 Dei tuoi appunti, dei PDF e delle registrazioni non parte niente. Per il resto valgono le stesse regole: la coda cifrata sul dispositivo senza rete, 20 al giorno, la leggiamo solo noi, la trovi nell'esportazione.
 
+**Una domanda, una volta sola.** Se dopo una settimana hai aperto l'app in due giorni al massimo, in galleria può comparire una domanda: che cosa ti ha fermato. Puoi chiuderla senza rispondere. La risposta parte solo se premi «Manda», con quello che scrivi (se scrivi qualcosa) e gli stessi dati di «Segnala un problema»; non ti scriviamo per questo. I giorni in cui apri l'app li conta il dispositivo e restano lì, nel database cifrato. Quando il conto dice che l'hai usata poco, l'app chiede al nostro server se può farti la domanda: il server guarda se hai usato un altro dispositivo negli ultimi sette giorni e, se la domanda si può fare, segna il giorno, per non fartela due volte.
+
 ### 2.16 Il server Discord della community
 
 Abbiamo un server Discord pubblico, gestito da noi: è lì che trovi le novità, l'aiuto e le versioni di prova (beta) dell'app.
@@ -523,6 +525,7 @@ Ogni volta che dai o togli un consenso (Analytics di prodotto, Funzioni AI, Clou
 - **Moderazione dei contenuti condivisi, gestione delle segnalazioni e prevenzione degli abusi** (§2.11): obbligo legale (art. 6.1.c GDPR, Regolamento UE 2022/2065 «DSA») e legittimo interesse (art. 6.1.f GDPR) a impedire che il servizio veicoli contenuti illeciti. Rientra qui anche la registrazione della versione dei Termini che accetti e della tua dichiarazione sui diritti relativi al contenuto, che è ciò che rende dimostrabile a quali condizioni hai condiviso
 - **Segnalazioni dei contenuti scritti dall'IA** (§2.15): legittimo interesse (art. 6.1.f GDPR) a correggere i contenuti generati dall'IA che ci segnali, su tua richiesta esplicita; il limite di 20 al giorno serve a prevenire gli abusi
 - **«Segnala un problema»** (§2.15): legittimo interesse (art. 6.1.f GDPR) a correggere i difetti dell'app che ci segnali e a risponderti, su tua richiesta esplicita
+- **La domanda a chi usa poco l'app** (§2.15): legittimo interesse (art. 6.1.f GDPR) a capire che cosa non funziona nell'app; rispondere è facoltativo
 - **Server Discord della community** (§2.16): legittimo interesse (art. 6.1.f GDPR) a gestire la community e a dare le versioni di prova a chi le chiede
 - **Installazioni da un link d'invito** (§2.17): legittimo interesse (art. 6.1.f GDPR) a riconoscere agli autori le installazioni che portano, come per i clic sui link d'invito (§2.13)
 - **Registro dei consensi** (§2.18): obbligo legale di poter dimostrare il consenso (art. 6.1.c e art. 7.1 GDPR)
@@ -588,6 +591,7 @@ Supabase consente di scegliere la regione del database: utilizziamo la regione `
 - **Eventi di telemetria:** 180 giorni
 - **Sbobine contate (§2.7):** sul server finché non cancelli l'account; il conto sul dispositivo finché non cancelli i dati dell'app
 - **Segnalazioni dei contenuti scritti dall'IA e «Segnala un problema» (§2.15):** 12 mesi, poi le cancella un job pianificato sui nostri server; prima, se cancelli l'account
+- **La domanda a chi usa poco l'app (§2.15):** la risposta 12 mesi, come le segnalazioni; il giorno in cui ti è stata fatta finché hai l'account, perché non torni
 - **Eventi dei report di crash:** 30 giorni in Sentry. Le copie di backup cifrate vengono eliminate entro 90 giorni dalla loro creazione
 - **Log di utilizzo AI (`ai_usage_events`):** 24 mesi
 - **Misure di quanto ricordi delle schede del catalogo (§2.3):** finché non togli il consenso Analytics, non spegni il Segnale del marketplace, non usi «Cancella tutti i miei dati dal cloud» o non cancelli l'account

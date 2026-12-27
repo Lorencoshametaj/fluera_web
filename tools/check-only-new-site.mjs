@@ -117,8 +117,8 @@ const REAL_PAGES = new Set([
  * Addresses that must keep responding (a file in dist). Who uses them:
  * the app (legal pages, the site root), the two stores (/help/, /it/aiuto/:
  * their support address, queue 395), the account emails (/apri/, queue
- * 376: without it the button of every email is dead), the share pages of share.fluera.dev
- * (/beta/, /it/beta/ while the stores are closed), Flathub's metainfo
+ * 376: without it the button of every email is dead), the share links already sent before
+ * 21/12/2026 (/beta/, /it/beta/; the share server now goes to the home), Flathub's metainfo
  * (/docs, /contact, /flathub/*.png), Android/iOS link verification
  * (.well-known), every share card (/og/default.png) and seed-share's
  * fonts. /collab/ /s/ /u/ /i/ /c/ /r/ are answered by the 404 rescue (6).
@@ -326,8 +326,8 @@ if (missing.length) fail(`${missing.length} address(es) in use do not respond: $
 // ── 6 · the 404 page rescues old share links ─────────────────────────────────
 if (existsSync(join(DIST, "404.html"))) {
   const page = read("404.html");
-  if (!page.includes("(i|s|u|c|collab|r)") || !page.includes("share.fluera.dev")) {
-    fail("404.html lost the rescue of old share links (/s/<id>, /collab/<id>… → share.fluera.dev)");
+  if (!page.includes("(i|s|u|c|collab|r)") || !page.includes('"https://share.stilera.app/"')) {
+    fail("404.html lost the rescue of old share links (/s/<id>, /collab/<id>… → share.stilera.app)");
   }
 }
 
